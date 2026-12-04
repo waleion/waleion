@@ -1,3 +1,5 @@
+import { SITE } from "./site";
+
 export type NavLink = {
   label: string;
   href: string;
@@ -42,11 +44,12 @@ export const FOOTER_NAV = {
     { label: "Our Services", href: "/#services" },
     { label: "Contact", href: "/contact" },
   ],
-  work: [
-    { label: "Selected work", href: "/work" },
+  social: [
+    { label: "LinkedIn", href: SITE.linkedin },
+    { label: "Email", href: `mailto:${SITE.email}` },
   ],
   legal: [
-    { label: "Privacy", href: "/privacy" },
-    { label: "Terms", href: "/terms" },
+    { label: "Privacy Notice", href: "/privacy" },
+    { label: "Terms of Use", href: "/terms" },
   ],
 } as const;

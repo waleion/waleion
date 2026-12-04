@@ -8,11 +8,6 @@ import { SITE } from "@/constants/site";
 import styles from "./site-footer.module.css";
 
 const pages = [{ label: "Home", href: "/" }, ...MAIN_NAV];
-const connect = [
-  { label: "Email", href: `mailto:${SITE.email}` },
-  { label: "LinkedIn", href: SITE.linkedin },
-  ...FOOTER_NAV.legal,
-];
 
 function LinkColumn({
   title,
@@ -56,8 +51,8 @@ export function SiteFooter() {
             </p>
           </div>
           <LinkColumn title="Pages" links={pages} />
-          <LinkColumn title="Work" links={FOOTER_NAV.work} />
-          <LinkColumn title="Connect" links={connect}>
+          <LinkColumn title="Social" links={FOOTER_NAV.social} />
+          <LinkColumn title="Legal & privacy" links={FOOTER_NAV.legal}>
             <li><CookiePreferencesButton /></li>
           </LinkColumn>
         </div>
