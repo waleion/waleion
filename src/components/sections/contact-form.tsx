@@ -35,10 +35,10 @@ function ProjectBudgetField() {
   return (
     <Select.Root name="budget" required modal={false}>
       <Select.Trigger
-        aria-label="Select budget"
+        aria-label="Select a budget"
         className={cn(fieldClass, "flex w-full items-center justify-between gap-3 border text-left text-foreground outline-none data-placeholder:text-muted-foreground md:text-sm")}
       >
-        <Select.Value placeholder="Select budget" />
+        <Select.Value placeholder="Select a budget" />
         <Select.Icon><ChevronDown aria-hidden className="size-4 text-muted-foreground" /></Select.Icon>
       </Select.Trigger>
       <Select.Portal>
