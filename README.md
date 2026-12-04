@@ -2,7 +2,6 @@
 
 Global Software Studio. Waleion’s Next.js website runs on Cloudflare Workers using OpenNext.
 
-
 ## Stack
 
 - Next.js 15 (App Router) + TypeScript
