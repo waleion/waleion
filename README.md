@@ -71,8 +71,20 @@ Pushes to `main` in `waleion/waleion` run the [deployment workflow](.github/work
 | `CLOUDFLARE_API_TOKEN` | GitHub Actions repository secret | Grants Workers Scripts edit on the Waleion account and Workers Routes edit and Zone read on `waleion.com`. Only the publish step receives it. |
 | `GOOGLE_APPS_SCRIPT_URL` | Production Worker secret | The deployed Apps Script web app URL ending in `/exec`. |
 | `CONTACT_WEBHOOK_SECRET` | Production Worker secret and Apps Script project property | Authenticates form writes. Set the same random value in both places. |
+| `RESEND_API_KEY` | Apps Script project property | Sending-only key for `notify.waleion.com`. |
 | `SPREADSHEET_ID` | Apps Script project property | Identifies the private spreadsheet used by the form receiver. |
 | `GOOGLE_SITE_VERIFICATION` | Optional GitHub Actions repository variable | Search Console HTML verification value. |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Optional GitHub Actions repository variable | GA4 web stream ID for consented analytics. |
 
 The production Worker serves [waleion.com](https://waleion.com). The www hostname redirects to the root domain and preserves the path and query. Website routing is defined in [wrangler.jsonc](wrangler.jsonc). Form submissions use the [Google Apps Script receiver](scripts/google-apps-script.js). To rotate a private value, update its secret store and the corresponding receiver property.
+
+
+### Project enquiry notifications
+
+Install the repository’s `scripts/google-apps-script.js` in the existing Waleion receiver. Set its `RESEND_API_KEY` Script Property and run `installEnquiryNotifications` as the owner. Update the existing web app deployment to the saved version. The time trigger runs the current saved script once a minute.
+
+Each new enquiry is saved to the Leads sheet with a notification ID. The trigger emails hello.waleion@gmail.com from enquiries@notify.waleion.com. Reply goes to the enquirer. The notification includes contact details and the project message. Existing leads and data-rights requests are excluded.
+
+The Leads tab records the send status and Resend email ID. An accepted receipt means Resend accepted the message. Use the ID in Resend to check delivery or bounces. Temporary failures retry with the same idempotency key. For rows marked **needs review**, inspect the failure detail and Resend logs before requeuing to avoid duplicate mail.
+
+Run `node --test scripts/test-enquiry-email.mjs` for isolated receiver, rendering and retry tests.

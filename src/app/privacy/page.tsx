@@ -69,7 +69,8 @@ const sections = [
     body: (
       <p>
         Our website uses Google Apps Script and Google Sheets to receive and organise form
-        submissions. Email providers handle correspondence. Our hosting and network providers
+        submissions. Resend sends our team an email with the contact details and message from each project enquiry.
+        Our hosting and network providers
         may process technical information, such as an IP address and browser details, to deliver
         the site and protect it from misuse. We also use IP addresses to limit repeated form submissions.
       </p>

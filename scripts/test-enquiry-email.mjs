@@ -1,0 +1,124 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
+import test from "node:test";
+
+const program = readFileSync(new URL("./google-apps-script.js", import.meta.url), "utf8");
+const lead = { record_type: "enquiry", name: "Asha & Co", email: "test@example.com",
+  message: "A new project\n<script>example</script>", webhook_secret: "fixture" };
+
+function fixture(responses = []) {
+  const requests = [];
+  const tables = new Map();
+  let sequence = 0;
+  function newSheet(name) {
+    const cells = [];
+    const sheet = {
+      cells, getLastRow: () => cells.length, getLastColumn: () => cells[0]?.length || 0,
+      appendRow: values => cells.push([...values]),
+      getRange(row, col, height = 1, width = 1) {
+        const range = {
+          getValues: () => Array.from({ length: height }, (_, r) =>
+            Array.from({ length: width }, (_, c) => cells[row + r - 1]?.[col + c - 1] ?? "")),
+          setValues(values) {
+            values.forEach((line, r) => line.forEach((v, c) => { cells[row + r - 1][col + c - 1] = v; }));
+          },
+          getValue: () => range.getValues()[0][0],
+          setValue: v => range.setValues([[v]]),
+        };
+        return range;
+      },
+    };
+    tables.set(name, sheet);
+    return sheet;
+  }
+  const db = { getSheetByName: name => tables.get(name), insertSheet: newSheet };
+  const api = vm.createContext({
+    PropertiesService: { getScriptProperties: () => ({ getProperty: name =>
+      ({ CONTACT_WEBHOOK_SECRET: "fixture", SPREADSHEET_ID: "sheet", RESEND_API_KEY: "local-test" })[name] }) },
+    SpreadsheetApp: { openById: () => db, flush() {} },
+    LockService: { getScriptLock: () => ({ tryLock: () => true, waitLock() {}, releaseLock() {} }) },
+    ContentService: { MimeType: { JSON: "json" }, createTextOutput: value => ({ setMimeType: () => JSON.parse(value) }) },
+    Utilities: { getUuid: () => "fixture-" + ++sequence, formatDate: () => "04 Dec 2026, 10:00 PM" },
+    UrlFetchApp: { fetch(url, opts) {
+      assert.equal(url, "https://api.resend.com/emails");
+      assert.equal(opts.followRedirects, false);
+      assert.equal(opts.headers.Authorization, "Bearer local-test");
+      requests.push(opts);
+      const reply = responses.shift();
+      if (!reply) throw new Error("network failure");
+      return { getResponseCode: () => reply[0], getContentText: () => JSON.stringify(reply[1]) };
+    } },
+  });
+  vm.runInContext(program, api);
+  return { api, tables, requests, post: data => api.doPost({ postData: { contents: JSON.stringify(data) } }) };
+}
+
+test("a new saved lead generates one internal HTML and text email with a reply address", () => {
+  const f = fixture([[200, { id: "resend-test-receipt" }]]);
+  assert.equal(f.post(lead).ok, true);
+  const rows = f.tables.get("Leads").cells;
+  assert.equal(rows[1][20], "pending");
+  f.api.sendPendingEnquiries();
+  f.api.sendPendingEnquiries();
+  assert.equal(f.requests.length, 1);
+  const msg = JSON.parse(f.requests[0].payload);
+  assert.deepEqual(msg.to, ["hello.waleion@gmail.com"]);
+  assert.equal(msg.from, "Waleion <enquiries@notify.waleion.com>");
+  assert.equal(msg.reply_to, lead.email);
+  assert.ok(msg.html.includes("Asha &amp; Co") && msg.html.includes("&lt;script&gt;") && !msg.html.includes("<script>"));
+  assert.ok(!msg.html.includes(">Company<") && msg.text.includes(lead.message));
+  assert.equal(rows[1][20], "accepted");
+  assert.equal(rows[1][24], "resend-test-receipt");
+});
+
+test("temporary failures retry with the same key and payload; permanent rejection is visible", () => {
+  const f = fixture([[429, {}], [200, { id: "retry-receipt" }], [403, {}]]);
+  f.post(lead);
+  const row = f.tables.get("Leads").cells[1];
+  f.api.sendPendingEnquiries();
+  assert.equal(row[20], "retry");
+  f.api.sendPendingEnquiries();
+  assert.equal(f.requests.length, 1);
+  row[23] = 0;
+  f.api.sendPendingEnquiries();
+  assert.equal(row[20], "accepted");
+  assert.equal(f.requests[0].headers["Idempotency-Key"], f.requests[1].headers["Idempotency-Key"]);
+  assert.equal(f.requests[0].payload, f.requests[1].payload);
+  f.post(lead);
+  f.api.sendPendingEnquiries();
+  assert.equal(f.tables.get("Leads").cells[2][20], "needs review");
+});
+
+test("old rows, unauthenticated writes and privacy requests produce no notification", () => {
+  const f = fixture();
+  assert.equal(f.post({ ...lead, webhook_secret: "wrong" }).ok, false);
+  assert.equal(f.post({ ...lead, record_type: "data_rights", request_type: "access" }).ok, true);
+  f.post(lead);
+  const sheet = f.tables.get("Leads");
+  sheet.cells[1] = sheet.cells[1].slice(0, 19);
+  sheet.cells[0] = sheet.cells[0].slice(0, 19);
+  f.api.sendPendingEnquiries();
+  assert.equal(f.requests.length, 0);
+  f.post(lead);
+  assert.equal(sheet.cells[0][19], "Notification ID");
+  assert.equal(sheet.cells[1].length, 19);
+  assert.equal(sheet.cells[2][20], "pending");
+});
+
+test("an interrupted attempt is recoverable inside the idempotency window", () => {
+  const f = fixture();
+  f.post(lead);
+  const row = f.tables.get("Leads").cells[1];
+  const job = f.api.claimNotificationJobs(f.tables.get("Leads"))[0];
+  f.api.sendPendingEnquiries();
+  assert.equal(f.requests.length, 0);
+  row[23] = 0;
+  f.api.sendPendingEnquiries();
+  assert.equal(f.requests[0].headers["Idempotency-Key"], "enquiry/" + job.id);
+  row[22] = new Date(Date.now() - 86400000);
+  row[23] = 0;
+  f.api.sendPendingEnquiries();
+  assert.equal(row[20], "needs review");
+  assert.equal(f.requests.length, 1);
+});
