@@ -146,7 +146,7 @@ function doPost(e) {
           "Consent Timestamp",
           "Notice Version",
           "Source Form",
-          ...MAIL_COLUMNS, "Meeting rating", "Project budget (USD)",
+          ...MAIL_COLUMNS, "Meeting rating", "Budget",
         ]);
         sheet.appendRow([
           new Date(),
@@ -224,7 +224,10 @@ function enquiryEmail(row) {
   const note = meeting && !message ? "No written feedback." : message;
   const rating = meeting ? row[26] + " / 5" : "";
   const received = Utilities.formatDate(new Date(date), "Asia/Kolkata", "dd MMM yyyy, h:mm a") + " IST";
-  const fields = [["Name", name], ["Email", email], ["Company", company], ["Phone", phone], ["Budget (USD)", meeting ? "" : row[27]]].filter(([, value]) => value);
+  const budget = meeting ? "" : row[27];
+  // Retried historical notifications must retain their original payload and currency.
+  const budgetLabel = String(budget || "").startsWith("$") ? "Budget (USD)" : "Budget";
+  const fields = [["Name", name], ["Email", email], ["Company", company], ["Phone", phone], [budgetLabel, budget]].filter(([, value]) => value);
   // Use fixed label widths and an explicit left edge, even in table-based mail clients.
   const details = fields.map(([label, value]) => `
     <tr>

@@ -1,7 +1,7 @@
 import { checkWorker } from "./check-worker.mjs";
 
 const origin = "https://waleion.com";
-const contact = { name: "Test", email: "studio@example.test", company: "Example Studio", phone: "+12025550147", budget: "$500 - $1000", message: "Example software enquiry", consent_enquiry: "on" };
+const contact = { name: "Test", email: "studio@example.test", company: "Example Studio", phone: "+12025550147", budget: "₹35,000 - ₹50,000", message: "Example software enquiry", consent_enquiry: "on" };
 const rights = { name: "Test", email: "studio@example.test", details: "Review my information", request_type: "access", consent_request: "on" };
 
 const runtimeChecks = {
@@ -69,6 +69,7 @@ const runtimeChecks = {
     await post(enquiry, { ...contact, company: " " }, "/contact?error=missing");
     await post(enquiry, { ...contact, phone: "" }, "/contact?error=phone");
     await post(enquiry, { ...contact, budget: "" }, "/contact?error=budget");
+    await post(enquiry, { ...contact, budget: "$500 - $1000" }, "/contact?error=budget");
     await post(enquiry, { ...contact, budget: "anything" }, "/contact?error=budget");
     await post(enquiry, { ...contact, phone: "123" }, "/contact?error=phone");
     await post(enquiry, { ...contact, consent_enquiry: "" }, "/contact?error=consent");

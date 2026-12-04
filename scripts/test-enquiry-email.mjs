@@ -5,7 +5,7 @@ import test from "node:test";
 
 const program = readFileSync(new URL("./google-apps-script.js", import.meta.url), "utf8");
 const lead = { record_type: "enquiry", name: "Asha & Co", email: "test@example.com",
-  company: "Example Studio", phone: "+12025550147", budget: "$3000 - $5,000",
+  company: "Example Studio", phone: "+12025550147", budget: "₹75,000 - ₹1,00,000",
   message: "A new project\n<script>example</script>", webhook_secret: "fixture" };
 
 function fixture(responses = []) {
@@ -73,14 +73,28 @@ test("a new saved lead generates one internal HTML and text email with a reply a
   assert.equal(msg.from, "Waleion <enquiries@notify.waleion.com>");
   assert.equal(msg.reply_to, lead.email);
   assert.ok(msg.html.includes("Asha &amp; Co") && msg.html.includes("&lt;script&gt;") && !msg.html.includes("<script>"));
-  assert.equal(rows[0][27], "Project budget (USD)");
+  assert.equal(rows[0][27], "Budget");
   assert.equal(rows[1][27], lead.budget);
-  for (const value of [lead.company, lead.phone, lead.budget, "Budget (USD)"]) {
+  for (const value of [lead.company, lead.phone, lead.budget, "Budget"]) {
     assert.ok(msg.html.includes(value) && msg.text.includes(value));
   }
+  assert.ok(!msg.text.includes("USD") && !msg.html.includes("USD"));
   assert.ok(msg.text.includes(lead.message));
   assert.equal(rows[1][20], "accepted");
   assert.equal(rows[1][24], "resend-test-receipt");
+});
+
+test("updating the budget header preserves existing dollar amounts and queued email labels", () => {
+  const f = fixture([[200, { id: "old" }], [200, { id: "new" }]]);
+  f.post({ ...lead, budget: "$500 - $1000" });
+  const rows = f.tables.get("Leads").cells;
+  rows[0][27] = "Project budget (USD)";
+  f.post(lead);
+  assert.equal(rows[0][27], "Budget");
+  assert.equal(rows[1][27], "$500 - $1000");
+  f.api.sendPendingEnquiries();
+  assert.ok(JSON.parse(f.requests[0].payload).text.includes("Budget (USD): $500 - $1000"));
+  assert.ok(JSON.parse(f.requests[1].payload).text.includes("Budget: " + lead.budget));
 });
 
 test("temporary failures retry with the same key and payload; permanent rejection is visible", () => {
@@ -168,7 +182,7 @@ test("meeting feedback saves one labeled lead and sends one rated email across r
   assert.equal(f.requests.length, 1);
   const msg = JSON.parse(f.requests[0].payload);
   assert.equal(msg.reply_to, data.email);
-  assert.ok(!msg.html.includes("Budget (USD)") && !msg.text.includes("Budget (USD)"));
+  assert.ok(!msg.html.includes(">Budget<") && !msg.text.includes("Budget:"));
   assert.match(msg.subject, /meeting feedback · 4 \/ 5/);
   assert.ok(msg.html.includes("4 / 5") && msg.html.includes("Asha &amp; Co") && msg.html.includes("&lt;script&gt;"));
   assert.ok(msg.text.includes(lead.message));

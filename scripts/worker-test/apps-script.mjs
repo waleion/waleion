@@ -24,7 +24,7 @@ const appsScriptFixture = {
       throw new Error("Missing webhook authentication or consent record");
     }
     if (data.record_type === "enquiry" &&
-        (data.budget !== "$500 - $1000" || data.company !== "Example Studio" || data.phone !== "+12025550147")) {
+        (data.budget !== "₹35,000 - ₹50,000" || data.company !== "Example Studio" || data.phone !== "+12025550147")) {
       throw new Error("Incomplete project enquiry");
     }
     if (data.name === "Lost confirmation") {

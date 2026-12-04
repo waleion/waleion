@@ -35,10 +35,10 @@ function ProjectBudgetField() {
   return (
     <Select.Root name="budget" required modal={false}>
       <Select.Trigger
-        aria-label="Project budget in US dollars"
+        aria-label="Select budget"
         className={cn(fieldClass, "flex w-full items-center justify-between gap-3 border text-left text-foreground outline-none data-placeholder:text-muted-foreground md:text-sm")}
       >
-        <Select.Value placeholder="Project budget (USD)" />
+        <Select.Value placeholder="Select budget" />
         <Select.Icon><ChevronDown aria-hidden className="size-4 text-muted-foreground" /></Select.Icon>
       </Select.Trigger>
       <Select.Portal>
@@ -342,7 +342,7 @@ export function ContactForm() {
             : error === "missing"
               ? "Enter your name, work email, company name, and project message."
               : error === "budget"
-                ? "Choose a project budget from the list."
+                ? "Select a budget from the list."
                 : error === "phone"
                   ? "Enter a valid phone number for the selected country."
                   : error === "message"
