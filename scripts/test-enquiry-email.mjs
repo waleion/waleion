@@ -13,7 +13,9 @@ function fixture(responses = []) {
   let sequence = 0;
   function newSheet(name) {
     const cells = [];
+    let allocated = 26;
     const sheet = {
+      getMaxColumns: () => allocated, insertColumnsAfter: (_, count) => { allocated += count; },
       cells, getLastRow: () => cells.length, getLastColumn: () => cells[0]?.length || 0,
       appendRow: values => cells.push([...values]),
       getRange(row, col, height = 1, width = 1) {
@@ -137,4 +139,40 @@ test("receipt checks confirm only a matching saved lead and never write a new ro
   assert.equal(check(id, "wrong").ok, false);
   assert.equal(check(id.replace("2305", "2306")).ok, false);
   assert.equal(f.tables.get("Leads").cells.length, 2);
+});
+
+test("meeting feedback saves one labeled lead and sends one rated email across retries", () => {
+  const f = fixture([[200, { id: "meeting-delivery" }]]);
+  const data = { ...lead, record_type: "meeting_feedback", notification_id: "meeting-33055b27-5555-4b12-af08-82335e5513ba", rating: 4 };
+  const submit = fields => f.post({ meeting_feedback: { ...data, ...fields } });
+  assert.equal(submit({ rating: 6 }).ok, false);
+  assert.equal(submit({ notification_id: "bad" }).ok, false);
+  assert.equal(submit({ webhook_secret: "bad" }).ok, false);
+  assert.equal(submit({}).ok, true);
+  assert.equal(submit({}).ok, true);
+  const rows = f.tables.get("Leads").cells;
+  assert.equal(rows.length, 2);
+  assert.equal(rows[1][6], "Meeting Feedback");
+  assert.equal(rows[1][26], 4);
+  assert.equal(f.post({ enquiry_receipt: { id: data.notification_id, webhook_secret: "fixture" } }).ok, true);
+  f.api.sendPendingEnquiries();
+  assert.equal(submit({}).ok, true);
+  f.api.sendPendingEnquiries();
+  assert.equal(f.requests.length, 1);
+  const msg = JSON.parse(f.requests[0].payload);
+  assert.equal(msg.reply_to, data.email);
+  assert.match(msg.subject, /meeting feedback · 4 \/ 5/);
+  assert.ok(msg.html.includes("4 / 5") && msg.html.includes("Asha &amp; Co") && msg.html.includes("&lt;script&gt;"));
+  assert.ok(msg.text.includes(lead.message));
+});
+
+test("anonymous rating-only submissions need no attendee data or comment", () => {
+  const f = fixture([[200, { id: "anonymous-delivery" }]]);
+  assert.equal(f.post({ meeting_feedback: { record_type: "meeting_feedback", rating: 5,
+    notification_id: "meeting-43055b27-5555-4b12-af08-82335e5513ba", webhook_secret: "fixture" } }).ok, true);
+  f.api.sendPendingEnquiries();
+  const msg = JSON.parse(f.requests[0].payload);
+  assert.equal(msg.reply_to, undefined);
+  assert.ok(msg.text.includes("Rating: 5 / 5") && msg.text.includes("No written feedback."));
+  assert.ok(!msg.html.includes("mailto:") && !msg.html.includes(">Contact details</h2>"));
 });

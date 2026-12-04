@@ -42,8 +42,10 @@ export async function postToAppsScript(payload: Record<string, unknown>): Promis
   const secret = process.env.CONTACT_WEBHOOK_SECRET?.trim();
   if (!url || !isDeploymentUrl(url) || !secret) return { ok: false, reason: "config" };
 
-  const receipt = payload.record_type === "enquiry" ? crypto.randomUUID() : undefined;
-  const result = await callReceiver(url, { ...payload, notification_id: receipt, webhook_secret: secret }, 30000);
+  const meeting = payload.record_type === "meeting_feedback";
+  const receipt = meeting ? String(payload.notification_id) : payload.record_type === "enquiry" ? crypto.randomUUID() : undefined;
+  const record = { ...payload, notification_id: receipt, webhook_secret: secret };
+  const result = await callReceiver(url, meeting ? { meeting_feedback: record } : record, 30000);
   if (result?.ok === true) return { ok: true };
   if (receipt) {
     const confirmation = await callReceiver(url, { enquiry_receipt: { id: receipt, webhook_secret: secret } }, 20000);

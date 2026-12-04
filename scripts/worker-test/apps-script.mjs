@@ -9,6 +9,13 @@ const appsScriptFixture = {
       throw new Error("Unexpected outbound request");
     }
     const data = await request.json();
+    if (data.meeting_feedback) {
+      const entry = data.meeting_feedback;
+      if (entry.webhook_secret !== "local-fixture" || entry.source !== "Meeting Feedback" || entry.rating !== 5 ||
+        !entry.notification_id.startsWith("meeting-") || !entry.consent_timestamp) return Response.json({ ok: false });
+      savedReceipts.add(entry.notification_id);
+      return Response.json({ ok: true });
+    }
     if (data.enquiry_receipt) {
       const { id, webhook_secret } = data.enquiry_receipt;
       return Response.json({ ok: webhook_secret === "local-fixture" && savedReceipts.has(id), receipt: id });

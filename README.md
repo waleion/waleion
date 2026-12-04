@@ -91,3 +91,11 @@ Run `node --test scripts/test-enquiry-email.mjs` for isolated receiver, renderin
 
 
 For a live localhost contact-form test, set `WALEION_DEV_LIVE_ENQUIRIES=true` in `.env.development.local` and run `npm run dev`. With the private form settings unset, a valid submission from localhost is sent through the production contact endpoint. It creates a real lead labelled **Local contact form** and emails the Waleion team. The confirmation stays on localhost. For isolated testing with a separate Sheets receiver, configure the private form settings instead.
+
+### Post-meeting feedback
+
+Use `https://waleion.com/meeting-thank-you` in meeting follow-ups or as a booking provider’s post-meeting link. The contact form keeps its own `/thank-you` destination. The public feedback link accepts a rating alone. Attendees may add a comment, name, or email.
+
+For individual invitations, pass the booking system’s **per-attendee, per-meeting UUID** as `invitee_uuid` in the fragment or query. Retries and repeat visits with the same UUID share one submission. Do not use a shared event UUID for multiple attendees. On the generic link a browser remembers its submission for twelve hours. “Rate another meeting” starts a separate response. To prefill optional details, pass URL-encoded `name` and `email` in the URL fragment, alongside the UUID, so identity fields stay out of server request URLs.
+
+The existing Apps Script receiver stores feedback in **Leads**, with source **Meeting Feedback**, the comment in **Message**, and a numeric **Meeting rating** column. Its existing Resend queue notifies the studio. Deploy the matching Apps Script version on the existing web app when updating the receiver. The meeting page uses the same private settings and optional local forwarding as the contact form.

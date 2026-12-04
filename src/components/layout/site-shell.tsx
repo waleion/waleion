@@ -20,7 +20,7 @@ export function SiteShell({ children, footer }: SiteShellProps) {
   const segment = useSelectedLayoutSegment();
   const pathname = usePathname();
   const isProject = segment === "projects";
-  const showFooter = !isProject && pathname !== "/thank-you" && segment !== "/_not-found";
+  const showFooter = !isProject && pathname !== "/thank-you" && pathname !== "/meeting-thank-you" && segment !== "/_not-found";
 
   return (
     <div className="relative flex min-h-dvh min-w-0 flex-col overflow-x-clip bg-[var(--hero-bg)]">

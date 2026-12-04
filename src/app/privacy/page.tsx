@@ -34,6 +34,9 @@ const sections = [
           If you email us directly, we receive your email address and the contents of your message.
         </p>
         <p>
+          <strong>Meeting feedback.</strong> We use your rating and any comments to improve our meetings. Sharing your name or email is optional.
+        </p>
+        <p>
           <strong>Privacy requests.</strong> We ask for your name, email, the type of request,
           and enough detail to identify the information involved. Please leave passwords,
           payment details, identity documents, and children’s personal information out of these forms.
@@ -69,7 +72,7 @@ const sections = [
     body: (
       <p>
         Our website uses Google Apps Script and Google Sheets to receive and organise form
-        submissions. Resend sends our team an email with the contact details and message from each project enquiry.
+        submissions. Resend sends our team an email with the contact details and message from each project enquiry. Meeting ratings and feedback are also stored in the Leads sheet and emailed to our team.
         Our hosting and network providers
         may process technical information, such as an IP address and browser details, to deliver
         the site and protect it from misuse. We also use IP addresses to limit repeated form submissions.

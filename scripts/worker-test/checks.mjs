@@ -15,7 +15,7 @@ const runtimeChecks = {
     console.log(await checkWorker(send));
     const sitemap = await (await send("/sitemap.xml")).text();
     const mobilePaths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname);
-    mobilePaths.push("/thank-you", "/missing-page");
+    mobilePaths.push("/thank-you", "/meeting-thank-you", "/missing-page");
     const mobileAgent = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Mobile Safari/604.1";
     for (const path of mobilePaths) {
       const page = await env.APP.fetch(origin + path, { headers: { host: "waleion.com", "user-agent": mobileAgent } });
@@ -40,6 +40,24 @@ const runtimeChecks = {
       }
       await response.body?.cancel();
     }
+    const feedback = { rating: "5", submission_id: "6a055b27-5555-4b12-af08-82335e5513ba" };
+    async function checkFeedback(fields, status, from = origin, binding = env.APP) {
+      const res = await binding.fetch(origin + "/api/meeting-feedback", { method: "POST",
+        headers: { host: "waleion.com", origin: from, "CF-Connecting-IP": "192.0.2." + ++ip },
+        body: new URLSearchParams(fields),
+      });
+      const body = await res.json();
+      if (res.status !== status || body.ok !== (status === 200)) throw new Error("Meeting feedback HTTP " + res.status + ", expected " + status);
+    }
+    await checkFeedback(feedback, 200);
+    await checkFeedback({ ...feedback, feedback: "Useful discussion.", name: "Test", email: "test@example.com" }, 200);
+    await checkFeedback({ ...feedback, rating: "0" }, 422);
+    await checkFeedback({ ...feedback, rating: "4.5" }, 422);
+    await checkFeedback({ ...feedback, feedback: "x".repeat(1001) }, 422);
+    await checkFeedback({ ...feedback, email: "invalid" }, 422);
+    await checkFeedback({ ...feedback, submission_id: "invalid" }, 422);
+    await checkFeedback(feedback, 403, "https://other.example");
+    await checkFeedback(feedback, 503, origin, env.UNCONFIGURED);
     const enquiry = "/api/contact";
     const dataRights = "/api/data-rights";
     await post(enquiry, contact, "/thank-you");

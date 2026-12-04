@@ -11,7 +11,7 @@
  * 7. Copy the Web app URL into GOOGLE_APPS_SCRIPT_URL
  *
  * Tabs:
- *   Leads — project enquiries
+ *   Leads — project enquiries and meeting feedback
  *   DataRightsRequests — data-principal requests (not returned to the website)
  */
 
@@ -30,6 +30,8 @@ function safeCell(value) {
 }
 
 function ensureHeaders(sheet, headers) {
+  const allocated = sheet.getMaxColumns();
+  if (allocated < headers.length) sheet.insertColumnsAfter(allocated, headers.length - allocated);
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(headers);
     return;
@@ -45,16 +47,22 @@ function isNotificationId(value) {
   return typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
 }
 
+function isMeetingId(id) {
+  return typeof id === "string" && /^meeting-[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id);
+}
+
+function hasReceipt(sheet, id) {
+  const last = sheet ? sheet.getLastRow() : 0;
+  return last > 1 && !!sheet.getRange(2, MAIL_COLUMN, last - 1, 1)
+    .createTextFinder(id).matchEntireCell(true).findNext();
+}
+
 function enquiryReceipt(query) {
   let saved = false;
-  if (authorised(query) && isNotificationId(query.id)) {
+  if (authorised(query) && (isNotificationId(query.id) || isMeetingId(query.id))) {
     const sheetId = PropertiesService.getScriptProperties().getProperty("SPREADSHEET_ID");
     const sheet = SpreadsheetApp.openById(sheetId).getSheetByName("Leads");
-    const lastRow = sheet ? sheet.getLastRow() : 0;
-    if (lastRow > 1) {
-      saved = !!sheet.getRange(2, MAIL_COLUMN, lastRow - 1, 1)
-        .createTextFinder(query.id).matchEntireCell(true).findNext();
-    }
+    saved = hasReceipt(sheet, query.id);
   }
   return ContentService.createTextOutput(JSON.stringify(saved ? { ok: true, receipt: query.id } : { ok: false }))
     .setMimeType(ContentService.MimeType.JSON);
@@ -62,7 +70,8 @@ function enquiryReceipt(query) {
 
 function doPost(e) {
   try {
-    const data = JSON.parse(e.postData.contents || "{}");
+    const body = JSON.parse(e.postData.contents || "{}");
+    const data = body?.meeting_feedback ?? body;
 
     if (data?.enquiry_receipt) return enquiryReceipt(data.enquiry_receipt);
     if (!authorised(data)) {
@@ -71,6 +80,10 @@ function doPost(e) {
       ).setMimeType(ContentService.MimeType.JSON);
     }
 
+    const meeting = data.record_type === "meeting_feedback";
+    if (meeting && (!isMeetingId(data.notification_id) || !Number.isInteger(data.rating) || data.rating < 1 || data.rating > 5)) {
+      throw new Error("Invalid meeting feedback");
+    }
     const lock = LockService.getScriptLock();
     lock.waitLock(5000);
     try {
@@ -110,6 +123,9 @@ function doPost(e) {
         ].map(safeCell));
       } else {
         const sheet = ss.getSheetByName("Leads") || ss.insertSheet("Leads");
+        if (meeting && hasReceipt(sheet, data.notification_id)) {
+          return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+        }
         ensureHeaders(sheet, [
           "Timestamp",
           "Name",
@@ -130,7 +146,7 @@ function doPost(e) {
           "Consent Timestamp",
           "Notice Version",
           "Source Form",
-          ...MAIL_COLUMNS,
+          ...MAIL_COLUMNS, "Meeting rating",
         ]);
         sheet.appendRow([
           new Date(),
@@ -139,7 +155,7 @@ function doPost(e) {
           data.phone || "",
           data.company || "",
           data.message || "",
-          data.source || "",
+          meeting ? "Meeting Feedback" : data.source || "",
           data.utm_source || "",
           data.utm_medium || "",
           data.utm_campaign || "",
@@ -152,7 +168,8 @@ function doPost(e) {
           data.consent_timestamp || "",
           data.notice_version || "",
           data.source_form || "",
-          isNotificationId(data.notification_id) ? data.notification_id : Utilities.getUuid(), "pending", 0, "", "", "", "",
+          meeting || isNotificationId(data.notification_id) ? data.notification_id : Utilities.getUuid(), "pending", 0, "", "", "", "",
+          meeting ? data.rating : "",
         ].map(safeCell));
       }
       SpreadsheetApp.flush();
@@ -200,6 +217,11 @@ function escapeMailHtml(value) {
 
 function enquiryEmail(row) {
   const [date, name, email, phone, company, message] = row;
+  const meeting = row[6] === "Meeting Feedback" && Number.isInteger(row[26]);
+  const title = meeting ? "Meeting feedback" : "New project enquiry";
+  const messageLabel = meeting ? "Feedback" : "Message";
+  const note = meeting && !message ? "No written feedback." : message;
+  const rating = meeting ? row[26] + " / 5" : "";
   const received = Utilities.formatDate(new Date(date), "Asia/Kolkata", "dd MMM yyyy, h:mm a") + " IST";
   const fields = [["Name", name], ["Email", email], ["Company", company], ["Phone", phone]].filter(([, value]) => value);
   // Use fixed label widths and an explicit left edge, even in table-based mail clients.
@@ -213,7 +235,7 @@ function enquiryEmail(row) {
     <tr><td align="center" style="padding-top:24px;text-align:center">
       <table role="presentation" align="center" cellpadding="0" cellspacing="0" style="margin:0 auto"><tr>
         <td align="center" bgcolor="#222320" style="border-radius:10px;mso-padding-alt:12px 21px">
-          <a href="mailto:${escapeMailHtml(encodeURIComponent(email).replace("%40", "@"))}" style="display:inline-block;padding:12px 21px;color:#ffffff;font-size:15px;line-height:20px;font-weight:600;text-decoration:none">Reply to enquiry</a>
+          <a href="mailto:${escapeMailHtml(encodeURIComponent(email).replace("%40", "@"))}" style="display:inline-block;padding:12px 21px;color:#ffffff;font-size:15px;line-height:20px;font-weight:600;text-decoration:none">${meeting ? "Reply to attendee" : "Reply to enquiry"}</a>
         </td>
       </tr></table>
     </td></tr>` : "";
@@ -235,20 +257,21 @@ function enquiryEmail(row) {
 <tr><td class="paper-pad" align="left" style="padding:32px 36px;font-family:Arial,Helvetica,sans-serif;text-align:left">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;table-layout:fixed;text-align:left">
 <tr><td align="center" style="padding:0 0 22px;border-bottom:1px solid #deddd7;text-align:center">
-  <img src="https://waleion.com/brand/logos/waleion-email-ink.png" alt="Waleion" width="132" height="28" style="display:block;margin:0 auto;width:132px;height:28px;border:0;font:600 20px/28px Arial,Helvetica,sans-serif;color:#222320">
+  <img src="https://waleion.com/brand/logos/waleion-email-ink.png?v=mixed-case" alt="Waleion" width="132" height="28" style="display:block;margin:0 auto;width:132px;height:28px;border:0;font:600 20px/28px Arial,Helvetica,sans-serif;color:#222320">
 </td></tr>
 <tr><td align="left" style="padding:26px 0 0">
-  <h1 class="mail-title" style="margin:0;font-size:32px;line-height:38px;font-weight:700;letter-spacing:-1.1px;color:#20211f">New project enquiry</h1>
+  <h1 class="mail-title" style="margin:0;font-size:32px;line-height:38px;font-weight:700;letter-spacing:-1.1px;color:#20211f">${title}</h1>
   <p style="margin:7px 0 0;font-size:14px;line-height:21px;color:#615f59">${received}</p>
 </td></tr>
+${meeting ? `<tr><td style="padding:22px 0 0;font-weight:600;color:#76562d">Rating &nbsp; ${rating}</td></tr>` : ""}
 <tr><td align="left" style="padding:26px 0 24px">
-  <h2 style="margin:0 0 8px;font-size:16px;line-height:22px;font-weight:700;color:#222320">Message</h2>
-  <p style="margin:0;font-size:16px;line-height:25px;color:#333430;overflow-wrap:anywhere;word-break:break-word">${escapeMailHtml(message).replace(/\r\n?|\n/g, "<br>")}</p>
+  <h2 style="margin:0 0 8px;font-size:16px;line-height:22px;font-weight:700;color:#222320">${messageLabel}</h2>
+  <p style="margin:0;font-size:16px;line-height:25px;color:#333430;overflow-wrap:anywhere;word-break:break-word">${escapeMailHtml(note).replace(/\r\n?|\n/g, "<br>")}</p>
 </td></tr>
-<tr><td align="left" style="padding:22px 0 0;border-top:1px solid #deddd7">
+${fields.length ? `<tr><td align="left" style="padding:22px 0 0;border-top:1px solid #deddd7">
   <h2 style="margin:0 0 8px;font-size:16px;line-height:22px;font-weight:700;color:#222320">Contact details</h2>
   <table width="100%" cellpadding="0" cellspacing="0" style="width:100%;table-layout:fixed;text-align:left">${details}</table>
-</td></tr>
+</td></tr>` : ""}
 ${replyLink}
 </table></td></tr></table>
 <!--[if mso]></td></tr></table><![endif]-->
@@ -256,8 +279,8 @@ ${replyLink}
   return {
     from: MAIL_FROM, to: [MAIL_TO],
     ...(canReply ? { reply_to: email } : {}),
-    subject: "New Waleion enquiry from " + String(name).replace(/[\r\n\t]+/g, " ").trim(),
-    html, text: ["Waleion", "New project enquiry", received, "", "Message", message, "", "Contact details",
+    subject: (meeting ? "Waleion meeting feedback · " + rating + (name ? " from " : "") : "New Waleion enquiry from ") + String(name).replace(/[\r\n\t]+/g, " ").trim(),
+    html, text: ["Waleion", title, received, ...(meeting ? ["Rating: " + rating] : []), "", messageLabel, note, ...(fields.length ? ["", "Contact details"] : []),
       ...fields.map(([label, value]) => label + ": " + value)].join("\n"),
   };
 }
@@ -304,7 +327,7 @@ function claimNotificationJobs(sheet) {
       sheet.getRange(rowNumber, MAIL_COLUMN + 1, 1, 4).setValues([
         ["sending", attempt, first || new Date(now), new Date(now + 8 * 60000)],
       ]);
-      jobs.push({ id, attempt, rowNumber, row: sheet.getRange(rowNumber, 1, 1, 6).getValues()[0] });
+      jobs.push({ id, attempt, rowNumber, row: sheet.getRange(rowNumber, 1, 1, Math.min(sheet.getLastColumn(), 27)).getValues()[0] });
     }
     SpreadsheetApp.flush();
     return jobs;

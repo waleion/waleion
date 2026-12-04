@@ -8,6 +8,13 @@ export function usesLiveEnquiryReceiver(requestUrl: URL) {
     !process.env.GOOGLE_APPS_SCRIPT_URL && !process.env.CONTACT_WEBHOOK_SECRET;
 }
 
+export async function forwardLocalForm(path: "/api/contact" | "/api/meeting-feedback", body: URLSearchParams) {
+  return fetch(new URL(path, SITE.url), {
+    method: "POST", headers: { Origin: SITE.url }, body,
+    redirect: "manual", cache: "no-store", signal: AbortSignal.timeout(60000),
+  });
+}
+
 export async function forwardLocalEnquiry(form: FormData, localOrigin: URL): Promise<URL> {
   const body = new URLSearchParams();
   for (const [key, value] of form) {
@@ -16,10 +23,7 @@ export async function forwardLocalEnquiry(form: FormData, localOrigin: URL): Pro
   body.set("source", "Local contact form");
   body.set("page", new URL("/contact", localOrigin).href);
 
-  const response = await fetch(new URL("/api/contact", SITE.url), {
-    method: "POST", headers: { Origin: SITE.url }, body,
-    redirect: "manual", cache: "no-store", signal: AbortSignal.timeout(60000),
-  });
+  const response = await forwardLocalForm("/api/contact", body);
   await response.body?.cancel();
   const location = response.headers.get("location");
   if (response.status === 303 && location) {

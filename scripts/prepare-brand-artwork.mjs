@@ -24,8 +24,8 @@ const svg = (w, h, title, art) =>
 
 const formats = {
   glyph: { w: 620, h: 510, art: glyph },
-  inline: { w: 508, h: 106, art: group(glyph, 1, 9.4, 0.171) + group(word, 133.5, 20.4, 2.04) },
-  stacked: { w: 368, h: 259, art: group(glyph, 92.55, 12.5, 0.295) + group(word, 7.4, 184.8, 1.93) },
+  inline: { w: 508, h: 106, art: group(glyph, 2, 0, 0.20) + group(word, 145, 17, 1) },
+  stacked: { w: 368, h: 259, art: group(glyph, 89, 0, 0.30) + group(word, 2, 178, 1) },
 };
 const palette = { ink: "#161616", graphite: "#62666D", ivory: "#FAF0E2", white: "#FFFFFF" };
 const staging = await mkdtemp(path.join(tmpdir(), "waleion-brand-"));
@@ -45,7 +45,7 @@ try {
     }
   }
   await writeFile(path.join(staging, "palette.json"), JSON.stringify(palette, null, 2));
-  await writeFile(path.join(staging, "Usage.txt"), "Waleion brand assets\n\nUse the glyph for compact spaces, the inline logo for headers, and the stacked logo for square compositions. Use the supplied outlined WALEION lettering at its original proportions and spacing. Choose ink or graphite on light backgrounds and ivory or white on dark backgrounds. PNGs are transparent and 1200px wide.\n\nGeist is used for headings and body text. Geist Mono is used for technical labels.\n");
+  await writeFile(path.join(staging, "Usage.txt"), "Waleion brand assets\n\nUse the glyph for compact spaces, the inline logo for headers, and the stacked logo for square compositions. Use the supplied outlined Waleion lettering at its original proportions and spacing. Choose ink or graphite on light backgrounds and ivory or white on dark backgrounds. PNGs are transparent and 1200px wide.\n\nGeist is used for headings and body text. Geist Mono is used for technical labels.\n");
   entries.push("palette.json", "Usage.txt");
   const stamp = new Date("2000-01-01T00:00:00Z");
   for (const entry of entries) await utimes(path.join(staging, entry), stamp, stamp);
@@ -59,10 +59,12 @@ const construction = `<defs><pattern id="grid" width="42" height="42" patternUni
 <g transform="translate(-80 -155) rotate(-9 800 270)">
   <rect width="2000" height="900" fill="url(#grid)"/>
   <g fill="none" stroke="#524D45" stroke-width="2">${group(glyph, 35, 90, 1.02)}</g>
-  <g fill="none" stroke="#524D45" stroke-width=".65">${group(word, 680, 210, 6.3)}</g>
+  <g fill="none" stroke="#524D45" stroke-width=".65">${group(word, 680, 210, 3.2)}</g>
   <g fill="none" stroke="#877b69" stroke-width="1"><circle cx="346" cy="262" r="178"/><circle cx="346" cy="262" r="218"/><path d="M-10 90H1900M-10 608H1900M-10 481H1900M35 20V720M666 20V720M14 55L450 720M659 55L228 720"/></g>
 </g>`;
 await writeFile(`${brand}/construction.svg`, svg(1600, 560, "Waleion logo construction drawing", construction));
 await writeFile("public/images/logo.svg", wordSource);
 const preview = svg(1200, 630, "Waleion brand assets", `<rect width="1200" height="630" fill="#FAF0E2"/><g fill="#161616">${group(formats.inline.art, 294, 173, 1.205)}</g><text x="600" y="397" text-anchor="middle" font-size="58" font-family="Helvetica,sans-serif" fill="#161616">Brand assets</text>`);
 await sharp(Buffer.from(preview)).png().toFile(`${brand}/social-preview.png`);
+
+await sharp(Buffer.from(await master("inline-ink")), { density: 144 }).resize(396).png().toFile(`${brand}/logos/waleion-email-ink.png`);

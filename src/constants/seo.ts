@@ -55,6 +55,12 @@ export const PAGE_SEO = {
     path: "/thank-you",
     noIndex: true,
   },
+  meetingFeedback: {
+    title: "Meeting feedback | Waleion",
+    description: "Thank you for meeting with Waleion. Rate our conversation and share a note with the studio.",
+    path: "/meeting-thank-you",
+    noIndex: true,
+  },
   industries: {
     title: "Software by Industry | Waleion",
     description:
