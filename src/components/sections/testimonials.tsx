@@ -10,7 +10,6 @@ import {
 import { FadeUp, Stagger, StaggerItem } from "@/components/animations/reveal";
 import { buttonVariants } from "@/components/ui/button";
 import { shippedProjects } from "@/data/projects";
-import { CTA_NAV } from "@/constants/navigation";
 import { cn } from "@/lib/utils";
 
 /**
@@ -60,7 +59,7 @@ export function Testimonials() {
           Have a product idea to build?
         </p>
         <Link
-          href={CTA_NAV.href}
+          href="/contact"
           className={cn(
             buttonVariants({ size: "lg" }),
             "rounded-full px-6",

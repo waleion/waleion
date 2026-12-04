@@ -78,8 +78,8 @@ export function MobileNav({ activeHref, open, onOpenChange }: {
               aria-label="Mobile"
               className={cn(
                 "mobile-nav-panel",
-                "fixed inset-x-0 top-[var(--header-height)] z-50 max-h-[calc(100dvh-var(--header-height))] overflow-y-auto overscroll-contain",
-                "border-b border-black/[0.06] bg-[var(--hero-bg)] px-4 py-5 shadow-[0_16px_40px_rgba(0,0,0,0.08)]",
+                "fixed z-50 overflow-y-auto overscroll-contain rounded-3xl",
+                "border border-black/[0.06] bg-[var(--hero-bg)] px-4 py-5 shadow-[0_16px_40px_rgba(0,0,0,0.08)]",
                 "dark:border-white/10 dark:bg-[#12100e]"
               )}
               initial={{ opacity: 0, y: -8 }}

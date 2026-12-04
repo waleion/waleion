@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { CTA_NAV } from "@/constants/navigation";
 import { PageSection } from "@/components/layout/page-section";
 import { SectionHeader } from "@/components/layout/section-header";
 import { FadeUp, Stagger, StaggerItem } from "@/components/animations/reveal";
@@ -123,8 +123,8 @@ export function WhyWaleion() {
           <p className="text-sm text-muted-foreground">
             Let&apos;s Build Something That Lasts
           </p>
-          <Link
-            href="/contact"
+          <a
+            href={CTA_NAV.href}
             className={cn(
               buttonVariants({ size: "lg" }),
               "rounded-full px-6",
@@ -132,7 +132,7 @@ export function WhyWaleion() {
             )}
           >
             Schedule a Discovery Call
-          </Link>
+          </a>
           <p className="max-w-md text-xs leading-relaxed text-muted-foreground md:text-sm">
             Next, see how we turn ideas into successful products—our process,
             step by step.

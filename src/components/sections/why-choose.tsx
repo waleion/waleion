@@ -1,7 +1,7 @@
 import { PageSection } from "@/components/layout/page-section";
 import { SectionHeader } from "@/components/layout/section-header";
 import { FadeUp } from "@/components/animations/reveal";
-import { SmoothAnchor } from "@/components/navigation/smooth-anchor";
+import { CTA_NAV } from "@/constants/navigation";
 import { WhyChooseIcon } from "@/components/sections/why-choose-icons";
 import { whyChooseItems } from "@/data/why";
 import { SITE } from "@/constants/site";
@@ -33,8 +33,8 @@ export function WhyChoose() {
       </ul>
 
       <FadeUp className="flex justify-center">
-        <SmoothAnchor
-          href="/contact"
+        <a
+          href={CTA_NAV.href}
           className={cn(
             "inline-flex items-center rounded-full bg-neutral-950 px-7 py-3 text-sm font-medium text-white",
             "shadow-[0_10px_30px_rgba(0,0,0,0.18)] transition-all duration-300",
@@ -43,7 +43,7 @@ export function WhyChoose() {
           )}
         >
           Reserve Your Slot
-        </SmoothAnchor>
+        </a>
       </FadeUp>
     </PageSection>
   );

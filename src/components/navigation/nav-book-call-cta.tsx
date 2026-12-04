@@ -2,7 +2,6 @@
 
 import { ArrowUpRight } from "lucide-react";
 import { CTA_NAV } from "@/constants/navigation";
-import { SmoothAnchor } from "@/components/navigation/smooth-anchor";
 import { cn } from "@/lib/utils";
 
 type NavBookCallCtaProps = {
@@ -20,11 +19,11 @@ export function NavBookCallCta({
   onNavigate,
 }: NavBookCallCtaProps) {
   return (
-    <SmoothAnchor
+    <a
       href={CTA_NAV.href}
       title={CTA_NAV.description}
       aria-label={CTA_NAV.description}
-      onNavigate={onNavigate}
+      onClick={onNavigate}
       className={cn(
         "group inline-flex h-10 shrink-0 items-center rounded-full bg-neutral-950",
         "shadow-[0_4px_16px_rgba(0,0,0,0.12)]",
@@ -57,6 +56,6 @@ export function NavBookCallCta({
       >
         <ArrowUpRight className="size-3.5" />
       </span>
-    </SmoothAnchor>
+    </a>
   );
 }

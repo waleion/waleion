@@ -49,7 +49,7 @@ function SharpStar({ className }: { className?: string }) {
 
 function HeroCta() {
   return (
-    <SmoothAnchor
+    <a
       href={CTA_NAV.href}
       className={cn(
         styles.callButton,
@@ -69,7 +69,7 @@ function HeroCta() {
         </span>
       </span>
       <span className="whitespace-nowrap text-sm font-medium leading-none text-white">Book a 30-min call</span>
-    </SmoothAnchor>
+    </a>
   );
 }
 
@@ -92,7 +92,7 @@ export function Hero({ children }: { children: ReactNode }) {
             className="mb-6"
           >
             <SmoothAnchor
-              href={CTA_NAV.href}
+              href="/contact"
               className={cn(
                 "inline-flex items-center gap-2 rounded-full border border-border/70 bg-white/80 px-3.5 py-1.5",
                 "text-[0.875rem] font-medium text-foreground shadow-soft-xs backdrop-blur-md",

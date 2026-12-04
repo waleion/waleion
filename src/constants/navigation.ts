@@ -33,7 +33,7 @@ export const MAIN_NAV: NavItem[] = [
 
 export const CTA_NAV: NavLink = {
   label: "Book a Call",
-  href: "/contact",
+  href: "https://cal.com/waleion-njtagu/waleion",
   description: "Schedule a free discovery call with Waleion",
 };
 
