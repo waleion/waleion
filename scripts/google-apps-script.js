@@ -146,7 +146,7 @@ function doPost(e) {
           "Consent Timestamp",
           "Notice Version",
           "Source Form",
-          ...MAIL_COLUMNS, "Meeting rating",
+          ...MAIL_COLUMNS, "Meeting rating", "Project budget (USD)",
         ]);
         sheet.appendRow([
           new Date(),
@@ -170,6 +170,7 @@ function doPost(e) {
           data.source_form || "",
           meeting || isNotificationId(data.notification_id) ? data.notification_id : Utilities.getUuid(), "pending", 0, "", "", "", "",
           meeting ? data.rating : "",
+          meeting ? "" : (data.budget || ""),
         ].map(safeCell));
       }
       SpreadsheetApp.flush();
@@ -223,7 +224,7 @@ function enquiryEmail(row) {
   const note = meeting && !message ? "No written feedback." : message;
   const rating = meeting ? row[26] + " / 5" : "";
   const received = Utilities.formatDate(new Date(date), "Asia/Kolkata", "dd MMM yyyy, h:mm a") + " IST";
-  const fields = [["Name", name], ["Email", email], ["Company", company], ["Phone", phone]].filter(([, value]) => value);
+  const fields = [["Name", name], ["Email", email], ["Company", company], ["Phone", phone], ["Budget (USD)", meeting ? "" : row[27]]].filter(([, value]) => value);
   // Use fixed label widths and an explicit left edge, even in table-based mail clients.
   const details = fields.map(([label, value]) => `
     <tr>
@@ -327,7 +328,7 @@ function claimNotificationJobs(sheet) {
       sheet.getRange(rowNumber, MAIL_COLUMN + 1, 1, 4).setValues([
         ["sending", attempt, first || new Date(now), new Date(now + 8 * 60000)],
       ]);
-      jobs.push({ id, attempt, rowNumber, row: sheet.getRange(rowNumber, 1, 1, Math.min(sheet.getLastColumn(), 27)).getValues()[0] });
+      jobs.push({ id, attempt, rowNumber, row: sheet.getRange(rowNumber, 1, 1, Math.min(sheet.getLastColumn(), 28)).getValues()[0] });
     }
     SpreadsheetApp.flush();
     return jobs;

@@ -32,8 +32,7 @@ export function isValidEmail(value: string) {
   return value.length > 0 && value.length <= FIELD_LIMITS.email && EMAIL_RE.test(value);
 }
 
-export function isValidOptionalPhone(value: string) {
-  if (!value) return true;
+export function isValidPhone(value: string) {
   return PHONE_RE.test(value) && value.length <= FIELD_LIMITS.phone;
 }
 

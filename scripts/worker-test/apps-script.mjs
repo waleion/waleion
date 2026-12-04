@@ -23,6 +23,10 @@ const appsScriptFixture = {
     if (data.webhook_secret !== "local-fixture" || !data.consent_timestamp || !data.notice_version) {
       throw new Error("Missing webhook authentication or consent record");
     }
+    if (data.record_type === "enquiry" &&
+        (data.budget !== "$500 - $1000" || data.company !== "Example Studio" || data.phone !== "+12025550147")) {
+      throw new Error("Incomplete project enquiry");
+    }
     if (data.name === "Lost confirmation") {
       savedReceipts.add(data.notification_id);
       return new Response("Gateway timed out", { status: 504 });

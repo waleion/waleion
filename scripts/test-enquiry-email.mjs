@@ -5,6 +5,7 @@ import test from "node:test";
 
 const program = readFileSync(new URL("./google-apps-script.js", import.meta.url), "utf8");
 const lead = { record_type: "enquiry", name: "Asha & Co", email: "test@example.com",
+  company: "Example Studio", phone: "+12025550147", budget: "$3000 - $5,000",
   message: "A new project\n<script>example</script>", webhook_secret: "fixture" };
 
 function fixture(responses = []) {
@@ -72,7 +73,12 @@ test("a new saved lead generates one internal HTML and text email with a reply a
   assert.equal(msg.from, "Waleion <enquiries@notify.waleion.com>");
   assert.equal(msg.reply_to, lead.email);
   assert.ok(msg.html.includes("Asha &amp; Co") && msg.html.includes("&lt;script&gt;") && !msg.html.includes("<script>"));
-  assert.ok(!msg.html.includes(">Company<") && msg.text.includes(lead.message));
+  assert.equal(rows[0][27], "Project budget (USD)");
+  assert.equal(rows[1][27], lead.budget);
+  for (const value of [lead.company, lead.phone, lead.budget, "Budget (USD)"]) {
+    assert.ok(msg.html.includes(value) && msg.text.includes(value));
+  }
+  assert.ok(msg.text.includes(lead.message));
   assert.equal(rows[1][20], "accepted");
   assert.equal(rows[1][24], "resend-test-receipt");
 });
@@ -154,6 +160,7 @@ test("meeting feedback saves one labeled lead and sends one rated email across r
   assert.equal(rows.length, 2);
   assert.equal(rows[1][6], "Meeting Feedback");
   assert.equal(rows[1][26], 4);
+  assert.equal(rows[1][27], "");
   assert.equal(f.post({ enquiry_receipt: { id: data.notification_id, webhook_secret: "fixture" } }).ok, true);
   f.api.sendPendingEnquiries();
   assert.equal(submit({}).ok, true);
@@ -161,6 +168,7 @@ test("meeting feedback saves one labeled lead and sends one rated email across r
   assert.equal(f.requests.length, 1);
   const msg = JSON.parse(f.requests[0].payload);
   assert.equal(msg.reply_to, data.email);
+  assert.ok(!msg.html.includes("Budget (USD)") && !msg.text.includes("Budget (USD)"));
   assert.match(msg.subject, /meeting feedback · 4 \/ 5/);
   assert.ok(msg.html.includes("4 / 5") && msg.html.includes("Asha &amp; Co") && msg.html.includes("&lt;script&gt;"));
   assert.ok(msg.text.includes(lead.message));

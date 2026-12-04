@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { PROJECT_BUDGETS } from "@/constants/project-budgets";
 import {
   CONSENT_PURPOSES,
   PRIVACY_NOTICE_VERSION,
@@ -13,7 +14,7 @@ import {
   FIELD_LIMITS,
   isHoneypotFilled,
   isValidEmail,
-  isValidOptionalPhone,
+  isValidPhone,
   pick,
 } from "@/lib/leads/fields";
 import { forwardLocalEnquiry, usesLiveEnquiryReceiver } from "@/lib/leads/local-enquiry";
@@ -65,8 +66,9 @@ export async function POST(request: Request) {
     const phone = pick(form, "phone");
     const company = pick(form, "company");
     const message = pick(form, "message");
+    const budget = pick(form, "budget");
 
-    if (!name || name.length > FIELD_LIMITS.name || company.length > FIELD_LIMITS.company || !email || !message) {
+    if (!name || name.length > FIELD_LIMITS.name || !company || company.length > FIELD_LIMITS.company || !email || !message) {
       return redirectTo(contactUrl, { error: "missing" });
     }
 
@@ -74,8 +76,12 @@ export async function POST(request: Request) {
       return redirectTo(contactUrl, { error: "email" });
     }
 
-    if (!isValidOptionalPhone(phone)) {
+    if (!isValidPhone(phone)) {
       return redirectTo(contactUrl, { error: "phone" });
+    }
+
+    if (!PROJECT_BUDGETS.some(range => range === budget)) {
+      return redirectTo(contactUrl, { error: "budget" });
     }
 
     if (message.length > FIELD_LIMITS.message) {
@@ -94,6 +100,7 @@ export async function POST(request: Request) {
       email,
       phone,
       company,
+      budget,
       message,
       source: clip(pick(form, "source") || "Contact Page", FIELD_LIMITS.source),
       utm_source: clip(pick(form, "utm_source"), FIELD_LIMITS.utm),

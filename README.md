@@ -83,7 +83,7 @@ The production Worker serves [waleion.com](https://waleion.com). The www hostnam
 
 Install the repository’s `scripts/google-apps-script.js` in the existing Waleion receiver. Set its `RESEND_API_KEY` Script Property and run `installEnquiryNotifications` as the owner. Update the existing web app deployment to the saved version. The time trigger runs the current saved script once a minute.
 
-Each new enquiry is saved to the Leads sheet with a notification ID. The trigger emails hello.waleion@gmail.com from enquiries@notify.waleion.com. Reply goes to the enquirer. The notification includes contact details and the project message. Existing leads and data-rights requests are excluded.
+Each new enquiry is saved to the Leads sheet with a notification ID. The trigger emails hello.waleion@gmail.com from enquiries@notify.waleion.com. Reply goes to the enquirer. The contact form requires a name, work email, company, phone, project budget in USD and project message. The receiver saves the selected range in the trailing **Project budget (USD)** column of **Leads** and includes it in both the HTML and plain-text notifications. Earlier leads have an empty budget cell. Existing leads and data-rights requests are excluded.
 
 The Leads tab records the send status and Resend email ID. An accepted receipt means Resend accepted the message. Use the ID in Resend to check delivery or bounces. Temporary failures retry with the same idempotency key. For rows marked **needs review**, inspect the failure detail and Resend logs before requeuing to avoid duplicate mail.
 

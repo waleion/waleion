@@ -7,7 +7,9 @@ import {
   type FormEvent,
 } from "react";
 import { Autocomplete } from "@base-ui/react/autocomplete";
-import { ArrowUpRight, ChevronDown, Loader2 } from "lucide-react";
+import { Select } from "@base-ui/react/select";
+import { PROJECT_BUDGETS } from "@/constants/project-budgets";
+import { ArrowUpRight, Check, ChevronDown, Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { buttonVariants } from "@/components/ui/button";
@@ -28,6 +30,34 @@ const emailDomains = [
   "gmail.com", "yahoo.com", "outlook.com", "hotmail.com", "icloud.com",
   "live.com", "proton.me", "protonmail.com", "zoho.com", "aol.com", "rediffmail.com",
 ];
+
+function ProjectBudgetField() {
+  return (
+    <Select.Root name="budget" required modal={false}>
+      <Select.Trigger
+        aria-label="Project budget in US dollars"
+        className={cn(fieldClass, "flex w-full items-center justify-between gap-3 border text-left text-foreground outline-none data-placeholder:text-muted-foreground md:text-sm")}
+      >
+        <Select.Value placeholder="Project budget (USD)" />
+        <Select.Icon><ChevronDown aria-hidden className="size-4 text-muted-foreground" /></Select.Icon>
+      </Select.Trigger>
+      <Select.Portal>
+        <Select.Positioner alignItemWithTrigger={false} sideOffset={6} className="z-50 w-[var(--anchor-width)]">
+          <Select.Popup className="overflow-hidden rounded-2xl border border-black/10 bg-background p-1.5 text-foreground shadow-md dark:border-white/15">
+            <Select.List data-lenis-prevent className="max-h-[min(18rem,var(--available-height))] overflow-y-auto overscroll-contain">
+              {PROJECT_BUDGETS.map(budget => (
+                <Select.Item key={budget} value={budget} className="flex min-h-10 cursor-pointer items-center justify-between gap-2 rounded-xl px-3.5 text-sm outline-none data-highlighted:bg-foreground/10">
+                  <Select.ItemText>{budget}</Select.ItemText>
+                  <Select.ItemIndicator><Check aria-hidden className="size-4" /></Select.ItemIndicator>
+                </Select.Item>
+              ))}
+            </Select.List>
+          </Select.Popup>
+        </Select.Positioner>
+      </Select.Portal>
+    </Select.Root>
+  );
+}
 
 function WorkEmailField() {
   const [email, setEmail] = useState("");
@@ -154,7 +184,7 @@ export function ContactForm() {
   };
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
-    if (phoneDigits && phoneDigits.length < country.min) {
+    if (phoneDigits.length < country.min) {
       event.preventDefault();
       setPhoneError(
         `Enter ${country.min}${country.min === country.max ? "" : `–${country.max}`} digits`
@@ -218,9 +248,10 @@ export function ContactForm() {
           id="company"
           name="company"
           maxLength={120}
-          aria-label="Company name (optional)"
+          required
+          aria-label="Company name"
           autoComplete="organization"
-          placeholder="Company name (optional)"
+          placeholder="Company name"
           className={fieldClass}
         />
         <div className="min-w-0">
@@ -256,12 +287,13 @@ export function ContactForm() {
               ref={phoneRef}
               id="phone_national"
               type="tel"
-              aria-label="Phone number (optional)"
+              required
+              aria-label="Phone number"
               aria-invalid={Boolean(phoneError)}
               aria-describedby={phoneError ? "phone-error" : undefined}
               inputMode="numeric"
               autoComplete="tel-national"
-              placeholder="Phone (optional)"
+              placeholder="Phone number"
               value={phoneDigits}
               onChange={(event) => onPhoneChange(event.target.value)}
               maxLength={country.max}
@@ -275,6 +307,8 @@ export function ContactForm() {
           )}
         </div>
       </div>
+
+      <ProjectBudgetField />
 
       <div>
         <Textarea
@@ -306,18 +340,20 @@ export function ContactForm() {
           {error === "email"
             ? "Please enter a valid email."
             : error === "missing"
-              ? "Name, email, and message are required."
-              : error === "phone"
-                ? "Enter a valid phone number for the selected country."
-                : error === "message"
-                  ? "Message must be 1000 characters or fewer."
-                  : error === "consent"
-                    ? "Please confirm that we may process this enquiry in order to respond."
-                    : error === "rate"
-                      ? "Too many attempts from this network. Please wait a few minutes and try again."
-                      : error === "config"
-                        ? "Form isn’t configured yet. Email us directly for now."
-                        : "Something went wrong. Please try again or email us."}
+              ? "Enter your name, work email, company name, and project message."
+              : error === "budget"
+                ? "Choose a project budget from the list."
+                : error === "phone"
+                  ? "Enter a valid phone number for the selected country."
+                  : error === "message"
+                    ? "Message must be 1000 characters or fewer."
+                    : error === "consent"
+                      ? "Please confirm that we may process this enquiry in order to respond."
+                      : error === "rate"
+                        ? "Too many attempts from this network. Please wait a few minutes and try again."
+                        : error === "config"
+                          ? "Form isn’t configured yet. Email us directly for now."
+                          : "Something went wrong. Please try again or email us."}
         </p>
       ) : null}
 

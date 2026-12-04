@@ -1,5 +1,5 @@
 /** Identifies the notice displayed to visitors and recorded with new submissions. */
-export const PRIVACY_NOTICE_VERSION = "2026-12-04";
+export const PRIVACY_NOTICE_VERSION = "2026-12-05";
 
 export const CONSENT_PURPOSES = {
   enquiry_response: {

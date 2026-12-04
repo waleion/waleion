@@ -1,12 +1,14 @@
 import { z } from "zod";
+import { PROJECT_BUDGETS } from "@/constants/project-budgets";
+import { FIELD_LIMITS, isValidPhone } from "@/lib/leads/fields";
 
 export const contactFormSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters"),
-  email: z.string().email("Enter a valid email address"),
-  company: z.string().optional(),
-  message: z
-    .string()
-    .min(20, "Tell us a bit more about your project (20+ characters)"),
+  name: z.string().trim().min(1).max(FIELD_LIMITS.name),
+  email: z.string().trim().email("Enter a valid email address").max(FIELD_LIMITS.email),
+  company: z.string().trim().min(1).max(FIELD_LIMITS.company),
+  phone: z.string().refine(isValidPhone, "Enter a valid phone number"),
+  budget: z.enum(PROJECT_BUDGETS),
+  message: z.string().trim().min(1).max(FIELD_LIMITS.message),
 });
 
 export type ContactFormValues = z.infer<typeof contactFormSchema>;

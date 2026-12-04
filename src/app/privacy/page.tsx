@@ -29,8 +29,8 @@ const sections = [
     body: (
       <>
         <p>
-          <strong>Project enquiries.</strong> We ask for your name, work email, and a description
-          of your project so we can respond. You can also include your company and phone number.
+          <strong>Project enquiries.</strong> We ask for your name, work email, company name, phone number,
+          project budget range, and a short project description so we can review and respond to your enquiry.
           If you email us directly, we receive your email address and the contents of your message.
         </p>
         <p>
