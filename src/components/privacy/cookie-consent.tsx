@@ -1,0 +1,158 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { analyticsConfigured, updateAnalytics } from "./analytics";
+import { Cookie } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+
+type CookieChoice = "accepted" | "rejected";
+
+const COOKIE_NAME = "waleion_cookie_consent";
+const PREFERENCES_EVENT = "waleion:open-cookie-preferences";
+
+function readCookieChoice(): CookieChoice | null {
+  const value = document.cookie
+    .split(";")
+    .map((cookie) => cookie.trim())
+    .find((cookie) => cookie.startsWith(`${COOKIE_NAME}=`))
+    ?.slice(COOKIE_NAME.length + 1);
+
+  return value === "accepted" || value === "rejected" ? value : null;
+}
+
+function saveCookieChoice(choice: CookieChoice) {
+  const secure = window.location.protocol === "https:" ? "; Secure" : "";
+  document.cookie = `${COOKIE_NAME}=${choice}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+}
+
+export function openCookiePreferences() {
+  window.dispatchEvent(new Event(PREFERENCES_EVENT));
+}
+
+export function CookiePreferencesButton() {
+  return <button type="button" onClick={openCookiePreferences}>Cookie preferences</button>;
+}
+
+export function CookieConsent() {
+  const [choice, setChoice] = useState<CookieChoice | null>(null);
+  const pathname = usePathname();
+  const dialogRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const savedChoice = readCookieChoice();
+    if (savedChoice) setChoice(savedChoice);
+
+    const openPreferences = () => setChoice(null);
+    window.addEventListener(PREFERENCES_EVENT, openPreferences);
+    return () => window.removeEventListener(PREFERENCES_EVENT, openPreferences);
+  }, []);
+
+  useEffect(() => {
+    if (choice !== null) updateAnalytics(choice === "accepted", pathname);
+  }, [choice, pathname]);
+
+  useEffect(() => {
+    if (choice !== null) return;
+
+    const dialog = dialogRef.current;
+    const firstButton = dialog?.querySelector<HTMLButtonElement>("button");
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    firstButton?.focus();
+
+    function keepFocusInside(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        return;
+      }
+
+      if (event.key !== "Tab" || !dialog) return;
+      const focusable = Array.from(
+        dialog.querySelectorAll<HTMLElement>('button, a[href]')
+      );
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    }
+
+    document.addEventListener("keydown", keepFocusInside);
+    return () => {
+      document.removeEventListener("keydown", keepFocusInside);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [choice]);
+
+  if (choice !== null) return null;
+
+  function choose(nextChoice: CookieChoice) {
+    saveCookieChoice(nextChoice);
+    setChoice(nextChoice);
+  }
+
+  return (
+    <div className="cookie-preferences-dialog fixed inset-0 z-[150] bg-transparent">
+      <section
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cookie-consent-title"
+        aria-describedby="cookie-consent-description"
+        className="fixed bottom-4 right-4 max-h-[calc(100dvh-2rem)] w-[min(92vw,32rem)] overflow-auto rounded-2xl border border-black/[0.06] bg-white text-neutral-950 shadow-[0_20px_70px_rgba(0,0,0,0.2)]"
+      >
+        <div className="px-5 pb-5 pt-5 sm:px-7 sm:pt-6">
+          <h2
+            id="cookie-consent-title"
+            className="flex items-center gap-2.5 text-xl font-semibold tracking-tight sm:text-2xl"
+          >
+            <Cookie className="size-6 shrink-0" strokeWidth={1.8} aria-hidden="true" />
+            <span>We value your privacy</span>
+          </h2>
+          <p
+            id="cookie-consent-description"
+            className="mt-4 text-sm leading-relaxed text-neutral-700 sm:text-[1rem]"
+          >
+            We use essential storage to keep this site working.{" "}
+            {analyticsConfigured
+              ? "With your permission, Google Analytics helps us understand which pages people visit."
+              : "Optional analytics is currently turned off."}{" "}
+            You can change your choice anytime from Cookie preferences in the footer.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2 border-y border-neutral-200 px-5 py-4 sm:px-7">
+          <button
+            type="button"
+            onClick={() => choose("accepted")}
+            className="min-h-12 rounded-xl bg-neutral-950 px-4 text-sm font-semibold text-white transition-colors hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2"
+          >
+            Accept all
+          </button>
+          <button
+            type="button"
+            onClick={() => choose("rejected")}
+            className="min-h-12 rounded-xl bg-neutral-950 px-4 text-sm font-semibold text-white transition-colors hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2"
+          >
+            Reject all
+          </button>
+        </div>
+
+        <div className="flex flex-wrap gap-x-6 gap-y-2 px-5 py-4 text-sm sm:px-7">
+          <Link className="underline-offset-4 hover:underline" href="/privacy">
+            Privacy Policy
+          </Link>
+          <Link className="underline-offset-4 hover:underline" href="/terms">
+            Terms of Service
+          </Link>
+        </div>
+      </section>
+    </div>
+  );
+}

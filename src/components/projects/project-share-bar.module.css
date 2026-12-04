@@ -1,0 +1,142 @@
+.handle {
+  display: none;
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: 1fr 1px 2fr 1px repeat(4, 1fr);
+  align-items: center;
+  width: min(100%, 15rem);
+  margin-top: 1.25rem;
+  padding: 0.2rem 0.35rem;
+  border-radius: 0.55rem;
+  background: #f4f4f5;
+  color: #101012;
+}
+
+.navigation {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.control {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  height: 1.85rem;
+  padding: 0;
+  border-radius: 0.3rem;
+  color: inherit;
+  cursor: pointer;
+}
+
+.control svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.control:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.divider {
+  height: 1.15rem;
+  background: #a5a7af;
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(100% + 0.4rem);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.5rem 0.65rem;
+  border-radius: 0.5rem;
+  background: #101012;
+  color: white;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 0.35rem solid transparent;
+  border-bottom: 0;
+  border-top-color: #101012;
+}
+
+.control:focus-visible .tooltip { visibility: visible; }
+
+@media (hover: hover) {
+  .control:hover .tooltip { visibility: visible; }
+}
+
+@media (width < 42rem) {
+  .dock {
+    --dock-height: 2.875rem;
+    position: fixed;
+    z-index: 40;
+    top: clamp(
+      calc(3.75rem + env(safe-area-inset-top)),
+      var(--dock-top, calc(50dvh - var(--dock-height) / 2)),
+      calc(100dvh - var(--dock-height) - 0.5rem - env(safe-area-inset-bottom))
+    );
+    right: env(safe-area-inset-right);
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    height: var(--dock-height);
+    max-width: 100%;
+    padding-left: 2px;
+    color: var(--foreground);
+    background: #fff;
+    border: 1px solid #dededb;
+    border-right: 0;
+    border-radius: 100vmax 0 0 100vmax;
+    box-shadow: 0 2px 10px rgb(20 20 20 / 9%);
+  }
+
+  .handle {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 100%;
+    border-radius: inherit;
+    touch-action: none;
+    user-select: none;
+    cursor: grab;
+  }
+
+  .handle:active { cursor: grabbing; }
+  .handle:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+  .handle svg { width: 1.125rem; height: 1.125rem; }
+
+  .dock[data-open="false"] .bar,
+  .navigation,
+  .navigation + .divider {
+    display: none;
+  }
+
+  .bar {
+    grid-template-columns: 1fr 1px repeat(4, 1fr);
+    width: min(13.8125rem, calc(100vw - 3.25rem - env(safe-area-inset-right)));
+    padding: 0;
+    margin: 0;
+    background: transparent;
+  }
+
+  .control {
+    height: 2.75rem;
+    border-radius: 50%;
+  }
+}

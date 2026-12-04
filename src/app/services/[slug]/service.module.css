@@ -1,0 +1,27 @@
+.page { padding-block: calc(var(--header-height) + 2rem) clamp(3rem, 7vw, 6rem); }
+.crumbs, .links { display: flex; align-items: baseline; flex-wrap: wrap; gap: .4rem 1.25rem; }
+.crumbs { font-size: .9rem; color: var(--muted-foreground); }
+.crumbs a::after { content: "/"; display: inline-block; margin-left: 1rem; color: #aaa59d; }
+.page a:focus-visible, .questions summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.hero, .columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 6vw, 6rem); }
+.hero { align-items: center; padding-block: clamp(2.5rem, 5vw, 5rem); }
+.hero h1 { font-size: clamp(2.2rem, 4.8vw, 4.5rem); letter-spacing: -.055em; line-height: 1.02; font-weight: 600; }
+.hero p { max-width: 45ch; font-size: clamp(1.06rem, 1.6vw, 1.3rem); margin-top: 1.25rem; }
+.page p, .columns ul { line-height: 1.65; color: var(--muted-foreground); }
+.cta { display: inline-flex; align-items: center; gap: .7rem; padding: .75rem 1.25rem; margin-top: 1.5rem; border-radius: 4rem; background: var(--foreground); color: var(--background); }
+.hero figure { display: grid; place-items: center; padding: clamp(1.25rem, 4vw, 3rem); border-radius: 1.5rem; background: #f3eee6; }
+.hero img { width: 100%; max-height: 18rem; object-fit: contain; border-radius: .6rem; }
+.columns, .questions, .links { border-top: 1px solid var(--border); padding-block: clamp(1.8rem, 4vw, 3rem); }
+.page h2 { font-size: clamp(1.4rem, 2.3vw, 2.15rem); font-weight: 550; letter-spacing: -.035em; margin-bottom: .85rem; }
+.columns h3 { font-weight: 550; margin-top: 1rem; }
+.columns ul { list-style: disc; padding-left: 1.1rem; }
+.columns li + li { margin-top: .45rem; }
+.columns a, .links a { display: inline-block; margin-top: .6rem; text-decoration: underline; text-underline-offset: .23em; }
+.questions details { max-width: 52rem; padding-block: .8rem; border-bottom: 1px solid var(--border); }
+.questions summary { cursor: pointer; font-weight: 500; }
+.questions p { padding-top: .65rem; }
+.links { gap: 1rem 2rem; padding-bottom: 0; }
+@media (max-width: 44rem) {
+  .hero, .columns { grid-template-columns: 1fr; gap: 1.65rem; }
+  .hero img { max-height: 13rem; }
+}

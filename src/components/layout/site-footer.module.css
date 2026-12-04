@@ -1,0 +1,110 @@
+.footer {
+  position: relative;
+  color: var(--foreground);
+}
+
+.inner {
+  padding-block-start: clamp(1.5rem, 2.8vw, 2.5rem);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1.3fr repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 3rem);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.tagline {
+  max-width: 32ch;
+  margin-top: 0.6rem;
+  color: var(--muted-foreground);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+
+.heading {
+  margin: 0 0 0.6rem;
+  font-size: 0.925rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.links {
+  list-style: none;
+  color: var(--muted-foreground);
+  font-size: 0.975rem;
+  line-height: 1.45;
+}
+
+.links :is(a, button) {
+  display: inline-block;
+  padding-block: 0.12rem;
+  text-align: inherit;
+}
+
+.links button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.footer :is(a, button):hover {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.footer :is(a, button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.copyright {
+  margin-top: 0.85rem;
+  color: var(--muted-foreground);
+  text-align: center;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.landscape {
+  /* Both sizes follow the same scale, keeping the rider and ground in frame. */
+  --scene-width: max(100%, 45rem);
+  height: max(14vw, 6.3rem);
+  margin-top: 0.5rem;
+  background: url("./footer-landscape.webp") 42% 88% / var(--scene-width) auto no-repeat;
+  filter: grayscale(1) brightness(1.22) contrast(1.12);
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(to bottom, transparent, black 34%);
+}
+
+@media (max-width: 42rem) {
+  .columns {
+    grid-template-columns: repeat(3, fit-content(8rem));
+    justify-content: center;
+    gap: 1.2rem clamp(0.5rem, 3vw, 1.5rem);
+    text-align: start;
+  }
+
+  .studio {
+    grid-column: 1 / -1;
+  }
+
+  .tagline {
+    max-width: 40ch;
+    text-wrap: balance;
+  }
+
+  .links {
+    font-size: var(--text-sm);
+  }
+
+  .landscape {
+    background-image: url("./footer-landscape-small.webp");
+  }
+}

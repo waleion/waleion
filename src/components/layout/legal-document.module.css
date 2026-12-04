@@ -1,0 +1,129 @@
+.document {
+  padding-top: calc(var(--header-height) + clamp(2rem, 5vw, 4.75rem));
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+  color: var(--foreground);
+}
+
+.header {
+  padding-bottom: clamp(1.75rem, 3.5vw, 3rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.header h1 {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+  font-weight: 600;
+}
+
+.header > p {
+  margin-top: 0.95rem;
+  max-width: 62ch;
+  font-size: var(--text-body-lg);
+  color: var(--muted-foreground);
+}
+
+.header .date {
+  font-size: var(--text-sm);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(10rem, 15rem) minmax(0, 68ch);
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-top: clamp(1.75rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.index {
+  position: sticky;
+  top: calc(var(--header-height) + 1.5rem);
+  font-size: var(--text-sm);
+}
+
+.index p, .index summary {
+  font-weight: 600;
+}
+
+.index ul {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+  list-style: none;
+}
+
+.index a {
+  color: var(--muted-foreground);
+}
+
+.index a:hover, .index a:focus-visible {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.mobileIndex { display: none; }
+
+.article > section {
+  scroll-margin-top: calc(var(--header-height) + 1.5rem);
+}
+
+.article > section + section {
+  margin-top: clamp(1.8rem, 3.4vw, 2.8rem);
+  padding-top: clamp(1.5rem, 2.5vw, 2rem);
+  border-top: 1px solid var(--border);
+}
+
+.article h2 {
+  margin-bottom: 0.8rem;
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+.article section > p, .article section > ul {
+  color: color-mix(in srgb, var(--foreground) 80%, var(--background));
+  font-size: var(--text-body);
+  line-height: 1.72;
+  overflow-wrap: anywhere;
+}
+
+.article section > p + p, .article section > p + ul {
+  margin-top: 0.8rem;
+}
+
+.article section > ul {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.article li + li {
+  margin-top: 0.4rem;
+}
+
+.article p :is(a, button) {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+@media (max-width: 48rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.8rem;
+    padding-top: 0;
+  }
+
+  .desktopIndex { display: none; }
+  .mobileIndex { display: block; }
+
+  .index {
+    position: static;
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .index summary { cursor: pointer; }
+}

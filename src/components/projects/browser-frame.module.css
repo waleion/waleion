@@ -1,0 +1,58 @@
+.backdrop {
+  background: radial-gradient(ellipse at 54% 0%, #214ec4, transparent 66%),
+    linear-gradient(145deg, #67caff 0%, #579ff2 49%, #d8eaff 92%);
+}
+
+.window {
+  display: grid;
+  grid-template-rows: 1.8rem auto;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 80%);
+  border-radius: 0.85rem;
+  background: white;
+  box-shadow: 0 0 0 4px rgb(255 255 255 / 22%), 0 10px 24px rgb(24 46 100 / 15%);
+}
+
+.toolbar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-bottom: 1px solid #e6e8ed;
+  background: #fbfcff;
+}
+
+.controls {
+  position: absolute;
+  left: 0.65rem;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.controls i {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #fa8278;
+}
+
+.controls i:nth-child(2) { background: #f3c462; }
+.controls i:nth-child(3) { background: #78c983; }
+
+.address {
+  max-width: 60%;
+  overflow: hidden;
+  color: #68707d;
+  font-size: 0.65rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.screen {
+  position: relative;
+  aspect-ratio: 3 / 2;
+}
+
+.screen img {
+  object-fit: contain;
+  object-position: top left;
+}

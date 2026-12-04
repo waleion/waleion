@@ -1,0 +1,201 @@
+.layout {
+  display: grid;
+  grid-template-areas: "about" "story" "services";
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  padding-top: clamp(2rem, 4vw, 3.75rem);
+  align-items: start;
+}
+.about { grid-area: about; }
+.services { grid-area: services; }
+.story { grid-area: story; min-width: 0; }
+.label {
+  color: #62666d;
+  font-size: 0.72rem;
+  font-weight: 550;
+  line-height: 1.4;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+.label {
+  margin: 0 0 0.85rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid #dcdde0;
+}
+.about h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+  font-weight: 550;
+}
+.about a { display: inline-flex; align-items: center; gap: 0.3rem; }
+.about a:hover { text-decoration: underline; }
+.about p, .about dd, .services li {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.about dl { margin: 0; }
+.about dt { margin-top: 1.4rem; }
+.services ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.story > section > h2 {
+  font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+  font-weight: 550;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  margin: 0 0 1rem;
+}
+.story > section > p, .storyPoints {
+  font-size: var(--text-body);
+  line-height: 1.7;
+  color: #444951;
+}
+.founderSpotlight {
+  margin: clamp(2rem, 4vw, 3.25rem) auto 0;
+  max-width: 37rem;
+  text-align: center;
+}
+.founderSpotlight blockquote {
+  margin: 0;
+  color: #855922;
+  font-size: clamp(1.42rem, 2.2vw, 1.9375rem);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.founderSpotlight figcaption {
+  margin-top: 0.75rem;
+  color: var(--foreground);
+  font-size: 1rem;
+  font-weight: 550;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+.storySection {
+  border-top: 1px solid #dcdde0;
+  margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+  padding-top: clamp(1.5rem, 3vw, 2rem);
+}
+.storyPoints {
+  margin: 0;
+  padding-inline-start: 1.25em;
+  list-style: disc outside;
+}
+.storyPoints li { padding-inline-start: 0.2em; }
+.storyPoints li + li { margin-top: 0.45rem; }
+.storyPoints li::marker { color: #855922; }
+.storyPoints + *, .storySection + section:not(.storySection) {
+  margin-top: clamp(1.25rem, 2.5vw, 2rem);
+}
+@media (min-width: 42rem) and (max-width: 63.999rem) {
+  .layout { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "about services" "story story"; }
+}
+@media (min-width: 64rem) {
+  .layout {
+    grid-template-areas: "about story services";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) minmax(13rem, 1fr);
+    gap: clamp(1.5rem, 3vw, 3rem);
+  }
+}
+@media (min-width: 64rem) and (min-height: 38rem) {
+  .about, .services { position: sticky; top: 5.25rem; }
+}
+
+.nextStep {
+  margin-top: clamp(2.25rem, 5vw, 4rem);
+}
+
+.moreWork {
+  padding-block: clamp(3rem, 6vw, 6rem) clamp(3rem, 5vw, 5rem);
+}
+
+.moreWork > h2 {
+  margin-bottom: clamp(1rem, 2vw, 1.75rem);
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.relatedCard {
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  padding: 0.375rem;
+  background: #fff;
+  color: var(--foreground);
+  border: 1px solid #e4e3e1;
+  border-radius: 1.5rem;
+  box-shadow: 0 2px 5px rgb(31 27 21 / 5%);
+  text-decoration: none;
+}
+
+.relatedImage {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  height: auto;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 1.125rem;
+}
+
+.relatedCaption {
+  padding: 1rem 0.875rem;
+}
+
+.relatedCaption h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 0 0.45rem;
+  font-size: clamp(1.125rem, 1.65vw, 1.4rem);
+  font-weight: 550;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+
+.relatedArrow {
+  flex: none;
+  box-sizing: border-box;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0.625rem;
+  border-radius: 50%;
+  background: #0b0b0e;
+  color: #fff;
+}
+
+.relatedCaption span {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  background: #edf2ff;
+  border-radius: 0.35rem;
+  color: #254da0;
+  font-size: 0.875rem;
+}
+
+.relatedCard:is(:hover, :focus-visible) h3 {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.relatedCard:focus-visible {
+  outline: 2px solid #315ac0;
+  outline-offset: 3px;
+}
+
+@media (min-width: 44rem) {
+  .relatedGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

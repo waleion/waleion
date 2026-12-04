@@ -1,0 +1,91 @@
+.scene {
+  --drawing-ink: #161616;
+  --drawing-graphite: #62666d;
+  --drawing-paper: #faf0e2;
+  --drawing-white: #fff;
+  display: block;
+  width: clamp(5.625rem, 8.25vw, 6.75rem);
+  height: auto;
+  flex: none;
+}
+
+:global(.dark) .scene {
+  --drawing-ink: #faf0e2;
+  --drawing-graphite: #83868a;
+  --drawing-paper: #312e2b;
+  --drawing-white: #161616;
+}
+
+.satellite {
+  offset-path: path("M38 50C12 66 14 80 38 79s62-14 83-33c11-10 4-16-15-13");
+  offset-distance: 56%;
+  offset-rotate: 0deg;
+}
+
+.clockHand { transform-origin: 95px 28px; }
+.flame { transform-box: fill-box; transform-origin: center top; }
+.puzzlePiece { transform: translate(9px, 3px); transform-origin: 78px 78px; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .satellite { animation: orbit 6s ease-in-out -2.8s infinite; }
+  .float { animation: float 4.4s ease-in-out -.6s infinite; }
+  .rocket { animation: cruise 4.2s ease-in-out -.4s infinite; }
+  .flame { animation: thrust .95s ease-in-out -.3s infinite alternate; }
+  .clockHand { animation: sweep 12s linear -1s infinite; }
+  .coin { animation: count 4.6s ease-in-out -1.4s infinite; }
+  .lens { animation: inspect 5s ease-in-out -1.6s infinite; }
+  .puzzlePiece { animation: connect 5.2s ease-in-out -.6s infinite; }
+  .arrow { animation: aim 4.8s ease-out -1.3s infinite; }
+  .hit { animation: impact 4.8s ease-out -1.3s infinite; }
+}
+
+@keyframes orbit {
+  0%, 100% { offset-distance: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  83% { opacity: 1; }
+  95% { offset-distance: 100%; opacity: 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(1px); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes cruise {
+  0%, 100% { transform: translate(-3px, 3px); }
+  50% { transform: translate(4px, -4px); }
+}
+
+@keyframes thrust {
+  from { transform: scale(.9, .72); }
+  to { transform: scale(1.04, 1.05); }
+}
+
+@keyframes sweep { to { transform: rotate(1turn); } }
+
+@keyframes count {
+  0%, 100% { transform: translate(0, 4px); }
+  50% { transform: translate(-2px, -3px); }
+}
+
+@keyframes inspect {
+  0%, 100% { transform: translate(1px, 0); }
+  36% { transform: translate(-6px, 5px); }
+  68% { transform: translate(4px, 3px); }
+}
+
+@keyframes connect {
+  0%, 100% { transform: translate(16px, 4px) rotate(7deg); }
+  43%, 62% { transform: translate(0, 0) rotate(0); }
+}
+
+@keyframes aim {
+  0%, 100% { transform: translate(10px, -8px); }
+  32% { transform: translate(-1px, 1px); }
+  40%, 62% { transform: translate(0, 0); }
+}
+
+@keyframes impact {
+  0%, 24%, 66%, 100% { opacity: 0; }
+  36% { opacity: 1; }
+}

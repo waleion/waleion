@@ -1,0 +1,5 @@
+# Copy to .dev.vars for local Wrangler preview.
+# Use a separate test deployment and test Sheet for any real preview submission.
+# GOOGLE_APPS_SCRIPT_URL=https://script.google.com/macros/s/YOUR_TEST_DEPLOYMENT_ID/exec
+GOOGLE_APPS_SCRIPT_URL=
+CONTACT_WEBHOOK_SECRET=

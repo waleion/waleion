@@ -1,0 +1,17 @@
+.callReveal {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .callButton:not(:hover, :focus-visible) .callReveal {
+    grid-template-columns: 0fr;
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .callReveal {
+      transition: grid-template-columns 180ms ease-out, opacity 180ms ease-out;
+    }
+  }
+}
