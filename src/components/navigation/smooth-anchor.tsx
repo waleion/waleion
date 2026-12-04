@@ -28,16 +28,18 @@ export function SmoothAnchor({
       scroll={false}
       onNavigate={(event) => {
         onNavigate?.();
-        if (!href.startsWith("/#") || window.location.pathname !== "/") return;
+        const home = href === "/";
+        const { pathname, search, hash } = window.location;
+        if (pathname !== "/" || (!home && !href.startsWith("/#"))) return;
 
         event.preventDefault();
-        if (window.location.hash !== href.slice(1)) {
+        if (pathname + search + hash !== href) {
           const oldURL = window.location.href;
           window.history.pushState(null, "", href);
           window.dispatchEvent(new HashChangeEvent("hashchange", { oldURL, newURL: window.location.href }));
         }
         // Let a mobile menu release its scroll lock before moving the page.
-        requestAnimationFrame(() => scrollToId(href.slice(2)));
+        requestAnimationFrame(() => scrollToId(home ? "home" : href.slice(2)));
       }}
       className={className}
       title={title}

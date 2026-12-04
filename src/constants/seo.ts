@@ -52,7 +52,7 @@ export const PAGE_SEO = {
   thankYou: {
     title: "Thank you | Waleion",
     description: "Your message was sent successfully. We will be in touch soon.",
-    path: "/contact/thank-you",
+    path: "/thank-you",
     noIndex: true,
   },
   industries: {

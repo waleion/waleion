@@ -36,7 +36,7 @@ function redirectTo(base: URL, params?: Record<string, string>) {
 export async function POST(request: Request) {
   const origin = new URL(request.url).origin;
   const contactUrl = new URL("/contact", origin);
-  const thankYouUrl = new URL("/contact/thank-you", origin);
+  const thankYouUrl = new URL("/thank-you", origin);
 
   try {
     if (!isSameOrigin(request)) {

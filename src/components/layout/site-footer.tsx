@@ -48,7 +48,7 @@ export function SiteFooter() {
       <Container size="wide" className={styles.inner}>
         <div className={styles.columns}>
           <div className={styles.studio}>
-            <SmoothAnchor href="/#home" aria-label="Waleion home" className={styles.wordmark}>
+            <SmoothAnchor href="/" aria-label="Waleion home" className={styles.wordmark}>
               <BrandSignature />
             </SmoothAnchor>
             <p className={styles.tagline}>

@@ -17,10 +17,11 @@ export async function checkWorker(send, { previewHost = false } = {}) {
   const robots = await (await get("/robots.txt")).text();
   assert(robots.includes("Sitemap: " + origin + "/sitemap.xml"), "Missing robots sitemap");
   const assets = new Set(["/favicon.ico", "/favicon.svg", "/apple-icon.png", "/icon.png", "/manifest.webmanifest"]);
-  for (const path of [...urls.map(url => url.pathname), "/contact/thank-you"]) {
+  for (const path of [...urls.map(url => url.pathname), "/thank-you"]) {
     const response = await get(path);
     assert(Boolean(response.headers.get("x-robots-tag")?.includes("noindex")) === previewHost, path + " incorrect host indexing header");
     const html = await response.text();
+    assert(!html.includes('href="/#home"'), path + " links to the old home fragment");
     assert((html.match(/<h1(?:\s|>)/g) ?? []).length === 1, path + " missing unique heading");
     const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
     assert(canonical && new URL(canonical).href === new URL(path, origin).href, path + " incorrect canonical");
@@ -35,7 +36,7 @@ export async function checkWorker(send, { previewHost = false } = {}) {
     assert((await result.arrayBuffer()).byteLength > 0, path + " empty asset");
   }
   for (const path of ["/about", "/insights", "/services/missing", "/projects/missing", "/work/missing"]) await (await get(path, 404)).body?.cancel();
-  for (const [path, destination] of [["/services", "/#services"], ["/projects", "/work"], ["/contact/", "/contact"]]) {
+  for (const [path, destination] of [["/contact/thank-you?name=Example", "/thank-you"], ["/services", "/#services"], ["/projects", "/work"], ["/contact/", "/contact"]]) {
     const result = await get(path, 308);
     assert(new URL(result.headers.get("location"), origin).href === new URL(destination, origin).href, path + " incorrect redirect");
     await result.body?.cancel();

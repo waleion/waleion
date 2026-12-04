@@ -93,9 +93,9 @@ locations = [item.text for item in sitemap.findall(".//{*}loc")]
 check(len(set(locations)) == len(locations), "Duplicate sitemap URL")
 check(all(url.startswith(ORIGIN + "/") or url == ORIGIN for url in locations), "Unexpected sitemap origin")
 indexable = {urlsplit(url).path or "/" for url in locations}
-check(indexable == set(pages) - {"/contact/thank-you", "/_not-found"}, "Sitemap and public page inventory differ")
+check(indexable == set(pages) - {"/thank-you", "/_not-found"}, "Sitemap and public page inventory differ")
 rules = (APP / "robots.txt.body").read_text()
-check("Sitemap: " + ORIGIN + "/sitemap.xml" in rules and "Disallow: /contact/thank-you" not in rules, "Robots/sitemap conflict")
+check("Sitemap: " + ORIGIN + "/sitemap.xml" in rules and "Disallow: /thank-you" not in rules, "Robots/sitemap conflict")
 
 manifest = json.loads((APP / "manifest.webmanifest.body").read_text())
 icon_sizes = {icon["src"]: tuple(map(int, icon["sizes"].split("x"))) for icon in manifest["icons"]}

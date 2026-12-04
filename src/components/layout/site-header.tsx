@@ -61,7 +61,7 @@ export function SiteHeader({ className }: SiteHeaderProps) {
         className="relative z-10 flex h-[var(--header-height)] items-center gap-3 md:gap-4 lg:gap-8"
       >
         <SmoothAnchor
-          href="/#home"
+          href="/"
           onNavigate={() => setMobileMenuOpen(false)}
           className="flex min-h-11 shrink-0 items-center gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
           aria-label={`${SITE.name} home`}

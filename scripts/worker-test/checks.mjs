@@ -15,7 +15,7 @@ const runtimeChecks = {
     console.log(await checkWorker(send));
     const sitemap = await (await send("/sitemap.xml")).text();
     const mobilePaths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname);
-    mobilePaths.push("/contact/thank-you", "/missing-page");
+    mobilePaths.push("/thank-you", "/missing-page");
     const mobileAgent = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Mobile Safari/604.1";
     for (const path of mobilePaths) {
       const page = await env.APP.fetch(origin + path, { headers: { host: "waleion.com", "user-agent": mobileAgent } });
@@ -42,14 +42,14 @@ const runtimeChecks = {
     }
     const enquiry = "/api/contact";
     const dataRights = "/api/data-rights";
-    await post(enquiry, contact, "/contact/thank-you");
+    await post(enquiry, contact, "/thank-you");
     await post(enquiry, { ...contact, name: "Reject" }, "/contact?error=submit");
     await post(enquiry, { ...contact, name: "Invalid response" }, "/contact?error=submit");
     await post(enquiry, { ...contact, email: "invalid" }, "/contact?error=email");
     await post(enquiry, { ...contact, message: "x".repeat(1001) }, "/contact?error=message");
     await post(enquiry, { ...contact, phone: "123" }, "/contact?error=phone");
     await post(enquiry, { ...contact, consent_enquiry: "" }, "/contact?error=consent");
-    await post(enquiry, { ...contact, website: "bot" }, "/contact/thank-you");
+    await post(enquiry, { ...contact, website: "bot" }, "/thank-you");
     await post(enquiry, contact, "/contact?error=submit", { from: "https://other.example" });
     await post(enquiry, contact, "/contact?error=config", { binding: env.UNCONFIGURED });
     await post(dataRights, rights, "/privacy/data-rights?sent=1");
