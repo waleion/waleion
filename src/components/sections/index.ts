@@ -6,7 +6,6 @@ export { Trust } from "./trust";
 export { WhatWeBuild } from "./what-we-build";
 export { FeaturedWork } from "./featured-work";
 export { WhyChoose } from "./why-choose";
-export { GetStarted } from "./get-started";
 export { Compare } from "./compare";
 export { FaqChat } from "./faq-chat";
 export { SolutionsGrid } from "./solutions-grid";

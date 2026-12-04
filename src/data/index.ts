@@ -91,8 +91,6 @@ export { whyChooseItems, whyPrinciples, whyComparison } from "./why";
 export type { WhyChooseItem, WhyPrinciple, ComparisonRow } from "./why";
 export { solutionGridItems } from "./solutions-grid";
 export type { SolutionGridItem } from "./solutions-grid";
-export { getStartedSteps } from "./get-started";
-export type { GetStartedStep } from "./get-started";
 export { processPhases, processHighlights } from "./process";
 export type { ProcessPhase, ProcessHighlight } from "./process";
 export { finalCtaSteps } from "./final-cta";

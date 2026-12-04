@@ -44,7 +44,6 @@ export const FOOTER_NAV = {
   ],
   work: [
     { label: "Selected work", href: "/work" },
-    { label: "Get started", href: "/get-started" },
   ],
   legal: [
     { label: "Privacy", href: "/privacy" },

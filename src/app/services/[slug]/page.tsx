@@ -60,7 +60,6 @@ export default async function ServicePage(props: Props) {
       <nav aria-label="Related resources" className={styles.links}>
         <Link href={related.path}>{related.title}</Link>
         <Link href="/industries">Explore software by industry</Link>
-        <Link href="/get-started">How a project starts</Link>
       </nav>
     </article>
   );

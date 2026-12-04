@@ -67,12 +67,6 @@ export const PAGE_SEO = {
       "Waleion builds custom software and digital products for startups, healthcare, finance, education, retail, manufacturing, logistics, and enterprise teams.",
     path: "/industries",
   },
-  getStarted: {
-    title: "How to Start a Software Project | Waleion",
-    description:
-      "Three clear steps from the first conversation to a live product — discovery, design and engineering, then launch and support.",
-    path: "/get-started",
-  },
   privacy: {
     title: "Privacy Notice | Waleion",
     description:
