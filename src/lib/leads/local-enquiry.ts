@@ -18,7 +18,7 @@ export async function forwardLocalEnquiry(form: FormData, localOrigin: URL): Pro
 
   const response = await fetch(new URL("/api/contact", SITE.url), {
     method: "POST", headers: { Origin: SITE.url }, body,
-    redirect: "manual", cache: "no-store", signal: AbortSignal.timeout(25000),
+    redirect: "manual", cache: "no-store", signal: AbortSignal.timeout(60000),
   });
   await response.body?.cancel();
   const location = response.headers.get("location");

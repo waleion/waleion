@@ -43,6 +43,7 @@ const runtimeChecks = {
     const enquiry = "/api/contact";
     const dataRights = "/api/data-rights";
     await post(enquiry, contact, "/thank-you");
+    await post(enquiry, { ...contact, name: "Lost confirmation" }, "/thank-you");
     await post(enquiry, { ...contact, name: "Reject" }, "/contact?error=submit");
     await post(enquiry, { ...contact, name: "Invalid response" }, "/contact?error=submit");
     await post(enquiry, { ...contact, email: "invalid" }, "/contact?error=email");

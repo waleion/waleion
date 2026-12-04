@@ -23,6 +23,9 @@ function fixture(responses = []) {
           setValues(values) {
             values.forEach((line, r) => line.forEach((v, c) => { cells[row + r - 1][col + c - 1] = v; }));
           },
+          createTextFinder: id => ({ matchEntireCell: () => ({
+            findNext: () => range.getValues().find(([value]) => value === id),
+          }) }),
           getValue: () => range.getValues()[0][0],
           setValue: v => range.setValues([[v]]),
         };
@@ -121,4 +124,17 @@ test("an interrupted attempt is recoverable inside the idempotency window", () =
   f.api.sendPendingEnquiries();
   assert.equal(row[20], "needs review");
   assert.equal(f.requests.length, 1);
+});
+
+test("receipt checks confirm only a matching saved lead and never write a new row", () => {
+  const f = fixture();
+  const id = "23055b27-5555-4b12-af08-82335e5513ba";
+  const check = (value, secret = "fixture") => f.post({ enquiry_receipt: { id: value, webhook_secret: secret } });
+  assert.equal(check(id).ok, false);
+  assert.equal(f.tables.size, 0);
+  assert.equal(f.post({ ...lead, notification_id: id }).ok, true);
+  assert.equal(check(id).receipt, id);
+  assert.equal(check(id, "wrong").ok, false);
+  assert.equal(check(id.replace("2305", "2306")).ok, false);
+  assert.equal(f.tables.get("Leads").cells.length, 2);
 });

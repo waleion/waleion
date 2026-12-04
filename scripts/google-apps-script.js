@@ -41,10 +41,30 @@ function ensureHeaders(sheet, headers) {
   }
 }
 
+function isNotificationId(value) {
+  return typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
+}
+
+function enquiryReceipt(query) {
+  let saved = false;
+  if (authorised(query) && isNotificationId(query.id)) {
+    const sheetId = PropertiesService.getScriptProperties().getProperty("SPREADSHEET_ID");
+    const sheet = SpreadsheetApp.openById(sheetId).getSheetByName("Leads");
+    const lastRow = sheet ? sheet.getLastRow() : 0;
+    if (lastRow > 1) {
+      saved = !!sheet.getRange(2, MAIL_COLUMN, lastRow - 1, 1)
+        .createTextFinder(query.id).matchEntireCell(true).findNext();
+    }
+  }
+  return ContentService.createTextOutput(JSON.stringify(saved ? { ok: true, receipt: query.id } : { ok: false }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
 function doPost(e) {
   try {
     const data = JSON.parse(e.postData.contents || "{}");
 
+    if (data?.enquiry_receipt) return enquiryReceipt(data.enquiry_receipt);
     if (!authorised(data)) {
       return ContentService.createTextOutput(
         JSON.stringify({ ok: false, error: "unauthorized" })
@@ -132,10 +152,10 @@ function doPost(e) {
           data.consent_timestamp || "",
           data.notice_version || "",
           data.source_form || "",
-          Utilities.getUuid(), "pending", 0, "", "", "", "",
+          isNotificationId(data.notification_id) ? data.notification_id : Utilities.getUuid(), "pending", 0, "", "", "", "",
         ].map(safeCell));
       }
-
+      SpreadsheetApp.flush();
     } finally {
       lock.releaseLock();
     }
