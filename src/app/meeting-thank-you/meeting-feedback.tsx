@@ -27,6 +27,7 @@ function getSession(key: string, invitee: string): Session {
 export function MeetingFeedback() {
   const [rating, setRating] = useState(0);
   const [hover, setHover] = useState(0);
+  const [burstKey, setBurstKey] = useState(0);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [detailsOpen, setDetailsOpen] = useState(false);
@@ -114,8 +115,14 @@ export function MeetingFeedback() {
                 }}>
                   <input type="radio" name="rating" value={value} required checked={rating === value}
                     aria-label={`${value} ${value === 1 ? "star" : "stars"} — ${label}`}
+                    onClick={() => setBurstKey(key => key + 1)}
                     onChange={() => { setRating(value); setError(""); }} />
                   <Star aria-hidden="true" size={34} strokeWidth={1.45} />
+                  {rating === value && (
+                    <span key={burstKey} className={styles.paperBurst} aria-hidden="true">
+                      {Array.from({ length: 8 }, (_, piece) => <i key={piece} />)}
+                    </span>
+                  )}
                 </label>;
               })}
             </div>
