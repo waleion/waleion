@@ -67,7 +67,7 @@ export function SiteHeader({ className }: SiteHeaderProps) {
           aria-label={`${SITE.name} home`}
           title={`${SITE.name} home`}
         >
-          <BrandSignature eager />
+          <BrandSignature eager className="w-[7.75rem] sm:w-[8.5rem]" />
         </SmoothAnchor>
 
         <nav

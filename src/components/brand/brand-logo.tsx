@@ -3,7 +3,10 @@ import { SITE } from "@/constants/site";
 import { cn } from "@/lib/utils";
 
 /** The surrounding home link supplies the accessible name. */
-export function BrandSignature({ eager = false }: { eager?: boolean }) {
+export function BrandSignature({
+  eager = false,
+  className,
+}: { eager?: boolean; className?: string }) {
   return (
     <Image
       unoptimized
@@ -12,7 +15,7 @@ export function BrandSignature({ eager = false }: { eager?: boolean }) {
       height={106}
       alt=""
       loading={eager ? "eager" : "lazy"}
-      className="h-auto w-[8.5rem] dark:invert sm:w-[9.5rem]"
+      className={cn("h-auto w-[8.5rem] dark:invert sm:w-[9.5rem]", className)}
     />
   );
 }
