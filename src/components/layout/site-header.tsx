@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { BrandSignature } from "@/components/brand/brand-logo";
+import { NavbarSignature } from "@/components/brand/brand-logo";
 import { usePathname } from "next/navigation";
 import { SITE } from "@/constants/site";
 import { MAIN_NAV } from "@/constants/navigation";
@@ -67,7 +67,7 @@ export function SiteHeader({ className }: SiteHeaderProps) {
           aria-label={`${SITE.name} home`}
           title={`${SITE.name} home`}
         >
-          <BrandSignature eager className="w-[7.75rem] sm:w-[8.5rem]" />
+          <NavbarSignature />
         </SmoothAnchor>
 
         <nav
