@@ -190,8 +190,8 @@ function enquiryEmail(row) {
     </tr>`).join("");
   const canReply = /^[^\s@<>,;:"\\]+@[^\s@<>,;:"\\]+\.[^\s@<>,;:"\\]+$/.test(email);
   const replyLink = canReply ? `
-    <tr><td align="left" style="padding-top:24px">
-      <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+    <tr><td align="center" style="padding-top:24px;text-align:center">
+      <table role="presentation" align="center" cellpadding="0" cellspacing="0" style="margin:0 auto"><tr>
         <td align="center" bgcolor="#222320" style="border-radius:10px;mso-padding-alt:12px 21px">
           <a href="mailto:${escapeMailHtml(encodeURIComponent(email).replace("%40", "@"))}" style="display:inline-block;padding:12px 21px;color:#ffffff;font-size:15px;line-height:20px;font-weight:600;text-decoration:none">Reply to enquiry</a>
         </td>
@@ -214,8 +214,8 @@ function enquiryEmail(row) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="max-width:580px;border:1px solid #deddd7;border-radius:16px">
 <tr><td class="paper-pad" align="left" style="padding:32px 36px;font-family:Arial,Helvetica,sans-serif;text-align:left">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;table-layout:fixed;text-align:left">
-<tr><td align="left" style="padding:0 0 22px;border-bottom:1px solid #deddd7">
-  <img src="https://waleion.com/brand/logos/waleion-email-ink.png" alt="Waleion" width="132" height="28" style="display:block;width:132px;height:28px;border:0;font:600 20px/28px Arial,Helvetica,sans-serif;color:#222320">
+<tr><td align="center" style="padding:0 0 22px;border-bottom:1px solid #deddd7;text-align:center">
+  <img src="https://waleion.com/brand/logos/waleion-email-ink.png" alt="Waleion" width="132" height="28" style="display:block;margin:0 auto;width:132px;height:28px;border:0;font:600 20px/28px Arial,Helvetica,sans-serif;color:#222320">
 </td></tr>
 <tr><td align="left" style="padding:26px 0 0">
   <h1 class="mail-title" style="margin:0;font-size:32px;line-height:38px;font-weight:700;letter-spacing:-1.1px;color:#20211f">New project enquiry</h1>

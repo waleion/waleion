@@ -586,3 +586,8 @@
   [data-reveal] { opacity: 1 !important; transform: none !important; }
   .interactive-faq, .cookie-preferences-dialog { display: none; }
 }
+
+/* A nested notFound() can render inside its parent route's existing layout. */
+body:has(#not-found-page) #site-footer {
+  display: none;
+}

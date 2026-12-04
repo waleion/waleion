@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useSelectedLayoutSegment } from "next/navigation";
+import { usePathname, useSelectedLayoutSegment } from "next/navigation";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteAtmosphere } from "@/components/sections/hero-atmosphere";
 import { PageTransition } from "@/components/layout/page-transition";
@@ -17,7 +17,10 @@ type SiteShellProps = {
  * Page content genies in/out; atmosphere + header stay put.
  */
 export function SiteShell({ children, footer }: SiteShellProps) {
-  const isProject = useSelectedLayoutSegment() === "projects";
+  const segment = useSelectedLayoutSegment();
+  const pathname = usePathname();
+  const isProject = segment === "projects";
+  const showFooter = !isProject && pathname !== "/thank-you" && segment !== "/_not-found";
 
   return (
     <div className="relative flex min-h-dvh min-w-0 flex-col overflow-x-clip bg-[var(--hero-bg)]">
@@ -32,7 +35,7 @@ export function SiteShell({ children, footer }: SiteShellProps) {
       <main id="main-content" className="relative z-[1] min-w-0 flex-1">
         <PageTransition isProject={isProject}>{children}</PageTransition>
       </main>
-      {!isProject && footer}
+      {showFooter && footer}
       <CookieConsent />
     </div>
   );

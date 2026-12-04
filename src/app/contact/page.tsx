@@ -20,8 +20,11 @@ function ContactIntro() {
         Let’s talk
       </h1>
       <p className="mt-4 text-pretty text-sm leading-relaxed text-muted-foreground md:text-base">
-        Share a short brief. {SITE.responseTime}. No pitch-deck cycle — a
-        product conversation.
+        <span className="lg:hidden">Tell us about your project.</span>
+        <span className="hidden lg:inline">
+          Share a short brief. {SITE.responseTime}. No pitch-deck cycle — a
+          product conversation.
+        </span>
       </p>
     </div>
   );
@@ -53,15 +56,15 @@ function ContactDetails() {
       </li>
 
       <li>
-        <div className={`${cardClass} relative`}>
-          <span className="grid size-9 shrink-0 place-items-center rounded-full border border-black/[0.06] bg-white text-foreground dark:border-white/10 dark:bg-white/5 max-[420px]:absolute max-[420px]:top-3 max-[420px]:right-3.5 max-[420px]:size-4 max-[420px]:border-0 max-[420px]:bg-transparent">
+        <div className={cardClass}>
+          <span className="grid size-9 shrink-0 place-items-center rounded-full border border-black/[0.06] bg-white text-foreground dark:border-white/10 dark:bg-white/5">
             <Clock className="size-3.5" aria-hidden />
           </span>
           <span className="min-w-0">
             <span className="block text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
               Office Hours
             </span>
-            <span className="mt-1 flex items-center gap-2 whitespace-nowrap max-[420px]:gap-1">
+            <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
               <span className="text-sm font-medium tracking-tight text-foreground">
                 {SITE.businessDays}
               </span>
@@ -116,16 +119,14 @@ export default function ContactPage() {
         size="wide"
         className="flex min-h-dvh flex-col justify-center pt-[calc(var(--header-height)+1.5rem)] pb-12 md:pt-[calc(var(--header-height)+2.5rem)] md:pb-20"
       >
-        <div className="mx-auto grid w-full max-w-5xl items-start gap-7 lg:grid-cols-[0.95fr_1.05fr] lg:gap-x-12">
-          <div className="grid min-w-0 grid-cols-1 gap-3">
-            <ContactIntro />
-            <ContactDetails />
-          </div>
-          <div className="min-w-0">
+        <div className="mx-auto grid w-full max-w-2xl items-start gap-6 lg:max-w-5xl lg:grid-cols-[0.95fr_1.05fr] lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-3">
+          <ContactIntro />
+          <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <Suspense fallback={<p role="status">Loading the enquiry form…</p>}>
               <ContactForm />
             </Suspense>
           </div>
+          <ContactDetails />
         </div>
       </Container>
     </section>

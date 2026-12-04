@@ -16,10 +16,10 @@ import { cn } from "@/lib/utils";
 
 export default function NotFound() {
   return (
-    <section className="relative bg-transparent">
+    <section id="not-found-page" className="relative bg-transparent">
       <Container
         size="narrow"
-        className="relative z-10 flex min-h-[70svh] flex-col items-center justify-center py-[calc(var(--header-height)+2.5rem)] pb-16 text-center"
+        className="relative z-10 flex min-h-svh flex-col items-center justify-center py-[calc(var(--header-height)+2.5rem)] pb-16 text-center"
       >
         <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
           404
