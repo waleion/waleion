@@ -88,3 +88,6 @@ Each new enquiry is saved to the Leads sheet with a notification ID. The trigger
 The Leads tab records the send status and Resend email ID. An accepted receipt means Resend accepted the message. Use the ID in Resend to check delivery or bounces. Temporary failures retry with the same idempotency key. For rows marked **needs review**, inspect the failure detail and Resend logs before requeuing to avoid duplicate mail.
 
 Run `node --test scripts/test-enquiry-email.mjs` for isolated receiver, rendering and retry tests.
+
+
+For a live localhost contact-form test, set `WALEION_DEV_LIVE_ENQUIRIES=true` in `.env.development.local` and run `npm run dev`. With the private form settings unset, a valid submission from localhost is sent through the production contact endpoint. It creates a real lead labelled **Local contact form** and emails the Waleion team. The confirmation stays on localhost. For isolated testing with a separate Sheets receiver, configure the private form settings instead.

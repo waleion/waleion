@@ -16,6 +16,7 @@ import {
   isValidOptionalPhone,
   pick,
 } from "@/lib/leads/fields";
+import { forwardLocalEnquiry, usesLiveEnquiryReceiver } from "@/lib/leads/local-enquiry";
 import { postToAppsScript } from "@/lib/leads/webhook";
 
 export const runtime = "nodejs";
@@ -79,6 +80,10 @@ export async function POST(request: Request) {
 
     if (message.length > FIELD_LIMITS.message) {
       return redirectTo(contactUrl, { error: "message" });
+    }
+
+    if (usesLiveEnquiryReceiver(contactUrl)) {
+      return NextResponse.redirect(await forwardLocalEnquiry(form, contactUrl), 303);
     }
 
     const consentTimestamp = new Date().toISOString();

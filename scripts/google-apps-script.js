@@ -182,24 +182,57 @@ function enquiryEmail(row) {
   const [date, name, email, phone, company, message] = row;
   const received = Utilities.formatDate(new Date(date), "Asia/Kolkata", "dd MMM yyyy, h:mm a") + " IST";
   const fields = [["Name", name], ["Email", email], ["Company", company], ["Phone", phone]].filter(([, value]) => value);
-  const details = fields.map(([label, value]) =>
-    '<tr><th align="left" valign="top" style="width:76px;padding:5px 12px 5px 0;color:#625e57;font-size:14px;font-weight:400">' + label +
-    '</th><td style="padding:5px 0;font-size:15px;word-break:break-word">' + escapeMailHtml(value) + '</td></tr>'
-  ).join("");
-  // A Reply-To is a single mailbox. Never treat visitor input as a list of addresses.
+  // Use fixed label widths and an explicit left edge, even in table-based mail clients.
+  const details = fields.map(([label, value]) => `
+    <tr>
+      <th scope="row" align="left" valign="top" width="82" style="padding:6px 12px 6px 0;font-size:14px;line-height:22px;font-weight:400;color:#615f59">${label}</th>
+      <td align="left" valign="top" style="padding:6px 0;font-size:15px;line-height:22px;color:#222320;overflow-wrap:anywhere;word-break:break-word">${escapeMailHtml(value)}</td>
+    </tr>`).join("");
   const canReply = /^[^\s@<>,;:"\\]+@[^\s@<>,;:"\\]+\.[^\s@<>,;:"\\]+$/.test(email);
-  const html = '<!doctype html><html lang="en"><body style="margin:0;background:#f5f3ee;color:#1d1b18;font:16px/1.55 Arial,Helvetica,sans-serif">' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 12px">' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fffefa;border:1px solid #e1ddd4;border-radius:16px"><tr><td style="padding:30px 28px">' +
-    '<p style="margin:0 0 27px;font-size:20px;font-weight:700;letter-spacing:-1px">Waleion</p>' +
-    '<h1 style="margin:0;font-size:27px;line-height:1.2;letter-spacing:-1px">New project enquiry</h1>' +
-    '<p style="margin:7px 0 25px;color:#625e57;font-size:13px">' + received + '</p>' +
-    '<h2 style="margin:0 0 8px;font-size:16px">Message</h2>' +
-    '<p style="margin:0 0 25px;overflow-wrap:anywhere;word-break:break-word">' + escapeMailHtml(message).replace(/\r\n?|\n/g, "<br>") + '</p>' +
-    '<h2 style="margin:0;padding-top:20px;border-top:1px solid #e1ddd4;font-size:16px">Contact details</h2>' +
-    '<table cellpadding="0" cellspacing="0" style="width:100%;margin:8px 0 0;text-align:left">' + details + '</table>' +
-    (canReply ? '<p style="margin:23px 0 0"><a href="mailto:' + escapeMailHtml(encodeURIComponent(email).replace("%40","@")) + '" style="display:inline-block;background:#201e1b;color:#fff;padding:10px 18px;border-radius:22px;text-decoration:none;font-size:14px;font-weight:bold">Reply to enquiry</a></p>' : '') +
-    '</td></tr></table><p style="color:#625e57;font-size:12px;margin:16px 0 0">Waleion website contact form</p></td></tr></table></body></html>';
+  const replyLink = canReply ? `
+    <tr><td align="left" style="padding-top:24px">
+      <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+        <td align="center" bgcolor="#222320" style="border-radius:10px;mso-padding-alt:12px 21px">
+          <a href="mailto:${escapeMailHtml(encodeURIComponent(email).replace("%40", "@"))}" style="display:inline-block;padding:12px 21px;color:#ffffff;font-size:15px;line-height:20px;font-weight:600;text-decoration:none">Reply to enquiry</a>
+        </td>
+      </tr></table>
+    </td></tr>` : "";
+  const html = `<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@media screen and (max-width:480px) {
+  .outer-pad {padding:16px 8px !important}
+  .paper-pad {padding:24px 20px !important}
+  .mail-title {font-size:28px !important;line-height:34px !important}
+}
+</style></head>
+<body style="margin:0;padding:0;background-color:#f4f3ef;color:#222320;font-family:Arial,Helvetica,sans-serif">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f4f3ef"><tr>
+<td class="outer-pad" align="center" style="padding:32px 12px">
+<!--[if mso]><table role="presentation" width="580" cellpadding="0" cellspacing="0"><tr><td><![endif]-->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="max-width:580px;border:1px solid #deddd7;border-radius:16px">
+<tr><td class="paper-pad" align="left" style="padding:32px 36px;font-family:Arial,Helvetica,sans-serif;text-align:left">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;table-layout:fixed;text-align:left">
+<tr><td align="left" style="padding:0 0 22px;border-bottom:1px solid #deddd7">
+  <img src="https://waleion.com/brand/logos/waleion-email-ink.png" alt="Waleion" width="132" height="28" style="display:block;width:132px;height:28px;border:0;font:600 20px/28px Arial,Helvetica,sans-serif;color:#222320">
+</td></tr>
+<tr><td align="left" style="padding:26px 0 0">
+  <h1 class="mail-title" style="margin:0;font-size:32px;line-height:38px;font-weight:700;letter-spacing:-1.1px;color:#20211f">New project enquiry</h1>
+  <p style="margin:7px 0 0;font-size:14px;line-height:21px;color:#615f59">${received}</p>
+</td></tr>
+<tr><td align="left" style="padding:26px 0 24px">
+  <h2 style="margin:0 0 8px;font-size:16px;line-height:22px;font-weight:700;color:#222320">Message</h2>
+  <p style="margin:0;font-size:16px;line-height:25px;color:#333430;overflow-wrap:anywhere;word-break:break-word">${escapeMailHtml(message).replace(/\r\n?|\n/g, "<br>")}</p>
+</td></tr>
+<tr><td align="left" style="padding:22px 0 0;border-top:1px solid #deddd7">
+  <h2 style="margin:0 0 8px;font-size:16px;line-height:22px;font-weight:700;color:#222320">Contact details</h2>
+  <table width="100%" cellpadding="0" cellspacing="0" style="width:100%;table-layout:fixed;text-align:left">${details}</table>
+</td></tr>
+${replyLink}
+</table></td></tr></table>
+<!--[if mso]></td></tr></table><![endif]-->
+</td></tr></table></body></html>`;
   return {
     from: MAIL_FROM, to: [MAIL_TO],
     ...(canReply ? { reply_to: email } : {}),
