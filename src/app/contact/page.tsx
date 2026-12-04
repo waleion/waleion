@@ -93,6 +93,9 @@ function ContactDetails() {
               Location
             </span>
             <span className="mt-0.5 block text-sm font-medium tracking-tight text-foreground">
+              Bengaluru, Karnataka
+            </span>
+            <span className="mt-1 block text-[0.875rem] text-muted-foreground">
               {SITE.location}
             </span>
           </span>
