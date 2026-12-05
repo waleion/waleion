@@ -143,7 +143,7 @@ export function SiteAtmosphere({ className }: { className?: string }) {
     <div
       aria-hidden
       className={cn(
-        "pointer-events-none fixed inset-0 z-0 overflow-hidden",
+        "site-atmosphere pointer-events-none fixed inset-0 z-0 overflow-hidden",
         className
       )}
     >
