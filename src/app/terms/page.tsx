@@ -11,82 +11,64 @@ export const metadata: Metadata = createPageMetadata(PAGE_SEO.terms);
 const sections = [
   {
     id: "agreement",
-    title: "Using this website",
+    title: "Introduction",
     body: (
-      <p>
-        These terms govern your use of Waleion’s website, including our portfolio and enquiry
-        forms. By using the site, you agree to them. You must be able to enter into a binding
-        agreement. If you use the site on behalf of an organisation, you confirm that you have
-        authority to act for it.
-      </p>
+      <>
+        <h3>Using Waleion’s website</h3>
+        <p>These terms apply when you browse waleion.com, view a case study, download brand material, or use a website form. By using the site, you agree to these terms. The <Link href="/privacy">Privacy Notice</Link> explains how the studio handles information you share during those activities.</p>
+        <h3>Acting for a business</h3>
+        <p>You must be able to enter into a binding agreement to use the site. If you use it on behalf of a business or another organisation, you confirm that you have authority to act for that organisation.</p>
+      </>
     ),
   },
   {
     id: "inquiries",
-    title: "Enquiries and project agreements",
+    title: "Enquiries, meetings, and project agreements",
     body: (
       <>
-        <p>
-          You can use our <Link href="/contact">contact form</Link> to discuss an idea or request a
-          proposal. An enquiry starts a conversation. A paid engagement begins only when both
-          parties sign a proposal, statement of work, or other written agreement. We may decline an enquiry.
-        </p>
-        <p>
-          Early estimates and recommendations are provisional. The signed agreement sets the
-          scope, fees, delivery dates, confidentiality obligations, and ownership of deliverables.
-          If your brief contains confidential material, arrange a confidentiality agreement before
-          sharing it.
-        </p>
+        <h3>Sending a brief or booking a call</h3>
+        <p>Use the <Link href="/contact">contact form</Link> to outline the problem, the product you have in mind, and your budget. The “Book a Call” link lets you choose a meeting time through Cal.com. Both are ways to discuss a possible engagement. The budget range you select helps us assess fit. It does not set a fee, authorise payment, or reserve a delivery date. We may decline an enquiry.</p>
+        <h3>How a paid engagement begins</h3>
+        <p>A paid engagement begins when both parties sign a proposal, statement of work, or other written agreement. That agreement sets the deliverables, fees, timetable, confidentiality obligations, and ownership of the work. An initial estimate may change as we learn more about integrations, data migration, design requirements, or the systems your team already uses.</p>
+        <h3>Sharing confidential material</h3>
+        <p>For an initial conversation, describe what your team needs to achieve. If the discussion requires proprietary source code, customer records, or commercially sensitive documents, arrange a confidentiality agreement with the studio before sharing them.</p>
       </>
     ),
   },
   {
     id: "acceptable-use",
-    title: "Acceptable use",
+    title: "Responsible use",
     body: (
       <>
-        <p>By using the site, you agree to follow these requirements.</p>
-        <ul>
-          <li>Submit material you have permission to share and identify yourself accurately.</li>
-          <li>Keep passwords, payment details, and government identification numbers out of enquiries.</li>
-          <li>Refrain from sending unlawful or misleading content, introducing malware, disrupting the site, or attempting unauthorised access.</li>
-          <li>Obtain written permission before systematically extracting site content or harvesting contact details.</li>
-        </ul>
-        <p>
-          We may restrict access if we reasonably believe someone is misusing the site.
-          Our <Link href="/privacy">Privacy Notice</Link> explains how we handle personal information.
-        </p>
+        <h3>Information you submit</h3>
+        <p>Provide accurate contact details and share only material you have permission to disclose. The meeting feedback form is for comments about your experience with the studio. Keep passwords, private keys, payment details, and government identification numbers out of enquiries and feedback.</p>
+        <h3>Protecting access for other visitors</h3>
+        <p>You must not send unlawful or misleading content, introduce malicious software, attempt unauthorised access, or disrupt the availability of the site or its forms. Systematic extraction of site content or harvesting contact details requires prior written permission. We may restrict access if we reasonably believe someone is misusing the site.</p>
       </>
     ),
   },
   {
     id: "intellectual-property",
-    title: "Ownership and portfolio work",
+    title: "Website content and portfolio work",
     body: (
       <>
-        <p>
-          Waleion or its licensors own the website’s design, text, graphics, and other original
-          materials. Client names, logos, and product screens belong to their respective owners.
-          Featuring a client’s work in our portfolio gives visitors no ownership of those materials.
-        </p>
-        <p>
-          You may browse the site and share links to our work. Copying, adapting, selling, or
-          redistributing its contents requires written permission from the rights holder, except
-          where applicable law permits the use.
-        </p>
+        <h3>Ownership and permitted use</h3>
+        <p>Waleion or its licensors own the site’s original design, text, illustrations, and other original materials. Client names, logos, and product screens belong to their respective owners. You may browse the site and share links to our work. Copying, adapting, selling, or redistributing materials requires written permission from the rights holder, except where applicable law permits the use.</p>
+        <h3>Brand assets and project deliverables</h3>
+        <p>If you want to use a Waleion mark in a publication, campaign, or partner listing, contact us with the asset and its proposed use. We can help you identify the appropriate version and permissions. Ownership and licensing of software or design delivered to a client are determined by that client’s signed project agreement.</p>
       </>
     ),
   },
   {
     id: "no-reliance",
-    title: "Case studies and external links",
+    title: "Case studies and external services",
     body: (
-      <p>
-        Our case studies describe particular projects. Figures and examples are historical or
-        illustrative, and outcomes depend on each project’s circumstances. Site content is general
-        information. Links to client sites and other services are provided for convenience. Their
-        operators control their content, terms, and privacy practices.
-      </p>
+      <>
+        <h3>Reading a case study</h3>
+        <p>Our portfolio describes particular projects, design decisions, and technical approaches. Figures and examples may be historical or illustrative. Complexity, client inputs, and operating conditions vary between projects. A published outcome or timeframe is not a promise of the same result for another business.</p>
+        <h3>Following an external link</h3>
+        <p>Booking pages, social profiles, and client websites are operated by third parties. When you follow a link, the operator controls that service’s content, availability, terms, and privacy practices.</p>
+      </>
     ),
   },
   {
@@ -94,20 +76,10 @@ const sections = [
     title: "Availability and liability",
     body: (
       <>
-        <p>
-          We provide the website as available. To the extent permitted by law, we disclaim express
-          and implied warranties, including warranties of merchantability, fitness for a particular
-          purpose, title, and non-infringement. We cannot guarantee uninterrupted access, error-free
-          operation, or that every item of information is current.
-        </p>
-        <p>
-          To the extent permitted by law, Waleion, its principals, contractors, and suppliers
-          exclude liability for indirect, incidental, special, consequential, exemplary, or punitive
-          damages, and for loss of profit, revenue, data, goodwill, or business opportunity arising
-          from use of the site or inability to use it. Total liability for website use is limited
-          to US$100 or its equivalent in local currency. Mandatory legal protections still apply.
-          Liability for paid services is governed by the relevant project agreement.
-        </p>
+        <h3>Availability of the website</h3>
+        <p>We provide the website as available. To the extent permitted by law, we disclaim express and implied warranties, including warranties of merchantability, fitness for a particular purpose, title, and non-infringement. We cannot guarantee uninterrupted access, error-free operation, or that every item of information is current.</p>
+        <h3>Limits for website use</h3>
+        <p>To the extent permitted by law, Waleion, its principals, contractors, and suppliers exclude liability for indirect, incidental, special, consequential, exemplary, or punitive damages, and for loss of profit, revenue, data, goodwill, or business opportunity arising from use of the site or inability to use it. Total liability for website use is limited to US$100 or its equivalent in local currency. Mandatory legal protections still apply. Liability for paid services is governed by the relevant project agreement.</p>
       </>
     ),
   },
@@ -115,36 +87,34 @@ const sections = [
     id: "indemnity",
     title: "Claims arising from misuse",
     body: (
-      <p>
-        You agree to defend and indemnify Waleion, its principals, and contractors against claims,
-        losses, damages, and expenses, including reasonable legal fees, arising from your misuse of
-        the site, breach of these terms, or infringement of another party’s rights through material
-        you submit.
-      </p>
+      <>
+        <h3>Responsibility for claims</h3>
+        <p>You agree to defend and indemnify Waleion, its principals, and contractors against claims, losses, damages, and expenses, including reasonable legal fees, arising from your misuse of the site, breach of these terms, or infringement of another party’s rights through material you submit.</p>
+      </>
     ),
   },
   {
     id: "governing-law",
     title: "Governing law and disputes",
     body: (
-      <p>
-        Indian law governs these terms, without regard to conflict-of-law rules. The courts of
-        India have exclusive jurisdiction over disputes about the website, subject to any mandatory
-        consumer protections that apply to you. If a provision is unenforceable, the remaining
-        provisions continue to apply. A delay in enforcing a right does not waive it.
-      </p>
+      <>
+        <h3>Applicable law and jurisdiction</h3>
+        <p>Indian law governs these terms, without regard to conflict-of-law rules. The courts of India have exclusive jurisdiction over disputes about the website, subject to any mandatory consumer protections that apply to you.</p>
+        <h3>If a provision cannot be enforced</h3>
+        <p>If a provision is unenforceable, the remaining provisions continue to apply. A delay in enforcing a right does not waive it.</p>
+      </>
     ),
   },
   {
     id: "contact",
-    title: "Changes and contact",
+    title: "Contact and revisions",
     body: (
-      <p>
-        We may update these terms as the website changes. The revision date identifies the current
-        text. Continued use after a revision takes effect constitutes acceptance where permitted by
-        law. For questions about these terms or permission to reuse material, email{" "}
-        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
-      </p>
+      <>
+        <h3>Questions and permission requests</h3>
+        <p>Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> with questions about these terms. For permission to reuse material, include the page link, the material you want to use, and where it would appear.</p>
+        <h3>Updates to these terms</h3>
+        <p>We may revise these terms as the website changes. The date at the top of this page identifies the current text. Continued use after a revision takes effect constitutes acceptance where permitted by law.</p>
+      </>
     ),
   },
 ];
@@ -154,12 +124,7 @@ export default function TermsPage() {
     <>
       <JsonLd data={webPageJsonLd(PAGE_SEO.terms)} />
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Terms of Use", path: "/terms" }])} />
-      <LegalDocument
-        title="Terms of Use"
-        updated="2026-12-04"
-        summary="These terms explain how you can use our website and portfolio, what happens when you send a project enquiry, and when a client agreement takes effect."
-        sections={sections}
-      />
+      <LegalDocument title="Terms of Use" currentPolicy="/terms" updated="2026-12-05" sections={sections} />
     </>
   );
 }
