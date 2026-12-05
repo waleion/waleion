@@ -48,7 +48,7 @@ export function FolderCard({
         <PreparedImage
           src={project.cover}
           alt={`${project.name} product`}
-          sizes={wide ? "(min-width: 768px) 30rem, 100vw" : "260px"}
+          sizes={wide ? "auto, (min-width: 640px) 30rem, 100vw" : "260px"}
           className="h-auto w-full object-contain object-top"
         />
         <span className="absolute inset-x-3 bottom-3 flex items-center justify-between opacity-0 transition-opacity duration-300 group-hover:opacity-100">
