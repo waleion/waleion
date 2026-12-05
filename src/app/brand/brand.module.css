@@ -14,7 +14,7 @@
   font-display: swap;
 }
 
-.page {
+.page, .viewer {
   --ink: #161616;
   --ivory: #faf0e2;
   --graphite: #62666d;
@@ -99,6 +99,11 @@
 
 .identity h2 strong { font-weight: 650; }
 .identityMark { width: 100%; height: auto; }
+.page img, .viewer img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
 .identityCopy { max-width: 36ch; font-size: clamp(var(--text-body), 1.4vw, 1.22rem); }
 .identityCopy p, .sectionHeading p { color: #4e5055; line-height: 1.55; }
 .identityCopy p + p { margin-top: 1em; }
@@ -115,7 +120,8 @@
   gap: clamp(0.75rem, 1.7vw, 1.5rem);
 }
 
-.asset, .swatch { display: block; width: 100%; }
+.asset { display: block; width: 100%; color: inherit; text-decoration: none; scroll-margin-top: calc(var(--header-height) + 1rem); }
+.item { position: relative; min-width: 0; }
 .page :is(a, button):focus-visible { outline: 2px solid #57595e; outline-offset: 4px; }
 .tile, .colorBlock {
   display: grid;
@@ -141,8 +147,7 @@
   line-height: 1.35;
 }
 
-.caption, .colorLabel { justify-content: space-between; }
-.caption svg { flex: none; color: var(--graphite); }
+.colorLabel { justify-content: space-between; }
 .asset:hover .caption { text-decoration: underline; text-underline-offset: 0.2em; }
 .avoidCaption svg { flex: none; color: #954540; }
 .shadow { filter: drop-shadow(2px 4px 2px #777); }
@@ -156,37 +161,20 @@
   gap: clamp(0.85rem, 1.8vw, 1.5rem);
 }
 
-.applications figure { min-width: 0; margin: 0; }
-.applications figure > img { width: 100%; height: auto; border-radius: 1rem; }
-.applications figcaption { margin-top: 0.55rem; font-size: var(--text-sm); }
-.applications .slide {
-  grid-column: 1 / -1;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: grid;
-  justify-items: start;
-  gap: clamp(1.5rem, 3vw, 3rem);
-  padding: clamp(1.5rem, 3vw, 3rem);
-  border-radius: 1rem;
-  color: var(--ivory);
-  background: var(--ink);
+.applications, .typeList { list-style: none; padding: 0; margin: 0; }
+.photo { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 1rem; }
+.colorBlock { aspect-ratio: 1.5; }
+.colorLabel { flex-wrap: wrap; padding-right: 2.3rem; }
+.copy {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  cursor: pointer;
 }
-.slide::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 0 45%;
-  background: url("/brand/logos/waleion-glyph-ivory.svg") 90% 48% / 80% auto no-repeat;
-  opacity: 0.08;
-  z-index: -1;
-}
-.applications .slide img { width: clamp(6.5rem, 12vw, 10rem); border-radius: 0; }
-.slide p { font-size: clamp(2rem, 5vw, 4.5rem); font-weight: 500; line-height: 1; letter-spacing: -0.06em; }
-.slide figcaption { font-family: "Brand Geist Mono", monospace; color: #e3d9ca; }
-.swatch { cursor: pointer; text-align: left; }
-.colorBlock { position: relative; aspect-ratio: 1.5; }
-.colorBlock svg { position: absolute; bottom: 0.9rem; right: 0.9rem; }
-.colorLabel { flex-wrap: wrap; }
+.item > .copy { position: absolute; right: 0; bottom: -0.25rem; }
+.copy:hover { background-color: #8882; }
 .colorLabel code, .typeRow[data-mono="true"] :is(h3, .alphabet, .weights span) { font-family: "Brand Geist Mono", monospace; }
 .colorLabel code { color: #595d62; font-size: var(--text-xs); }
 
@@ -198,7 +186,7 @@
   padding-block: clamp(1.5rem, 3vw, 3rem);
 }
 
-.typeRow + .typeRow { border-top: 1px solid var(--rule); }
+.typeList > .item + .item { border-top: 1px solid var(--rule); }
 .typeRole { margin-bottom: 0.7rem; font-size: 0.975rem; color: var(--graphite); }
 .typeRow h3 { font-size: clamp(2rem, 4.5vw, 4rem); }
 .alphabet { margin-top: 1rem; font-size: clamp(.85rem, 1.55vw, 1.15rem); overflow-wrap: anywhere; }
@@ -224,3 +212,47 @@
   .hero { min-height: 22rem; }
   .applications { grid-template-columns: 1fr; }
 }
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  border: 0;
+  overscroll-behavior: contain;
+  background: #101010;
+}
+.dialog::backdrop { background: #101010; }
+:global(html):has(.dialog[open]) { overflow: hidden; }
+
+.viewer {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  background: #101010;
+  color: #faf8f5;
+  font-family: "Brand Geist", var(--font-sans);
+}
+.viewerBar { display: flex; justify-content: space-between; gap: 1rem; align-items: center; width: 100%; }
+.back { display: inline-flex; align-items: center; gap: .55rem; padding: .5rem .2rem; color: inherit; font-size: .94rem; cursor: pointer; }
+.back:hover { text-decoration: underline; text-underline-offset: .2em; }
+.viewer :is(a, button):focus-visible { outline: 2px solid #faf0e2; outline-offset: 3px; }
+.viewerTitle { font-size: clamp(.85rem, 1.3vw, 1rem); font-weight: 450; color: #dbd8d2; text-align: right; }
+.stage { display: grid; flex: 1; place-items: center; width: 100%; }
+.sheet { width: min(100%, 67rem, calc(82svh * 1.12)); }
+.sheet .tile, .sheet .colorBlock, .sheet .photo { border: 0; border-radius: 0; }
+.sheet .glyph { width: 64%; }
+.sheet .inline { width: 82%; }
+.sheet .stacked { width: 76%; }
+.sheet[data-kind="application"] { width: min(100%, 90rem, calc(85svh * 1.5)); }
+.sheet[data-kind="type"] { width: min(100%, 66rem); }
+.sheet .typeRow { background: #faf0e2; color: #161616; padding: clamp(1.5rem, 5vw, 5rem); }
+.viewerNote { text-align: center; max-width: 68ch; color: #c3c1bd; font-size: .9rem; text-wrap: balance; }
+.viewerHex { display: flex; align-items: center; gap: .5rem; }
