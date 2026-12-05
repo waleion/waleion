@@ -7,6 +7,7 @@ import { SolutionsGrid } from "@/components/sections/solutions-grid";
 import { FeaturedWork } from "@/components/sections/featured-work";
 import { WhyChoose } from "@/components/sections/why-choose";
 import { Compare } from "@/components/sections/compare";
+import { PreparedImage } from "@/components/media/prepared-image";
 import { Achievements } from "@/components/sections/achievements";
 import { FaqChat } from "@/components/sections/faq-chat";
 import { FinalCta } from "@/components/sections/final-cta";
@@ -35,7 +36,10 @@ export default function HomePage() {
       <FeaturedWork />
       <WhyChoose />
       <Compare />
-      <Achievements projects={workShowcase.slice(0, 3)} />
+      <Achievements projects={workShowcase.slice(0, 3).map((project, index) => ({
+        id: project.id,
+        image: <PreparedImage src={project.image} alt="" fill sizes={index === 1 ? "220px" : "160px"} className="object-contain" />,
+      }))} />
       <FaqChat />
       <FinalCta />
     </>

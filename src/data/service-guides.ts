@@ -6,7 +6,7 @@ type Guide = {
   searchDescription: string;
   approach: string;
   useCase: string;
-  example: { label: string; href: string };
+  example?: { label: string; href: string };
   questions: [string, string][];
   related: string;
 };
@@ -100,8 +100,7 @@ const guides: Record<string, Guide> = {
     searchTitle: "MVP Development & Product Prototyping",
     searchDescription: "Decide what your first release needs to prove. Waleion helps founders prototype a critical workflow, build a working MVP and learn from early users.",
     approach: "We agree on the riskiest product assumption and the smallest real journey that tests it. A clickable prototype can test comprehension first. The working release then captures the evidence needed to choose the next investment.",
-    useCase: "A marketplace founder can test whether buyers complete a booking with a limited catalogue before investing in a full seller operations suite.",
-    example: { label: "Read the marketplace MVP case study", href: "/work/founder-mvp" },
+    useCase: "For a first pilot, choose one task a real user can finish. Agree on what you need to learn from that task before committing to the next release.",
     questions: [
       ["Do we need a prototype or working software?", "Use a prototype when the question is whether people understand the flow. Build a working release when the question involves real payments, repeat use or integration with another system."],
       ["What happens to the features outside the first release?", "Keep them in a prioritised backlog with the assumption behind each one. Review that backlog against what the first users actually do."],

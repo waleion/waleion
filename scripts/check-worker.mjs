@@ -49,7 +49,7 @@ export async function checkWorker(send, { previewHost = false } = {}) {
     const result = await get(path);
     assert((await result.arrayBuffer()).byteLength > 0, path + " empty asset");
   }
-  for (const path of ["/about", "/insights", "/get-started", "/services/missing", "/projects/missing", "/work/missing"]) await (await get(path, 404)).body?.cancel();
+  for (const path of ["/about", "/insights", "/get-started", "/services/missing", "/projects/missing", "/work/missing", "/work/founder-mvp"]) await (await get(path, 404)).body?.cancel();
   for (const [path, destination] of [["/contact/thank-you?name=Example", "/thank-you"], ["/services", "/#services"], ["/projects", "/work"], ["/contact/", "/contact"]]) {
     const result = await get(path, 308);
     assert(new URL(result.headers.get("location"), origin).href === new URL(destination, origin).href, path + " incorrect redirect");

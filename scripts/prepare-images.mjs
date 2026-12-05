@@ -1,6 +1,6 @@
 // Prepare responsive artwork and its matching manifest before Next builds or starts development.
 import { createHash } from "node:crypto";
-import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 import { shippedProjects } from "../src/data/projects.ts";
@@ -66,4 +66,15 @@ for (const file of ["presentation-cover.svg", "studio-objects.webp", "studio-sig
 }
 await sharp("public/brand/construction.svg").webp({ lossless: true }).toFile("public/brand/construction.webp");
 
-await writeFile("src/data/prepared-images.json", JSON.stringify(manifest, null, 2) + "\n");
+// Dev and production builds may run together. Publish a complete manifest only when it changes.
+const manifestPath = "src/data/prepared-images.json";
+const content = JSON.stringify(manifest, null, 2) + "\n";
+const previous = await readFile(manifestPath, "utf8").catch(error => {
+  if (error.code !== "ENOENT") throw error;
+  return null;
+});
+if (content !== previous) {
+  const temporaryPath = manifestPath + "." + process.pid + ".tmp";
+  await writeFile(temporaryPath, content);
+  await rename(temporaryPath, manifestPath);
+}

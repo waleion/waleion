@@ -298,45 +298,6 @@ export const caseStudies: CaseStudy[] = [
     ],
     href: "/work/field-automation",
   },
-  {
-    id: "founder-mvp",
-    name: "Marketplace MVP",
-    industry: "Marketplace",
-    clientType: "Early-stage founders",
-    category: "SaaS Products",
-    overview:
-      "Two-sided marketplace MVP for service bookings, built to validate demand before heavy investment.",
-    challenge:
-      "Founders needed a credible product to test supply and demand without overbuilding.",
-    solution:
-      "Shipped a focused MVP with listings, booking flows, payments, and basic admin tools.",
-    stack: ["Next.js", "Stripe", "PostgreSQL", "Vercel"],
-    outcome: "Faster product launch with a foundation ready for the next iteration.",
-    duration: "8 weeks",
-    services: ["MVP Development", "UI/UX Design", "Web Development"],
-    research:
-      "Prioritized the smallest booking loop that could validate both sides of the marketplace.",
-    design:
-      "Designed simple supply and demand flows with clear empty states and trust cues.",
-    development:
-      "Built listings, booking, payments, and admin moderation with deployment ready for pilots.",
-    features: [
-      "Service listings and search",
-      "Booking and payments",
-      "Basic admin moderation",
-      "Pilot-ready analytics events",
-    ],
-    results: [
-      "Faster path from idea to pilot users",
-      "Clear learning loop for marketplace fit",
-      "Architecture ready for post-MVP expansion",
-    ],
-    lessons: [
-      "MVPs should prove the transaction loop, not every roadmap idea.",
-      "Founders move faster when scope is brutally clear.",
-    ],
-    href: "/work/founder-mvp",
-  },
 ];
 
 /** Homepage and listing cards use this alias */
