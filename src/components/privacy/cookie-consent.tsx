@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { analyticsConfigured, updateAnalytics } from "./analytics";
+import { analyticsConfigured, measureClick, measureServiceToggle, updateAnalytics } from "./analytics";
+import { consentCookie as COOKIE_NAME } from "@/constants/measurement";
 import { Cookie } from "lucide-react";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 
 type CookieChoice = "accepted" | "rejected";
 
-const COOKIE_NAME = "waleion_cookie_consent";
+
 const PreferencesContext = createContext<(() => void) | undefined>(undefined);
 
 function readCookieChoice(): CookieChoice | null {
@@ -31,7 +32,7 @@ export function CookiePreferencesButton() {
   return <button type="button" onClick={openPreferences}>Cookie preferences</button>;
 }
 
-export function CookieConsent({ children }: { children: ReactNode }) {
+export function CookieConsent({ children, publicPaths }: { children: ReactNode; publicPaths: string[] }) {
   const [choice, setChoice] = useState<CookieChoice | null>(null);
   const [isOpen, setOpen] = useState(false);
   const pathname = usePathname();
@@ -43,11 +44,30 @@ export function CookieConsent({ children }: { children: ReactNode }) {
     const isReload = navigation ? navigation.type === "reload" : performance.navigation?.type === 1;
     setChoice(saved);
     if (saved === null && !isReload) setOpen(true);
+    function refreshConsent() {
+      if (document.visibilityState === "visible") setChoice(readCookieChoice());
+    }
+    document.addEventListener("visibilitychange", refreshConsent);
+    window.addEventListener("pageshow", refreshConsent);
+    return () => {
+      document.removeEventListener("visibilitychange", refreshConsent);
+      window.removeEventListener("pageshow", refreshConsent);
+    };
   }, []);
 
   useEffect(() => {
-    if (choice !== null) updateAnalytics(choice === "accepted", pathname);
-  }, [choice, pathname]);
+    updateAnalytics(choice === "accepted", pathname, publicPaths);
+  }, [choice, pathname, publicPaths]);
+
+  useEffect(() => {
+    if (!analyticsConfigured || choice !== "accepted") return;
+    document.addEventListener("click", measureClick, true);
+    document.addEventListener("toggle", measureServiceToggle, true);
+    return () => {
+      document.removeEventListener("click", measureClick, true);
+      document.removeEventListener("toggle", measureServiceToggle, true);
+    };
+  }, [choice]);
 
   function choose(nextChoice: CookieChoice) {
     saveCookieChoice(nextChoice);
@@ -130,7 +150,7 @@ function ConsentDialog({ onChoose }: { onChoose: (choice: CookieChoice) => void 
           >
             We use essential storage to keep this site working.{" "}
             {analyticsConfigured
-              ? "With your permission, Google Analytics helps us understand which pages people visit."
+              ? "With your permission, Google Analytics helps us understand which pages people visit and how they enquire."
               : "Optional analytics is currently turned off."}{" "}
             You can change your choice anytime from Cookie preferences in the footer.
           </p>
