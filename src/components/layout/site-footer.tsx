@@ -7,7 +7,12 @@ import { FOOTER_NAV, MAIN_NAV, type NavLink } from "@/constants/navigation";
 import { SITE } from "@/constants/site";
 import styles from "./site-footer.module.css";
 
-const pages = [{ label: "Home", href: "/" }, ...MAIN_NAV];
+const pages = [
+  { label: "Home", href: "/" },
+  ...MAIN_NAV,
+  { label: "Software by industry", href: "/industries" },
+  { label: "Waleion brand assets", href: "/brand" },
+];
 
 function LinkColumn({
   title,
