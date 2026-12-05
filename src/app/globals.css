@@ -588,3 +588,15 @@
 body:has(#not-found-page) #site-footer {
   display: none;
 }
+
+/* Paint the mobile hero background in one layer. */
+@media (max-width: 48rem) and (hover: none) {
+  .site-atmosphere {
+    background:
+      radial-gradient(ellipse at 23% 16%, var(--hero-glow-soft), transparent 48%),
+      radial-gradient(ellipse at 55% 115%, var(--hero-glow-soft), transparent 45%),
+      radial-gradient(circle, color-mix(in oklch, var(--foreground) 9%, transparent) 1px, transparent 1px);
+    background-size: auto, auto, 22px 22px;
+  }
+  .site-atmosphere > * { display: none; }
+}
