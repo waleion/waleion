@@ -195,15 +195,20 @@ for route, page in sorted(pages.items()):
 for group in [labels, descriptions]:
     for value, routes in group.items():
         check(len(routes) == 1, f"Duplicate metadata on {routes}: {value}")
-reached = {"/"}
+# The brand guide is a sitemap entry point. Its cards must link to every preview.
+brand_previews = {route for route in indexable if route.startswith("/brand/")}
+check(brand_previews == {route for route in linked["/brand"] if route.startswith("/brand/")}, "Brand card links differ from the preview sitemap")
+check(all("download" not in link for route in {"/brand"} | brand_previews for link in pages[route].tags["a"]), "Brand page offers a download")
+check(not asset("/brand/waleion-brand-kit.zip"), "Public brand archive is available")
+reached = {"/", "/brand"}
 while True:
     new = {ref for path in reached for ref in linked[path]} - reached
     if not new:
         break
     reached.update(new)
 # Brand is deliberately discovered through the sitemap without a visible site link.
-check(indexable - reached <= {"/brand"}, f"Orphaned routes: {indexable - reached}")
-check(all("/brand" not in targets for path, targets in linked.items() if path != "/brand"), "Brand page linked from visible site")
+check(not (indexable - reached), f"Orphaned routes: {indexable - reached}")
+check(all("/brand" not in targets for path, targets in linked.items() if path != "/brand" and path not in brand_previews), "Brand page linked from visible site")
 if len(sys.argv) == 2:
     Path(sys.argv[1]).write_text(json.dumps(mapping, ensure_ascii=False, indent=2) + "\n")
 print(f"{len(pages)} HTML pages, {len(indexable)} indexable routes, {anchors} internal links, {images} image elements")

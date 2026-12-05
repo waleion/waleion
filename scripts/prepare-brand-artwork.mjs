@@ -1,8 +1,5 @@
 // Build every signature from the two approved vector masters.
-import { execFileSync } from "node:child_process";
-import { copyFile, mkdir, mkdtemp, readFile, rm, utimes, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
-import path from "node:path";
+import { readFile, writeFile } from "node:fs/promises";
 import sharp from "sharp";
 
 const brand = "public/brand";
@@ -28,32 +25,25 @@ const formats = {
   stacked: { w: 368, h: 259, art: group(glyph, 89, 0, 0.30) + group(word, 2, 178, 1) },
 };
 const palette = { ink: "#161616", graphite: "#62666D", ivory: "#FAF0E2", white: "#FFFFFF" };
-const staging = await mkdtemp(path.join(tmpdir(), "waleion-brand-"));
-const entries = [];
-try {
-  for (const [format, { w, h, art }] of Object.entries(formats)) {
-    await mkdir(path.join(staging, format));
-    for (const [color, fill] of Object.entries(palette)) {
-      const name = `waleion-${format}-${color}`;
-      const drawing = svg(w, h, `Waleion ${format} logo in ${color}`, `<g fill="${fill}">${art}</g>`);
-      const source = format === "glyph" && color === "ink" ? glyphSource : drawing;
-      const file = `${format}/${name}`;
-      if (source !== glyphSource) await writeFile(`${brand}/logos/${name}.svg`, source);
-      await writeFile(path.join(staging, file + ".svg"), source);
-      await sharp(Buffer.from(source), { density: 300 }).resize(1200).png().toFile(path.join(staging, file + ".png"));
-      entries.push(file + ".svg", file + ".png");
-    }
+for (const [format, { w, h, art }] of Object.entries(formats)) {
+  for (const [color, fill] of Object.entries(palette)) {
+    if (format === "glyph" && color === "ink") continue;
+    const drawing = svg(w, h, `Waleion ${format} logo in ${color}`, `<g fill="${fill}">${art}</g>`);
+    await writeFile(`${brand}/logos/waleion-${format}-${color}.svg`, drawing);
   }
-  await writeFile(path.join(staging, "palette.json"), JSON.stringify(palette, null, 2));
-  await writeFile(path.join(staging, "Usage.txt"), "Waleion brand assets\n\nUse the glyph for compact spaces, the inline logo for headers, and the stacked logo for square compositions. Use the supplied outlined Waleion lettering at its original proportions and spacing. Choose ink or graphite on light backgrounds and ivory or white on dark backgrounds. PNGs are transparent and 1200px wide.\n\nGeist is used for headings and body text. Geist Mono is used for technical labels.\n");
-  entries.push("palette.json", "Usage.txt");
-  const stamp = new Date("2000-01-01T00:00:00Z");
-  for (const entry of entries) await utimes(path.join(staging, entry), stamp, stamp);
-  execFileSync("zip", ["-q", "-X", "kit.zip", ...entries], { cwd: staging, env: { ...process.env, TZ: "UTC" } });
-  await copyFile(path.join(staging, "kit.zip"), `${brand}/waleion-brand-kit.zip`);
-} finally {
-  await rm(staging, { recursive: true, force: true });
 }
+
+const coverTagline = "Building software that moves business forward";
+const coverCenter = 600;
+const signatureScale = 1.62;
+const signatureLeft = coverCenter - formats.inline.w * signatureScale / 2;
+const coverFont = await readFile(`${brand}/fonts/geist.woff2`, "base64");
+const cover = svg(1200, 800, `Waleion — ${coverTagline}`, `
+  <style>@font-face{font-family:Geist;src:url(data:font/woff2;base64,${coverFont}) format('woff2');font-weight:100 900}</style>
+  <rect width="1200" height="800" fill="${palette.ink}"/>
+  <g fill="${palette.ivory}">${group(formats.inline.art, signatureLeft, 281, signatureScale)}</g>
+  <text x="${coverCenter}" y="509" text-anchor="middle" fill="${palette.ivory}" font-family="Geist,Helvetica,Arial,sans-serif" font-size="37" font-weight="500" letter-spacing="-.6">${coverTagline}</text>`);
+await writeFile(`${brand}/presentation-cover.svg`, cover);
 
 const construction = `<defs><pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#757168" stroke-opacity=".24"/></pattern></defs>
 <g transform="translate(-80 -155) rotate(-9 800 270)">

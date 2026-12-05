@@ -5,7 +5,7 @@ import test from "node:test";
 
 const program = readFileSync(new URL("./google-apps-script.js", import.meta.url), "utf8");
 const lead = { record_type: "enquiry", name: "Asha & Co", email: "test@example.com",
-  company: "Example Studio", phone: "+12025550147", budget: "₹75,000 - ₹1,00,000",
+  company: "Example Studio", phone: "+919876543210", budget: "₹75,000 - ₹1,00,000",
   message: "A new project\n<script>example</script>", webhook_secret: "fixture" };
 
 function fixture(responses = []) {
@@ -102,6 +102,16 @@ test("the illustrated header includes the submission date in India even with ima
   assert.match(msg.html, /name="color-scheme" content="light only"/);
   assert.match(msg.html, /<img[^>]+studio-post-v1\.jpg[^>]+alt="Waleion"/);
   assert.ok(readFileSync(new URL("../public/brand/email/studio-post-v1.jpg", import.meta.url)).length > 0);
+});
+
+test("international enquiries preserve the dollar range in the sheet and both email formats", () => {
+  const f = fixture([[200, { id: "usd" }]]);
+  f.post({ ...lead, phone: "+12025550147", budget: "$0 - $500" });
+  assert.equal(f.tables.get("Leads").cells[1][27], "$0 - $500");
+  f.api.sendPendingEnquiries();
+  const msg = JSON.parse(f.requests[0].payload);
+  assert.ok(msg.text.includes("Budget (USD): $0 - $500"));
+  assert.ok(msg.html.includes("Budget (USD)") && msg.html.includes("$0 - $500"));
 });
 
 test("updating the budget header preserves existing dollar amounts and queued email labels", () => {
