@@ -5,7 +5,6 @@ import { usePathname, useSelectedLayoutSegment } from "next/navigation";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteAtmosphere } from "@/components/sections/hero-atmosphere";
 import { PageTransition } from "@/components/layout/page-transition";
-import { CookieConsent } from "@/components/privacy/cookie-consent";
 
 type SiteShellProps = {
   children: ReactNode;
@@ -36,7 +35,6 @@ export function SiteShell({ children, footer }: SiteShellProps) {
         <PageTransition isProject={isProject}>{children}</PageTransition>
       </main>
       {showFooter && footer}
-      <CookieConsent />
     </div>
   );
 }

@@ -4,12 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { analyticsConfigured, updateAnalytics } from "./analytics";
 import { Cookie } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 
 type CookieChoice = "accepted" | "rejected";
 
 const COOKIE_NAME = "waleion_cookie_consent";
-const PREFERENCES_EVENT = "waleion:open-cookie-preferences";
+const PreferencesContext = createContext<(() => void) | undefined>(undefined);
 
 function readCookieChoice(): CookieChoice | null {
   const value = document.cookie
@@ -26,34 +26,47 @@ function saveCookieChoice(choice: CookieChoice) {
   document.cookie = `${COOKIE_NAME}=${choice}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
 }
 
-export function openCookiePreferences() {
-  window.dispatchEvent(new Event(PREFERENCES_EVENT));
-}
-
 export function CookiePreferencesButton() {
-  return <button type="button" onClick={openCookiePreferences}>Cookie preferences</button>;
+  const openPreferences = useContext(PreferencesContext);
+  return <button type="button" onClick={openPreferences}>Cookie preferences</button>;
 }
 
-export function CookieConsent() {
-  const [choice, setChoice] = useState<CookieChoice | null | undefined>(undefined);
+export function CookieConsent({ children }: { children: ReactNode }) {
+  const [choice, setChoice] = useState<CookieChoice | null>(null);
+  const [isOpen, setOpen] = useState(false);
   const pathname = usePathname();
-  const dialogRef = useRef<HTMLElement>(null);
+  const openPreferences = useCallback(() => setOpen(true), []);
 
   useEffect(() => {
-    setChoice(readCookieChoice());
-
-    const openPreferences = () => setChoice(null);
-    window.addEventListener(PREFERENCES_EVENT, openPreferences);
-    return () => window.removeEventListener(PREFERENCES_EVENT, openPreferences);
+    const saved = readCookieChoice();
+    const [navigation] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+    const isReload = navigation ? navigation.type === "reload" : performance.navigation?.type === 1;
+    setChoice(saved);
+    if (saved === null && !isReload) setOpen(true);
   }, []);
 
   useEffect(() => {
-    if (choice === "accepted" || choice === "rejected") updateAnalytics(choice === "accepted", pathname);
+    if (choice !== null) updateAnalytics(choice === "accepted", pathname);
   }, [choice, pathname]);
 
-  useEffect(() => {
-    if (choice !== null) return;
+  function choose(nextChoice: CookieChoice) {
+    saveCookieChoice(nextChoice);
+    setChoice(nextChoice);
+    setOpen(false);
+  }
 
+  return (
+    <PreferencesContext.Provider value={openPreferences}>
+      {children}
+      {isOpen && <ConsentDialog onChoose={choose} />}
+    </PreferencesContext.Provider>
+  );
+}
+
+function ConsentDialog({ onChoose }: { onChoose: (choice: CookieChoice) => void }) {
+  const dialogRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
     const dialog = dialogRef.current;
     const firstButton = dialog?.querySelector<HTMLButtonElement>("button");
     const previousFocus = document.activeElement;
@@ -91,14 +104,7 @@ export function CookieConsent() {
         previousFocus.focus({ preventScroll: true });
       }
     };
-  }, [choice]);
-
-  if (choice !== null) return null;
-
-  function choose(nextChoice: CookieChoice) {
-    saveCookieChoice(nextChoice);
-    setChoice(nextChoice);
-  }
+  }, []);
 
   return (
     <div className="cookie-preferences-dialog fixed inset-0 z-[150] bg-transparent">
@@ -133,14 +139,14 @@ export function CookieConsent() {
         <div className="grid grid-cols-2 gap-2 border-y border-neutral-200 px-5 py-4 sm:px-7">
           <button
             type="button"
-            onClick={() => choose("accepted")}
+            onClick={() => onChoose("accepted")}
             className="min-h-12 rounded-xl bg-neutral-950 px-4 text-sm font-semibold text-white transition-colors hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2"
           >
             Accept all
           </button>
           <button
             type="button"
-            onClick={() => choose("rejected")}
+            onClick={() => onChoose("rejected")}
             className="min-h-12 rounded-xl bg-neutral-950 px-4 text-sm font-semibold text-white transition-colors hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2"
           >
             Reject all
