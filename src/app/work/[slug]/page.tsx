@@ -2,15 +2,12 @@ import type { CaseStudy } from "@/data/work";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SmoothAnchor } from "@/components/navigation/smooth-anchor";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import { createPageMetadata, webPageJsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { caseStudies, getCaseStudy } from "@/data/work";
-import { Container } from "@/components/layout/container";
-import { PageSection } from "@/components/layout/page-section";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import serviceStyles from "@/app/services/[slug]/service.module.css";
+import styles from "./case-study.module.css";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -44,183 +41,73 @@ export default async function CaseStudyPage({ params }: PageProps) {
   const project = getCaseStudy(slug);
   if (!project) notFound();
 
-  const sections = [
-    { title: "Project Overview", body: project.overview },
-    { title: "Business Challenge", body: project.challenge },
-    { title: "Research & Discovery", body: project.research },
-    { title: "Design Process", body: project.design },
+  const stages = [
+    { title: "Research & discovery", body: project.research },
+    { title: "Design", body: project.design },
     { title: "Development", body: project.development },
-  ] as const;
+  ];
 
   return (
-    <>
-      <JsonLd
-        data={webPageJsonLd(projectSeo(project))}
-      />
-      <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "Home", path: "/" },
-          { name: "Work", path: "/work" },
-          { name: project.name, path: `/work/${project.id}` },
-        ])}
-      />
-      <section className="relative bg-transparent">
-        <Container
-          size="wide"
-          className="relative z-[1] py-[calc(var(--header-height)+2.5rem)] pb-12 md:pb-16"
-        >
-          <Link href={project.relatedService.path} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "rounded-full px-6")}>
-            {project.relatedService.label}
-          </Link>
-          <SmoothAnchor
-            href="/work"
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <ArrowLeft className="size-3.5" aria-hidden />
-            All work
-          </SmoothAnchor>
+    <article className={`container-wide ${styles.page}`}>
+      <JsonLd data={webPageJsonLd(projectSeo(project))} />
+      <JsonLd data={breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Work", path: "/work" },
+        { name: project.name, path: project.href },
+      ])} />
 
-          <div className="mt-8 max-w-3xl">
-            <div className="flex flex-wrap gap-2">
-              <span className="rounded-full border border-border/70 bg-secondary/60 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
-                {project.industry}
-              </span>
-              <span className="rounded-full border border-border/70 px-2.5 py-0.5 text-[11px] text-muted-foreground">
-                {project.clientType}
-              </span>
-              <span className="rounded-full border border-border/70 px-2.5 py-0.5 text-[11px] text-muted-foreground">
-                {project.category}
-              </span>
-            </div>
+      <Link href="/work" className={styles.back}><ArrowLeft size={16} aria-hidden /> All work</Link>
+      <header className={styles.hero}>
+        <div className={styles.intro}>
+          <p className={styles.label}>{project.industry} case study</p>
+          <h1>{project.name}</h1>
+          <p className={styles.lead}>{project.overview}</p>
+          <Link className={serviceStyles.cta} href="/contact">Start a similar project <ArrowUpRight size={17} aria-hidden /></Link>
+        </div>
+        <section className={styles.brief} aria-labelledby="brief-title">
+          <h2 id="brief-title" className={styles.label}>Project brief</h2>
+          <p className={styles.client}>{project.clientType}</p>
+          <dl className={styles.facts}>
+            <div><dt>Duration</dt><dd>{project.duration}</dd></div>
+            <div><dt>Category</dt><dd>{project.category}</dd></div>
+          </dl>
+          <h3 className={styles.label}>Services</h3>
+          <ul className={styles.tags}>{project.services.map(service => <li key={service}>{service}</li>)}</ul>
+        </section>
+      </header>
 
-            <h1 className="mt-5 text-balance font-semibold tracking-[var(--tracking-tight)] text-[clamp(1.75rem,3.5vw,2.75rem)] leading-[1.12] text-foreground">
-              {project.name}
-            </h1>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
-              {project.overview}
-            </p>
+      <div className={styles.pair}>
+        <section><h2>The challenge</h2><p>{project.challenge}</p></section>
+        <section><h2>What we built</h2><p>{project.solution}</p></section>
+      </div>
 
-            <dl className="mt-8 grid gap-4 sm:grid-cols-3">
-              <div>
-                <dt className="text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
-                  Duration
-                </dt>
-                <dd className="mt-1 text-sm text-foreground">{project.duration}</dd>
-              </div>
-              <div className="sm:col-span-2">
-                <dt className="text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
-                  Services
-                </dt>
-                <dd className="mt-1 text-sm text-foreground">
-                  {project.services.join(" · ")}
-                </dd>
-              </div>
-            </dl>
-          </div>
-        </Container>
+      <section className={styles.approach} aria-labelledby="approach-title">
+        <h2 id="approach-title">Our approach</h2>
+        <ol>{stages.map(stage => (
+          <li key={stage.title}><h3>{stage.title}</h3><p>{stage.body}</p></li>
+        ))}</ol>
       </section>
 
-      <PageSection spacing="sm" containerClassName="max-w-3xl space-y-12">
-        {sections.map((section) => (
-          <article key={section.title}>
-            <h2 className="text-base font-medium tracking-tight text-foreground md:text-lg">
-              {section.title}
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
-              {section.body}
-            </p>
-          </article>
-        ))}
+      <div className={styles.pair}>
+        <section>
+          <h2>Key features</h2>
+          <ul className={styles.checks}>{project.features.map(feature => <li key={feature}><Check size={16} aria-hidden />{feature}</li>)}</ul>
+        </section>
+        <section><h2>Technology stack</h2><ul className={styles.tags}>{project.stack.map(tech => <li key={tech}>{tech}</li>)}</ul></section>
+      </div>
 
-        <article>
-          <h2 className="text-base font-medium tracking-tight text-foreground md:text-lg">
-            Technology Stack
-          </h2>
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {project.stack.map((tech) => (
-              <span
-                key={tech}
-                className="rounded-md bg-foreground/[0.04] px-2.5 py-1 text-xs text-muted-foreground dark:bg-white/[0.06]"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </article>
+      <div className={styles.pair}>
+        <section><h2>Business results</h2><ul className={styles.bullets}>{project.results.map(text => <li key={text}>{text}</li>)}</ul></section>
+        <section><h2>Lessons learned</h2><ul className={styles.bullets}>{project.lessons.map(text => <li key={text}>{text}</li>)}</ul></section>
+      </div>
 
-        <article>
-          <h2 className="text-base font-medium tracking-tight text-foreground md:text-lg">
-            Key Features
-          </h2>
-          <ul className="mt-3 space-y-2">
-            {project.features.map((feature) => (
-              <li
-                key={feature}
-                className="text-sm leading-relaxed text-muted-foreground"
-              >
-                {feature}
-              </li>
-            ))}
-          </ul>
-        </article>
-
-        <article>
-          <h2 className="text-base font-medium tracking-tight text-foreground md:text-lg">
-            Business Results
-          </h2>
-          <ul className="mt-3 space-y-2">
-            {project.results.map((result) => (
-              <li
-                key={result}
-                className="text-sm leading-relaxed text-foreground/90"
-              >
-                {result}
-              </li>
-            ))}
-          </ul>
-        </article>
-
-        <article>
-          <h2 className="text-base font-medium tracking-tight text-foreground md:text-lg">
-            Lessons Learned
-          </h2>
-          <ul className="mt-3 space-y-2">
-            {project.lessons.map((lesson) => (
-              <li
-                key={lesson}
-                className="text-sm leading-relaxed text-muted-foreground"
-              >
-                {lesson}
-              </li>
-            ))}
-          </ul>
-        </article>
-
-        <div className="flex flex-wrap gap-3 border-t border-border/50 pt-8">
-          <Link
-            href="/contact"
-            className={cn(
-              buttonVariants({ size: "lg" }),
-              "rounded-full px-6 dark:bg-white dark:text-neutral-950"
-            )}
-          >
-            Start a similar project
-            <ArrowUpRight className="size-3.5" aria-hidden />
-          </Link>
-          <Link href={project.relatedService.path} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "rounded-full px-6")}>
-            {project.relatedService.label}
-          </Link>
-          <SmoothAnchor
-            href="/work"
-            className={cn(
-              buttonVariants({ variant: "outline", size: "lg" }),
-              "rounded-full px-6"
-            )}
-          >
-            Back to all work
-          </SmoothAnchor>
+      <section className={serviceStyles.closing} aria-labelledby="enquiry-title">
+        <h2 id="enquiry-title">Have a similar project in mind?</h2>
+        <div className={serviceStyles.closingActions}>
+          <Link href="/contact">Discuss your project <ArrowUpRight size={16} aria-hidden /></Link>
+          <Link href={project.relatedService.path}>{project.relatedService.label} <ArrowUpRight size={16} aria-hidden /></Link>
         </div>
-      </PageSection>
-    </>
+      </section>
+    </article>
   );
 }

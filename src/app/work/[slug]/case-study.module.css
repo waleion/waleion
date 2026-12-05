@@ -1,0 +1,39 @@
+.page {
+  --section-gap: clamp(2.5rem, 5.5vw, 5rem);
+  padding-block: calc(var(--header-height) + clamp(1.3rem, 3vw, 2.75rem)) var(--section-gap);
+}
+.page a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.back { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; color: var(--muted-foreground); font-size: .92rem; }
+.back:hover { color: var(--foreground); }
+.hero, .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 6vw, 6rem); }
+.hero { align-items: center; padding-block: clamp(1.4rem, 3vw, 2.6rem) var(--section-gap); }
+.label, .facts dt { font-size: .75rem; font-weight: 650; line-height: 1.5; letter-spacing: .13em; text-transform: uppercase; }
+.intro .label { color: var(--muted-foreground); }
+.intro h1 { margin-block: .8rem 1.1rem; font-size: clamp(2.5rem, 4.8vw, 4.5rem); line-height: 1.04; letter-spacing: -.055em; font-weight: 600; text-wrap: balance; }
+.lead { max-width: 45ch; font-size: clamp(1.05rem, 1.55vw, 1.3rem); line-height: 1.6; color: var(--muted-foreground); }
+.brief { padding: clamp(1.4rem, 3.2vw, 3rem); border: 1px solid #ded5c8; border-radius: 1.5rem; color: #28221d; background: linear-gradient(125deg, #faf7f1, #eee5d9); }
+.brief .label, .facts dt { color: #685a4c; }
+.client { font-size: clamp(1.6rem, 2.8vw, 2.6rem); line-height: 1.15; letter-spacing: -.04em; font-weight: 550; margin-top: .6rem; text-wrap: balance; }
+.facts { display: grid; grid-template-columns: 1fr 1.4fr; gap: 1rem; padding-block: 1.3rem; margin-block: 1.3rem; border-block: 1px solid #d5cbbb; }
+.facts dd { margin-top: .35rem; }
+.tags { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .45rem; }
+.tags li { padding: .3rem .75rem; border: 1px solid var(--border); border-radius: 1.25rem; font-size: .875rem; }
+.brief .tags { margin-top: .6rem; }
+.brief .tags li { border-color: #d5cbbb; background: #fffcf7; }
+.pair, .approach { margin-bottom: var(--section-gap); }
+.pair h2, .approach h2 { font-size: clamp(1.5rem, 2.5vw, 2.2rem); font-weight: 550; letter-spacing: -.045em; line-height: 1.14; margin-bottom: .9rem; }
+.pair p, .checks, .bullets, .approach li p { color: var(--muted-foreground); line-height: 1.65; }
+.approach ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.approach li { padding: clamp(1.15rem, 2vw, 1.8rem); border: 1px solid var(--border); border-radius: 1.2rem; background: var(--card); }
+.approach h3 { font-size: 1.2rem; letter-spacing: -.025em; font-weight: 550; margin-bottom: .5rem; }
+.checks, .bullets { display: grid; gap: .5rem; }
+.checks li { display: flex; align-items: baseline; gap: .65rem; }
+.checks svg { flex: none; align-self: flex-start; margin-top: .35rem; color: var(--foreground); }
+.bullets { list-style: disc; padding-inline-start: 1.1rem; }
+@media (max-width: 48rem) {
+  .hero, .pair, .approach ol { grid-template-columns: minmax(0, 1fr); }
+  .hero, .pair { gap: 1.75rem; }
+  .intro { text-align: center; }
+  .lead { margin-inline: auto; }
+  .approach ol { gap: .7rem; }
+}
