@@ -26,7 +26,21 @@ export async function checkWorker(send, { previewHost = false } = {}) {
     const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
     assert(canonical && new URL(canonical).href === new URL(path, origin).href, path + " incorrect canonical");
     if (path === "/") assert(html.includes(`<title>${title}</title>`), "Incorrect homepage title");
-    for (const match of html.matchAll(/(?:src|href)="(\/(?:_next\/static|images|brand|icons|og)\/[^"?#]+)(?:\?[^"]*)?"/g)) assets.add(match[1]);
+    for (const match of html.matchAll(/\s(?:src|href)="(\/(?:_next\/static|images|brand|icons|og)\/[^"?#]+)(?:\?[^"]*)?"/g)) assets.add(match[1]);
+    for (const match of html.matchAll(/<style[^>]+data-href="([^"]+)"/g)) {
+      for (const url of match[1].split(/\s+/)) assets.add(url);
+    }
+    for (const match of html.matchAll(/<img\s[^>]*>/g)) {
+      const tag = match[0];
+      const src = tag.match(/\ssrc="([^"]+)"/)?.[1];
+      assert(src?.endsWith(".webp"), path + " serves a non-WebP content image: " + src);
+      const candidates = tag.match(/\ssrcSet="([^"]+)"/i)?.[1];
+      for (const candidate of candidates?.split(",") ?? []) {
+        const url = candidate.trim().split(/\s+/)[0];
+        assert(url.endsWith(".webp"), path + " has a non-WebP image candidate: " + url);
+        assets.add(url);
+      }
+    }
     const image = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
     assert(image, path + " missing share image");
     assets.add(new URL(image).pathname);

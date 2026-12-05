@@ -1,29 +1,11 @@
-"use client";
-
 import { PreparedImage } from "@/components/media/prepared-image";
 import { BrandLogo } from "@/components/brand/brand-logo";
-import { motion } from "framer-motion";
 import { Container } from "@/components/layout/container";
 import { SmoothAnchor } from "@/components/navigation/smooth-anchor";
 import type { ReactNode } from "react";
-import { usePrefersReducedMotion } from "@/hooks/use-media-query";
 import { CTA_NAV } from "@/constants/navigation";
 import { cn } from "@/lib/utils";
-import { easings } from "@/lib/animations";
 import styles from "./hero.module.css";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 28 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      delay: 0.12 + i * 0.12,
-      duration: 0.8,
-      ease: easings.outExpo,
-    },
-  }),
-};
 
 const AVATARS = [
   "/images/reviews/1.png",
@@ -74,8 +56,6 @@ function HeroCta() {
 }
 
 export function Hero({ children }: { children: ReactNode }) {
-  const prefersReducedMotion = usePrefersReducedMotion();
-
   return (
     <section id="home" className="relative isolate bg-transparent">
       <Container
@@ -83,14 +63,7 @@ export function Hero({ children }: { children: ReactNode }) {
         className="relative z-10 flex w-full flex-col items-center justify-center pt-[calc(var(--header-height)+1.5rem)] pb-12 text-center md:pb-24 md:pt-[calc(var(--header-height)+2.5rem)]"
       >
         <div className="mx-auto flex w-full max-w-3xl flex-col items-center">
-          <motion.div
-            data-reveal=""
-            custom={0}
-            variants={fadeUp}
-            initial={prefersReducedMotion ? false : "hidden"}
-            animate="visible"
-            className="mb-6"
-          >
+          <div className="mb-6">
             <SmoothAnchor
               href="/contact"
               className={cn(
@@ -109,24 +82,16 @@ export function Hero({ children }: { children: ReactNode }) {
                 →
               </span>
             </SmoothAnchor>
-          </motion.div>
+          </div>
 
-          <motion.h1
-            custom={1}
-            variants={fadeUp}
-            initial={false}
-            animate="visible"
+          <h1
             className="font-semibold tracking-[var(--tracking-tight)] text-[clamp(1.5rem,0.875rem+3vw,3rem)] leading-[1.12] text-foreground"
           >
             <span className="block">Building Software That</span>{" "}
             <span className="block">Moves Business Forward.</span>
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            custom={2}
-            variants={fadeUp}
-            initial={false}
-            animate="visible"
+          <p
             className="mt-4 max-w-full text-[1rem] leading-relaxed text-muted-foreground md:mt-5 md:text-base"
           >
             <span className="sm:hidden">
@@ -137,21 +102,12 @@ export function Hero({ children }: { children: ReactNode }) {
               <span className="block">Our Bengaluru software studio helps founders and teams worldwide</span>{" "}
               <span className="block">design and launch websites, mobile apps and AI tools.</span>
             </span>
-          </motion.p>
+          </p>
 
-          <motion.div
-            data-reveal=""
-            custom={3}
-            variants={fadeUp}
-            initial={prefersReducedMotion ? false : "hidden"}
-            animate="visible"
-            className="mt-7 flex flex-col items-center md:mt-8"
-          >
+          <div className="mt-7 flex flex-col items-center md:mt-8">
             <HeroCta />
 
-            <div
-              className="mt-5 flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-2"
-            >
+            <div className="mt-5 flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-2">
               <span className="flex items-center" aria-hidden>
                 {AVATARS.map((src, i) => (
                   <span
@@ -183,7 +139,7 @@ export function Hero({ children }: { children: ReactNode }) {
                 <span className="text-[0.875rem] font-medium text-muted-foreground">From 25+ reviews</span>
               </span>
             </div>
-          </motion.div>
+          </div>
         </div>
       </Container>
 

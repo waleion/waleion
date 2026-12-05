@@ -37,45 +37,9 @@ export function useLenis({ enabled = true }: UseLenisOptions = {}) {
     };
     frame = requestAnimationFrame(raf);
 
-    let resizeRaf = 0;
-    const resize = () => {
-      cancelAnimationFrame(resizeRaf);
-      resizeRaf = requestAnimationFrame(() => {
-        lenis.resize();
-      });
-    };
-
-    window.addEventListener("resize", resize);
-    window.addEventListener("load", resize);
-
-    const root = document.documentElement;
-    const ro =
-      typeof ResizeObserver !== "undefined"
-        ? new ResizeObserver(() => resize())
-        : null;
-    ro?.observe(root);
-    if (document.body) ro?.observe(document.body);
-
-    const onImgLoad = (event: Event) => {
-      if (event.target instanceof HTMLImageElement) resize();
-    };
-    document.addEventListener("load", onImgLoad, true);
-
-    // Late layout passes after fonts / async images
-    const t1 = window.setTimeout(resize, 120);
-    const t2 = window.setTimeout(resize, 600);
-    const t3 = window.setTimeout(resize, 1600);
-
+    // Lenis autoResize observes the viewport and content, including late image loads.
     return () => {
       cancelAnimationFrame(frame);
-      cancelAnimationFrame(resizeRaf);
-      window.clearTimeout(t1);
-      window.clearTimeout(t2);
-      window.clearTimeout(t3);
-      window.removeEventListener("resize", resize);
-      window.removeEventListener("load", resize);
-      document.removeEventListener("load", onImgLoad, true);
-      ro?.disconnect();
       lenis.destroy();
       lenisRef.current = null;
       delete (window as Window & { __lenis?: Lenis }).__lenis;

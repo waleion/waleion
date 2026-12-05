@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
+import { PreparedImage } from "@/components/media/prepared-image";
 import Link from "next/link";
 import { CircleX } from "lucide-react";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -57,7 +57,7 @@ export default function BrandPage() {
       <div className={styles.content}>
         <section className={styles.identity} aria-labelledby="brand-mark-title">
           <h2 id="brand-mark-title"><strong>The Waleion mark</strong> brings design and engineering together in a single W.</h2>
-          <Image className={styles.identityMark} src="/brand/logos/waleion-glyph-ink.svg" unoptimized draggable={false} width={620} height={510} alt="Waleion’s interwoven W" />
+          <PreparedImage sizes="(max-width: 700px) 128px, 192px" className={styles.identityMark} src="/brand/logos/waleion-glyph-ink.svg" draggable={false} width={620} height={510} alt="Waleion’s interwoven W" />
           <div className={styles.identityCopy}>
             <p>The outer strokes curve inward, then taper to the two sharp points that give the W its shape.</p>
             <p>At the center, the strokes cross to form a slender loop. The space inside it keeps the letter distinct, even at the size of an app icon.</p>

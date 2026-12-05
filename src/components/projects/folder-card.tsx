@@ -11,6 +11,7 @@ type FolderCardProps = {
   className?: string;
   onSelect?: () => void;
   wide?: boolean;
+  loadCover?: boolean;
 };
 
 export function FolderCard({
@@ -18,6 +19,7 @@ export function FolderCard({
   className,
   onSelect,
   wide = false,
+  loadCover = true,
 }: FolderCardProps) {
   return (
     <ProjectLink
@@ -44,13 +46,13 @@ export function FolderCard({
         className
       )}
     >
-      <span className="relative block w-full shrink-0 overflow-hidden bg-neutral-100">
-        <PreparedImage
+      <span className="relative block aspect-[3/2] w-full shrink-0 overflow-hidden bg-neutral-100">
+        {loadCover && <PreparedImage
           src={project.cover}
           alt={`${project.name} product`}
-          sizes={wide ? "auto, (min-width: 640px) 30rem, 100vw" : "260px"}
+          sizes={wide ? "auto, (min-width: 640px) 30rem, calc(100vw - 2rem)" : "260px"}
           className="h-auto w-full object-contain object-top"
-        />
+        />}
         <span className="absolute inset-x-3 bottom-3 flex items-center justify-between opacity-0 transition-opacity duration-300 group-hover:opacity-100">
           <span className="rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-medium text-neutral-950 shadow-sm">
             View proof

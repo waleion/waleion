@@ -1,5 +1,3 @@
-"use client";
-
 import type { ClientLogo } from "@/data/trust";
 import { PreparedImage } from "@/components/media/prepared-image";
 import { ProjectBrandRow } from "@/components/sections/brand-marks";
@@ -22,7 +20,7 @@ function ShowcaseCard({ item, hidden, priority }: { item: WorkShowcaseItem; hidd
           alt={hidden ? "" : `${item.name} product screenshot`}
           priority={priority}
           fill
-          sizes="(max-width: 768px) 88vw, 512px"
+          sizes="(max-width: 582px) calc(88vw - 18px), 494px"
           className="object-contain"
         />
       </div>
