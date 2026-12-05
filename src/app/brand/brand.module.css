@@ -39,7 +39,7 @@
   position: absolute;
   inset: var(--header-height) 0 0;
   z-index: -1;
-  background: url("/brand/construction.svg") center 35% / cover no-repeat;
+  background: url("/brand/construction.webp") center 35% / cover no-repeat;
   opacity: 0.19;
   mask-image: linear-gradient(to bottom, transparent, #000 16%, #0009 48%, transparent 98%);
 }

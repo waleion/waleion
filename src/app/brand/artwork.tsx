@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { PreparedImage } from "@/components/media/prepared-image";
 import type { BrandAsset } from "@/data/brand";
 import styles from "./brand.module.css";
 
@@ -9,7 +9,7 @@ export function Artwork({ asset, large = false }: { asset: BrandAsset; large?: b
       const isLogo = asset.kind === "logo";
       return (
         <div className={styles.tile} style={{ backgroundColor: isLogo ? asset.surface : "#fff" }}>
-          <Image unoptimized draggable={false} src={asset.src}
+          <PreparedImage sizes={large ? "(max-width: 700px) 60vw, 460px" : "(max-width: 700px) 38vw, 190px"} draggable={false} src={asset.src}
             width={isLogo ? asset.format.width : 508} height={isLogo ? asset.format.height : 106}
             alt={isLogo ? `Waleion ${asset.format.title.toLowerCase()}, ${asset.label.toLowerCase()}` : `Incorrect logo use: ${asset.title.toLowerCase()}`}
             className={isLogo ? styles[asset.format.id] : `${styles.inline} ${styles[asset.effect]}`} />
@@ -17,7 +17,7 @@ export function Artwork({ asset, large = false }: { asset: BrandAsset; large?: b
       );
     }
     case "application":
-      return <Image className={styles.photo} unoptimized draggable={false} priority={large} src={asset.src} width={1200} height={800} alt={asset.description} />;
+      return <PreparedImage className={styles.photo} draggable={false} priority={large} sizes={large ? "(max-width: 1200px) 92vw, 1100px" : "(max-width: 700px) 90vw, 540px"} src={asset.src} width={1200} height={800} alt={asset.description} />;
     case "color":
       return <div className={styles.colorBlock} style={{ backgroundColor: asset.hex }} />;
     case "type":
