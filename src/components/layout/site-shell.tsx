@@ -33,7 +33,7 @@ export function SiteShell({ children, footer }: SiteShellProps) {
         </>
       )}
       <main id="main-content" className="relative z-[1] min-w-0 flex-1">
-        <PageTransition isProject={isProject}>{children}</PageTransition>
+        <PageTransition>{children}</PageTransition>
       </main>
       {showFooter && footer}
     </div>
