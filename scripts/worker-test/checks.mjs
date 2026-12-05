@@ -1,13 +1,14 @@
 import { checkWorker } from "./check-worker.mjs";
 
 const origin = "https://waleion.com";
-const contact = { name: "Test", email: "studio@example.test", company: "Example Studio", phone: "+12025550147", budget: "₹35,000 - ₹50,000", message: "Example software enquiry", consent_enquiry: "on" };
+const contact = { name: "Test", email: "studio@example.test", company: "Example Studio", phone: "+12025550147", country_code: "+1", budget: "$500 - $1,000", message: "Example software enquiry", consent_enquiry: "on" };
+const indianContact = { ...contact, phone: "+919876543210", country_code: "+91", budget: "₹35,000 - ₹50,000" };
 const rights = { name: "Test", email: "studio@example.test", details: "Review my information", request_type: "access", consent_request: "on" };
 
 const runtimeChecks = {
   async test(_controller, env) {
     const send = (path, init) => {
-      if (/^\/(og|images|icons|brand|_next\/static)\/|^\/favicon\.(ico|svg|png)$/.test(path)) {
+      if (/^\/(og|images|icons|_next\/static)\/|^\/brand\/.*\.(svg|png|webp|jpg|woff2)$|^\/favicon\.(ico|svg|png)$/.test(path)) {
         return env.ASSETS.fetch(origin + path, init);
       }
       return env.APP.fetch(origin + path, { ...init, headers: { host: "waleion.com" } });
@@ -29,15 +30,17 @@ const runtimeChecks = {
     await preview.body?.cancel();
 
     let ip = 0;
-    async function post(path, fields, expected, { binding = env.APP, from = origin, address } = {}) {
+    async function post(path, fields, expected, { binding = env.APP, from = origin, address, cookie, receipt = false } = {}) {
       const response = await binding.fetch(origin + path, {
         method: "POST", redirect: "manual", body: new URLSearchParams(fields).toString(),
         headers: { host: "waleion.com", origin: from, "Content-Type": "application/x-www-form-urlencoded",
-          "CF-Connecting-IP": address ?? "192.0.2." + ++ip },
+          ...(cookie ? { cookie } : {}), "CF-Connecting-IP": address ?? "192.0.2." + ++ip },
       });
       if (response.status !== 303 || new URL(response.headers.get("location"), origin).href !== origin + expected) {
         throw new Error(path + " returned " + response.status + " " + response.headers.get("location") + ", expected " + expected);
       }
+      const receiptHeader = response.headers.get("set-cookie") ?? "";
+      if (receiptHeader.includes("wl_enquiry_") !== receipt) throw new Error("Unexpected conversion receipt on " + expected);
       await response.body?.cancel();
     }
     const feedback = { rating: "5", submission_id: "6a055b27-5555-4b12-af08-82335e5513ba" };
@@ -61,6 +64,13 @@ const runtimeChecks = {
     const enquiry = "/api/contact";
     const dataRights = "/api/data-rights";
     await post(enquiry, contact, "/thank-you");
+    await post(enquiry, indianContact, "/thank-you");
+    const measured = { ...contact, analytics_attempt: "886f94bf-709d-4d60-abc6-e0baa32fac59" };
+    const consent = { cookie: "waleion_cookie_consent=accepted" };
+    await post(enquiry, measured, "/thank-you", { ...consent, receipt: true });
+    await post(enquiry, measured, "/thank-you");
+    await post(enquiry, { ...measured, website: "bot" }, "/thank-you", consent);
+    await post(enquiry, { ...measured, name: "Reject" }, "/contact?error=submit", consent);
     await post(enquiry, { ...contact, name: "Lost confirmation" }, "/thank-you");
     await post(enquiry, { ...contact, name: "Reject" }, "/contact?error=submit");
     await post(enquiry, { ...contact, name: "Invalid response" }, "/contact?error=submit");
@@ -69,7 +79,8 @@ const runtimeChecks = {
     await post(enquiry, { ...contact, company: " " }, "/contact?error=missing");
     await post(enquiry, { ...contact, phone: "" }, "/contact?error=phone");
     await post(enquiry, { ...contact, budget: "" }, "/contact?error=budget");
-    await post(enquiry, { ...contact, budget: "$500 - $1000" }, "/contact?error=budget");
+    await post(enquiry, { ...contact, budget: indianContact.budget }, "/contact?error=budget");
+    await post(enquiry, { ...indianContact, budget: contact.budget }, "/contact?error=budget");
     await post(enquiry, { ...contact, budget: "anything" }, "/contact?error=budget");
     await post(enquiry, { ...contact, phone: "123" }, "/contact?error=phone");
     await post(enquiry, { ...contact, consent_enquiry: "" }, "/contact?error=consent");
