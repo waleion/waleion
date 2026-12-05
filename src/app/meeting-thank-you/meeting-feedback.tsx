@@ -146,7 +146,7 @@ export function MeetingFeedback() {
           {phase === "sending" ? <>Submitting… <LoaderCircle size={17} className={styles.spinner} aria-hidden="true" /></> : <>Submit Feedback <ArrowRight size={17} aria-hidden="true" /></>}
         </button>
       </fieldset>
-      <p className={styles.privacy}>Shared with the Waleion team. <Link href="/privacy">Privacy notice</Link></p>
+      <p className={styles.privacy}>Shared with the Waleion team. <Link href="/privacy">Privacy Policy</Link></p>
       <noscript>Please enable JavaScript to submit your meeting feedback.</noscript>
     </form>
   );

@@ -15,7 +15,7 @@ const sections = [
     body: (
       <>
         <h3>Using Waleion’s website</h3>
-        <p>These terms apply when you browse waleion.com, view a case study, download brand material, or use a website form. By using the site, you agree to these terms. The <Link href="/privacy">Privacy Notice</Link> explains how the studio handles information you share during those activities.</p>
+        <p>These terms apply when you browse waleion.com, view a case study, download brand material, or use a website form. By using the site, you agree to these terms. The <Link href="/privacy">Privacy Policy</Link> explains how the studio handles information you share during those activities.</p>
         <h3>Acting for a business</h3>
         <p>You must be able to enter into a binding agreement to use the site. If you use it on behalf of a business or another organisation, you confirm that you have authority to act for that organisation.</p>
       </>
@@ -123,8 +123,8 @@ export default function TermsPage() {
   return (
     <>
       <JsonLd data={webPageJsonLd(PAGE_SEO.terms)} />
-      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Terms of Use", path: "/terms" }])} />
-      <LegalDocument title="Terms of Use" currentPolicy="/terms" updated="2026-12-05" sections={sections} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Terms of Service", path: "/terms" }])} />
+      <LegalDocument title="Terms of Service" currentPolicy="/terms" updated="2026-12-05" sections={sections} />
     </>
   );
 }

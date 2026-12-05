@@ -16,7 +16,7 @@ export default function DataRightsPage() {
       <JsonLd data={webPageJsonLd(PAGE_SEO.dataRights)} />
       <JsonLd data={breadcrumbJsonLd([
         { name: "Home", path: "/" },
-        { name: "Privacy Notice", path: "/privacy" },
+        { name: "Privacy Policy", path: "/privacy" },
         { name: "Data rights request", path: "/privacy/data-rights" },
       ])} />
       <LegalDocument
@@ -31,7 +31,7 @@ export default function DataRightsPage() {
                 Use the email address from your original enquiry and give us enough detail to
                 find it. We may contact you to verify your identity. You can also email{" "}
                 <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Our{" "}
-                <Link href="/privacy">Privacy Notice</Link> explains how we handle your request.
+                <Link href="/privacy">Privacy Policy</Link> explains how we handle your request.
               </p>
             ),
           },

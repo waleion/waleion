@@ -62,7 +62,7 @@ export function DataRightsForm() {
           href="/privacy"
           className="inline-flex text-[0.875rem] font-medium text-foreground underline-offset-4 hover:underline"
         >
-          Back to Privacy Notice
+          Back to Privacy Policy
         </Link>
       </div>
     );

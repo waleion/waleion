@@ -5,8 +5,8 @@ import { Container } from "@/components/layout/container";
 import styles from "./legal-document.module.css";
 
 const policies = [
-  { href: "/privacy", label: "Privacy Notice" },
-  { href: "/terms", label: "Terms of Use" },
+  { href: "/privacy", label: "Privacy Policy" },
+  { href: "/terms", label: "Terms of Service" },
 ] as const;
 
 type LegalDocumentProps = {

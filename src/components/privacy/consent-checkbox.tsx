@@ -56,7 +56,7 @@ export function PrivacyNoticeLink({
         className
       )}
     >
-      Privacy Notice
+      Privacy Policy
     </Link>
   );
 }
@@ -64,7 +64,7 @@ export function PrivacyNoticeLink({
 export function NoticeVersionNote() {
   return (
     <span className="text-muted-foreground/80">
-      (notice version {PRIVACY_NOTICE_VERSION})
+      (policy version {PRIVACY_NOTICE_VERSION})
     </span>
   );
 }

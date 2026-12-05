@@ -35,13 +35,12 @@ export function CookiePreferencesButton() {
 }
 
 export function CookieConsent() {
-  const [choice, setChoice] = useState<CookieChoice | null>(null);
+  const [choice, setChoice] = useState<CookieChoice | null | undefined>(undefined);
   const pathname = usePathname();
   const dialogRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const savedChoice = readCookieChoice();
-    if (savedChoice) setChoice(savedChoice);
+    setChoice(readCookieChoice());
 
     const openPreferences = () => setChoice(null);
     window.addEventListener(PREFERENCES_EVENT, openPreferences);
@@ -49,7 +48,7 @@ export function CookieConsent() {
   }, []);
 
   useEffect(() => {
-    if (choice !== null) updateAnalytics(choice === "accepted", pathname);
+    if (choice === "accepted" || choice === "rejected") updateAnalytics(choice === "accepted", pathname);
   }, [choice, pathname]);
 
   useEffect(() => {
@@ -57,9 +56,10 @@ export function CookieConsent() {
 
     const dialog = dialogRef.current;
     const firstButton = dialog?.querySelector<HTMLButtonElement>("button");
+    const previousFocus = document.activeElement;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    firstButton?.focus();
+    firstButton?.focus({ preventScroll: true });
 
     function keepFocusInside(event: KeyboardEvent) {
       if (event.key === "Escape") {
@@ -87,6 +87,9 @@ export function CookieConsent() {
     return () => {
       document.removeEventListener("keydown", keepFocusInside);
       document.body.style.overflow = previousOverflow;
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
+        previousFocus.focus({ preventScroll: true });
+      }
     };
   }, [choice]);
 

@@ -121,6 +121,7 @@ mapping = []
 images = 0
 anchors = 0
 for route, page in sorted(pages.items()):
+    check("cookie-consent-title" not in page.ids, f"{route} displays cookie preferences before reading the saved choice")
     check("Gangaram Sumanth Reddy" not in " ".join(page.visible_text), f"{route} displays Waleion founder")
     robots = ",".join(page.meta("robots"))
     expected_index = route in indexable

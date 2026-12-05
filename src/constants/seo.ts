@@ -68,7 +68,7 @@ export const PAGE_SEO = {
     path: "/industries",
   },
   privacy: {
-    title: "Privacy Notice | Waleion",
+    title: "Privacy Policy | Waleion",
     description:
       "Learn how Waleion handles project enquiries, remembers cookie preferences, and responds to requests to access, correct, or delete personal information.",
     path: "/privacy",
@@ -80,7 +80,7 @@ export const PAGE_SEO = {
     path: "/privacy/data-rights",
   },
   terms: {
-    title: "Terms of Use | Waleion",
+    title: "Terms of Service | Waleion",
     description:
       "Terms governing use of the Waleion website, inquiries, intellectual property, and limitations of liability.",
     path: "/terms",

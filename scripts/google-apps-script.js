@@ -219,11 +219,11 @@ function escapeMailHtml(value) {
 function enquiryEmail(row) {
   const [date, name, email, phone, company, message] = row;
   const meeting = row[6] === "Meeting Feedback" && Number.isInteger(row[26]);
-  const title = meeting ? "Meeting feedback" : "New project enquiry";
+  const title = meeting ? "Meeting feedback" : "Project enquiry";
   const messageLabel = meeting ? "Feedback" : "Message";
   const note = meeting && !message ? "No written feedback." : message;
   const rating = meeting ? row[26] + " / 5" : "";
-  const received = Utilities.formatDate(new Date(date), "Asia/Kolkata", "dd MMM yyyy, h:mm a") + " IST";
+  const received = Utilities.formatDate(new Date(date), "Asia/Kolkata", "EEE, d MMM yyyy · h:mm a") + " IST";
   const budget = meeting ? "" : row[27];
   // Retried historical notifications must retain their original payload and currency.
   const budgetLabel = String(budget || "").startsWith("$") ? "Budget (USD)" : "Budget";
@@ -231,50 +231,70 @@ function enquiryEmail(row) {
   // Use fixed label widths and an explicit left edge, even in table-based mail clients.
   const details = fields.map(([label, value]) => `
     <tr>
-      <th scope="row" align="left" valign="top" width="82" style="padding:6px 12px 6px 0;font-size:14px;line-height:22px;font-weight:400;color:#615f59">${label}</th>
-      <td align="left" valign="top" style="padding:6px 0;font-size:15px;line-height:22px;color:#222320;overflow-wrap:anywhere;word-break:break-word">${escapeMailHtml(value)}</td>
+      <th class="muted" scope="row" align="left" valign="top" width="82" style="padding:6px 12px 6px 0;font-size:14px;line-height:22px;font-weight:400;color:#575249">${label}</th>
+      <td class="ink" align="left" valign="top" style="padding:6px 0;font-size:15px;line-height:22px;color:#24231f;overflow-wrap:anywhere;word-break:break-word">${escapeMailHtml(value)}</td>
     </tr>`).join("");
   const canReply = /^[^\s@<>,;:"\\]+@[^\s@<>,;:"\\]+\.[^\s@<>,;:"\\]+$/.test(email);
   const replyLink = canReply ? `
     <tr><td align="center" style="padding-top:24px;text-align:center">
       <table role="presentation" align="center" cellpadding="0" cellspacing="0" style="margin:0 auto"><tr>
-        <td align="center" bgcolor="#222320" style="border-radius:10px;mso-padding-alt:12px 21px">
-          <a href="mailto:${escapeMailHtml(encodeURIComponent(email).replace("%40", "@"))}" style="display:inline-block;padding:12px 21px;color:#ffffff;font-size:15px;line-height:20px;font-weight:600;text-decoration:none">${meeting ? "Reply to attendee" : "Reply to enquiry"}</a>
+        <td class="button-cell" align="center" bgcolor="#24231f" style="border-radius:10px;mso-padding-alt:12px 21px">
+          <a class="button-link" href="mailto:${escapeMailHtml(encodeURIComponent(email).replace("%40", "@"))}" style="display:inline-block;padding:12px 21px;color:#fffefa;font-size:15px;line-height:20px;font-weight:600;text-decoration:none">${meeting ? "Reply to attendee" : "Reply to enquiry"}</a>
         </td>
       </tr></table>
     </td></tr>` : "";
   const html = `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light">
 <style>
+:root {color-scheme:only light;supported-color-schemes:light}
+@media (prefers-color-scheme:dark) {
+  .canvas {background-color:#f6f3ed !important}
+  .paper {background-color:#fffefa !important}
+  .banner {background-color:#f6eedf !important}
+  .ink, .ink a {color:#24231f !important;-webkit-text-fill-color:#24231f !important}
+  .muted {color:#575249 !important;-webkit-text-fill-color:#575249 !important}
+  .button-cell {background-color:#24231f !important}
+  .button-link {color:#fffefa !important;-webkit-text-fill-color:#fffefa !important}
+}
+[data-ogsc] .ink, [data-ogsc] .ink a {color:#24231f !important}
+[data-ogsc] .muted {color:#575249 !important}
+[data-ogsb] .canvas {background-color:#f6f3ed !important}
+[data-ogsb] .paper {background-color:#fffefa !important}
+[data-ogsb] .banner {background-color:#f6eedf !important}
+[data-ogsb] .button-cell {background-color:#24231f !important}
+[data-ogsc] .button-link {color:#fffefa !important}
 @media screen and (max-width:480px) {
-  .outer-pad {padding:16px 8px !important}
+  .outer-pad {padding:12px 8px !important}
   .paper-pad {padding:24px 20px !important}
-  .mail-title {font-size:28px !important;line-height:34px !important}
+  .banner-pad {padding:13px 16px 17px !important}
 }
 </style></head>
-<body style="margin:0;padding:0;background-color:#f4f3ef;color:#222320;font-family:Arial,Helvetica,sans-serif">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f4f3ef"><tr>
+<body class="canvas" style="margin:0;padding:0;background-color:#f6f3ed;color:#24231f;font-family:Arial,Helvetica,sans-serif;color-scheme:only light">
+<table role="presentation" class="canvas" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f6f3ed"><tr>
 <td class="outer-pad" align="center" style="padding:32px 12px">
 <!--[if mso]><table role="presentation" width="580" cellpadding="0" cellspacing="0"><tr><td><![endif]-->
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="max-width:580px;border:1px solid #deddd7;border-radius:16px">
-<tr><td class="paper-pad" align="left" style="padding:32px 36px;font-family:Arial,Helvetica,sans-serif;text-align:left">
+<table role="presentation" class="paper" width="100%" cellpadding="0" cellspacing="0" bgcolor="#fffefa" style="max-width:580px;border:1px solid #dfd9cf;border-spacing:0;border-radius:16px">
+<tr><td class="banner" align="center" bgcolor="#f6eedf" style="border-radius:15px 15px 0 0;font-family:Arial,Helvetica,sans-serif">
+  <img src="https://waleion.com/brand/email/studio-post-v1.jpg" alt="Waleion" width="578" style="display:block;width:100%;max-width:578px;height:auto;border:0;border-radius:15px 15px 0 0;color:#24231f;font:bold 20px/32px Arial,Helvetica,sans-serif;text-align:center">
+</td></tr>
+<tr><td class="banner banner-pad" align="center" bgcolor="#f6eedf" style="padding:16px 20px 20px;text-align:center;border-bottom:1px solid #dfd9cf;font-family:Arial,Helvetica,sans-serif">
+  <h1 class="ink" style="margin:0;font-size:22px;line-height:28px;letter-spacing:-0.5px;color:#24231f">${title}</h1>
+  <p class="muted" style="margin:5px 0 0;font-size:14px;line-height:21px;color:#575249">${received}</p>
+</td></tr>
+<tr><td class="paper paper-pad" bgcolor="#fffefa" align="left" style="border-radius:0 0 15px 15px;padding:28px 36px 32px;font-family:Arial,Helvetica,sans-serif">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;table-layout:fixed;text-align:left">
-<tr><td align="center" style="padding:0 0 22px;border-bottom:1px solid #deddd7;text-align:center">
-  <img src="https://waleion.com/brand/logos/waleion-email-ink.png?v=mixed-case" alt="Waleion" width="132" height="28" style="display:block;margin:0 auto;width:132px;height:28px;border:0;font:600 20px/28px Arial,Helvetica,sans-serif;color:#222320">
+${meeting ? `<tr><td class="ink" style="padding-bottom:16px;font-weight:600;color:#24231f">Rating &nbsp; ${rating}</td></tr>` : ""}
+<tr><td align="left" style="padding:0">
+  <h2 class="ink" style="margin:0 0 8px;font-size:16px;line-height:22px;font-weight:700;color:#24231f">${messageLabel}</h2>
+  <p class="ink" style="margin:0;font-size:16px;line-height:25px;color:#24231f;overflow-wrap:anywhere;word-break:break-word">${escapeMailHtml(note).replace(/\r\n?|\n/g, "<br>")}</p>
 </td></tr>
-<tr><td align="left" style="padding:26px 0 0">
-  <h1 class="mail-title" style="margin:0;font-size:32px;line-height:38px;font-weight:700;letter-spacing:-1.1px;color:#20211f">${title}</h1>
-  <p style="margin:7px 0 0;font-size:14px;line-height:21px;color:#615f59">${received}</p>
-</td></tr>
-${meeting ? `<tr><td style="padding:22px 0 0;font-weight:600;color:#76562d">Rating &nbsp; ${rating}</td></tr>` : ""}
-<tr><td align="left" style="padding:26px 0 24px">
-  <h2 style="margin:0 0 8px;font-size:16px;line-height:22px;font-weight:700;color:#222320">${messageLabel}</h2>
-  <p style="margin:0;font-size:16px;line-height:25px;color:#333430;overflow-wrap:anywhere;word-break:break-word">${escapeMailHtml(note).replace(/\r\n?|\n/g, "<br>")}</p>
-</td></tr>
-${fields.length ? `<tr><td align="left" style="padding:22px 0 0;border-top:1px solid #deddd7">
-  <h2 style="margin:0 0 8px;font-size:16px;line-height:22px;font-weight:700;color:#222320">Contact details</h2>
-  <table width="100%" cellpadding="0" cellspacing="0" style="width:100%;table-layout:fixed;text-align:left">${details}</table>
+${fields.length ? `<tr><td style="padding:22px 0 0">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="left" style="border-top:1px solid #dfd9cf;padding-top:20px">
+    <h2 class="ink" style="margin:0 0 8px;font-size:16px;line-height:22px;font-weight:700;color:#24231f">Contact details</h2>
+    <table width="100%" cellpadding="0" cellspacing="0" style="width:100%;table-layout:fixed;text-align:left">${details}</table>
+  </td></tr></table>
 </td></tr>` : ""}
 ${replyLink}
 </table></td></tr></table>

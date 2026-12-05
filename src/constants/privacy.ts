@@ -1,6 +1,6 @@
-/** Identifies the notice displayed to visitors and recorded with new submissions. */
+/** Identifies the policy displayed to visitors and recorded with new submissions. */
 export const PRIVACY_NOTICE_UPDATED = "2026-12-05";
-export const PRIVACY_NOTICE_VERSION = `${PRIVACY_NOTICE_UPDATED}.2`;
+export const PRIVACY_NOTICE_VERSION = `${PRIVACY_NOTICE_UPDATED}.3`;
 
 export const CONSENT_PURPOSES = {
   enquiry_response: {

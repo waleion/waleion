@@ -45,7 +45,13 @@ function fixture(responses = []) {
     SpreadsheetApp: { openById: () => db, flush() {} },
     LockService: { getScriptLock: () => ({ tryLock: () => true, waitLock() {}, releaseLock() {} }) },
     ContentService: { MimeType: { JSON: "json" }, createTextOutput: value => ({ setMimeType: () => JSON.parse(value) }) },
-    Utilities: { getUuid: () => "fixture-" + ++sequence, formatDate: () => "04 Dec 2026, 10:00 PM" },
+    Utilities: { getUuid: () => "fixture-" + ++sequence, formatDate: (date, timeZone, pattern) => {
+      assert.equal(timeZone, "Asia/Kolkata");
+      assert.equal(pattern, "EEE, d MMM yyyy · h:mm a");
+      return new Intl.DateTimeFormat("en-IN", {
+        timeZone, weekday: "short", year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit",
+      }).format(date);
+    } },
     UrlFetchApp: { fetch(url, opts) {
       assert.equal(url, "https://api.resend.com/emails");
       assert.equal(opts.followRedirects, false);
@@ -82,6 +88,20 @@ test("a new saved lead generates one internal HTML and text email with a reply a
   assert.ok(msg.text.includes(lead.message));
   assert.equal(rows[1][20], "accepted");
   assert.equal(rows[1][24], "resend-test-receipt");
+});
+
+test("the illustrated header includes the submission date in India even with images blocked", () => {
+  const f = fixture();
+  f.post(lead);
+  const row = [...f.tables.get("Leads").cells[1]];
+  row[0] = "2026-12-04T19:02:00Z";
+  const msg = f.api.enquiryEmail(row);
+  const received = msg.text.split("\n")[2];
+  assert.match(received, /Sat.*5 Dec,? 2026.*12:32.*IST/i);
+  assert.ok(msg.html.includes(received));
+  assert.match(msg.html, /name="color-scheme" content="light only"/);
+  assert.match(msg.html, /<img[^>]+studio-post-v1\.jpg[^>]+alt="Waleion"/);
+  assert.ok(readFileSync(new URL("../public/brand/email/studio-post-v1.jpg", import.meta.url)).length > 0);
 });
 
 test("updating the budget header preserves existing dollar amounts and queued email labels", () => {

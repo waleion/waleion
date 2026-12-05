@@ -17,9 +17,9 @@ const sections = [
     body: (
       <>
         <h3>Who handles your information</h3>
-        <p>Waleion is a software and digital product studio. This notice explains what happens to your information when you explore our work, send a project brief, book a conversation, or give us meeting feedback. You can contact the studio at <a href={`mailto:${SITE.email}`}>{SITE.email}</a> about any of these activities.</p>
-        <h3>Where this notice applies</h3>
-        <p>This notice covers visitors to waleion.com and people who contact the studio, including people enquiring on behalf of a business. A client whose product appears in our portfolio operates its own service. If you open that service, its privacy notice explains how it handles your information.</p>
+        <p>Waleion is a software and digital product studio. This policy explains what happens to your information when you explore our work, send a project brief, book a conversation, or give us meeting feedback. You can contact the studio at <a href={`mailto:${SITE.email}`}>{SITE.email}</a> about any of these activities.</p>
+        <h3>Where this policy applies</h3>
+        <p>This policy covers visitors to waleion.com and people who contact the studio, including people enquiring on behalf of a business. A client whose product appears in our portfolio operates its own service. If you open that service, its privacy policy explains how it handles your information.</p>
       </>
     ),
   },
@@ -45,7 +45,7 @@ const sections = [
         <h3>Reviewing and responding to your brief</h3>
         <p>We use your requirements and budget to assess the project and your contact details to follow up. The enquiry form asks for permission to reply. That permission covers the project conversation and does not subscribe you to marketing emails.</p>
         <h3>Understanding how an enquiry reached us</h3>
-        <p>Alongside an enquiry, we record the submission page and, when available, the referring page and campaign tags. These details help us identify the source of the enquiry. We also record the form, submission purpose, time, consent status, and privacy notice version so we can identify what a submission related to.</p>
+        <p>Alongside an enquiry, we record the submission page and, when available, the referring page and campaign tags. These details help us identify the source of the enquiry. We also record the form, submission purpose, time, consent status, and privacy policy version so we can identify what a submission related to.</p>
         <h3>Reviewing feedback and requests</h3>
         <p>The studio uses ratings and comments to understand what worked in a meeting and what we could improve. We use privacy request details to find the relevant records, verify the request when necessary, and respond to the person who contacted us.</p>
       </>
@@ -61,7 +61,7 @@ const sections = [
         <h3>Notifications to the studio</h3>
         <p>Resend delivers an internal email when someone sends an enquiry or meeting rating. For an enquiry, the email includes the brief, budget, and contact details so our team can reply. For a rating, it includes the score and any comments or attendee details submitted. A notification therefore creates a copy in the studio’s inbox as well as the record in Sheets.</p>
         <h3>External services and disclosures</h3>
-        <p>Scheduling, social profiles, and linked client sites open on services operated by others. Their own notices explain what they collect when you visit. Providers may process information outside your country. We may also disclose information where required by applicable law or a binding legal request.</p>
+        <p>Scheduling, social profiles, and linked client sites open on services operated by others. Their own policies explain what they collect when you visit. Providers may process information outside your country. We may also disclose information where required by applicable law or a binding legal request.</p>
       </>
     ),
   },
@@ -109,8 +109,8 @@ const sections = [
       <>
         <h3>Contacting Waleion</h3>
         <p>For a question about a particular use of your information, write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Mention whether it concerns the website, a booking, an enquiry, or a meeting rating so we can find the right record.</p>
-        <h3>Changes to this notice</h3>
-        <p>We update this page and its revision date when the practices described here change. The notice version recorded with a submission identifies the text in effect at the time. Our <Link href="/terms">Terms of Use</Link> explain the conditions for using the website and how a separate project agreement begins.</p>
+        <h3>Changes to this policy</h3>
+        <p>We update this page and its revision date when the practices described here change. The policy version recorded with a submission identifies the text in effect at the time. Our <Link href="/terms">Terms of Service</Link> explain the conditions for using the website and how a separate project agreement begins.</p>
       </>
     ),
   },
@@ -120,8 +120,8 @@ export default function PrivacyPage() {
   return (
     <>
       <JsonLd data={webPageJsonLd(PAGE_SEO.privacy)} />
-      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Privacy Notice", path: "/privacy" }])} />
-      <LegalDocument title="Privacy Notice" currentPolicy="/privacy" updated={PRIVACY_NOTICE_UPDATED} sections={sections} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Privacy Policy", path: "/privacy" }])} />
+      <LegalDocument title="Privacy Policy" currentPolicy="/privacy" updated={PRIVACY_NOTICE_UPDATED} sections={sections} />
     </>
   );
 }
