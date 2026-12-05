@@ -39,7 +39,7 @@ export const PAGE_SEO = {
   },
   brand: {
     title: "Waleion Brand Assets | Logos, Colors & Typography",
-    description: "Explore the Waleion logo, color palette, and typography. Download individual SVG logos and find guidelines for using the brand in print and digital products.",
+    description: "Explore Waleion’s glyph, inline and stacked logos, brand colors and typography. See how the identity appears on stationery, signage and studio merchandise.",
     path: "/brand",
     image: "/brand/social-preview.png",
   },
