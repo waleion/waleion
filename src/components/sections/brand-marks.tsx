@@ -5,7 +5,7 @@ import type { ClientLogo } from "@/data/trust";
 const artwork: Record<string, { width: number; height: number; left: number; top: number; inkWidth: number; inkHeight: number; size: string }> = {
   protronics: { width: 58, height: 64, left: 0, top: 1, inkWidth: 58, inkHeight: 63, size: "h-8" },
   suprabase: { width: 58, height: 66, left: 13, top: 13, inkWidth: 31, inkHeight: 44, size: "h-7" },
-  zentra: { width: 70, height: 58, left: 11, top: 14, inkWidth: 49, inkHeight: 29, size: "h-5" },
+  zentra: { width: 70, height: 58, left: 11, top: 14, inkWidth: 49, inkHeight: 29, size: "h-[19px]" },
   harbor: { width: 60, height: 58, left: 12, top: 11, inkWidth: 48, inkHeight: 37, size: "h-6" },
   emori: { width: 225, height: 70, left: 20, top: 11, inkWidth: 109, inkHeight: 48, size: "h-8" },
 };
@@ -76,7 +76,7 @@ function ProjectBrandList({ brands, hidden = false }: { brands: ClientLogo[]; hi
                 Techways Inc.
               </span>
             ) : !isWordmark ? (
-              <span className="whitespace-nowrap text-[15px] font-medium tracking-tight sm:text-base">
+              <span className="whitespace-nowrap text-[15px] font-medium tracking-tight text-neutral-700 sm:text-base">
                 {project.name}
               </span>
             ) : null}
