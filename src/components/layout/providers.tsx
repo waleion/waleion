@@ -6,12 +6,13 @@ import { CookieConsent } from "@/components/privacy/cookie-consent";
 
 type ProvidersProps = {
   children: ReactNode;
+  publicPaths: string[];
 };
 
-export function Providers({ children }: ProvidersProps) {
+export function Providers({ children, publicPaths }: ProvidersProps) {
   return (
     <SmoothScroll>
-      <CookieConsent>{children}</CookieConsent>
+      <CookieConsent publicPaths={publicPaths}>{children}</CookieConsent>
     </SmoothScroll>
   );
 }
