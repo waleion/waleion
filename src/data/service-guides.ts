@@ -13,7 +13,7 @@ type Guide = {
 
 const guides: Record<string, Guide> = {
   "web-development": {
-    searchTitle: "Custom Website & Web App Development",
+    searchTitle: "Website & Web Application Development Services",
     searchDescription: "Build a business website, storefront or web application with Waleion. Plan content, CMS editing, mobile performance and redirects before launch.",
     approach: "We start with the action a visitor came to take. We map the content and product data around that journey, prototype the critical screens, then test the build on a small screen and a slow connection before launch.",
     useCase: "A retailer selling refurbished appliances needs buyers to see inspection details and warranty terms before they enquire about a model.",
@@ -25,7 +25,7 @@ const guides: Record<string, Guide> = {
     related: "ui-ux-design",
   },
   "mobile-apps": {
-    searchTitle: "Mobile App Development for iOS & Android",
+    searchTitle: "Mobile App Development Services for iOS & Android",
     searchDescription: "Plan and build a mobile app for iOS and Android. Waleion helps teams choose a platform, design offline workflows and prepare for release.",
     approach: "We map the tasks that happen away from a desk and check which ones depend on a camera, notifications or an unreliable connection. Those requirements guide the platform choice, device testing and store release plan.",
     useCase: "A field team needs to record a job on site and let dispatch know when the work is complete, even if connectivity drops between visits.",
