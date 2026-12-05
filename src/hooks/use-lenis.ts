@@ -1,50 +1,37 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import Lenis from "lenis";
-import { usePrefersReducedMotion } from "@/hooks/use-media-query";
+import { useEffect } from "react";
+import type Lenis from "lenis";
+import { useMediaQuery } from "@/hooks/use-media-query";
 
-type UseLenisOptions = {
-  enabled?: boolean;
-};
-
-/**
- * Initializes Lenis smooth scroll. Disabled when the user prefers reduced motion.
- * Keeps scroll height in sync when images/layout change so the footer stays reachable.
- */
-export function useLenis({ enabled = true }: UseLenisOptions = {}) {
-  const lenisRef = useRef<Lenis | null>(null);
-  const prefersReducedMotion = usePrefersReducedMotion();
+export function useLenis({ enabled = true }: { enabled?: boolean } = {}) {
+  const smoothWheel = useMediaQuery("(any-pointer: fine) and (prefers-reduced-motion: no-preference)");
 
   useEffect(() => {
-    if (!enabled || prefersReducedMotion) return;
+    if (!enabled || !smoothWheel) return;
 
-    const lenis = new Lenis({
-      duration: 1.1,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      touchMultiplier: 1.5,
-      autoResize: true,
-    });
+    let active = true;
+    let controller: Lenis | undefined;
+    const page = window as Window & { __lenis?: Lenis };
 
-    lenisRef.current = lenis;
-    (window as Window & { __lenis?: Lenis }).__lenis = lenis;
+    // Touch scrolling is native. Only load the wheel controller on compatible devices.
+    void import("lenis").then(({ default: ScrollController }) => {
+      if (!active) return;
+      controller = new ScrollController({
+        duration: 1.1,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        touchMultiplier: 1.5,
+        autoResize: true,
+        autoRaf: true,
+      });
+      page.__lenis = controller;
+    }).catch(() => { /* Native scrolling remains available if the optional chunk fails. */ });
 
-    let frame = 0;
-    const raf = (time: number) => {
-      lenis.raf(time);
-      frame = requestAnimationFrame(raf);
-    };
-    frame = requestAnimationFrame(raf);
-
-    // Lenis autoResize observes the viewport and content, including late image loads.
     return () => {
-      cancelAnimationFrame(frame);
-      lenis.destroy();
-      lenisRef.current = null;
-      delete (window as Window & { __lenis?: Lenis }).__lenis;
+      active = false;
+      controller?.destroy();
+      if (page.__lenis === controller) delete page.__lenis;
     };
-  }, [enabled, prefersReducedMotion]);
-
-  return lenisRef;
+  }, [enabled, smoothWheel]);
 }
