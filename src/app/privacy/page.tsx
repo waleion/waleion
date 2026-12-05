@@ -29,7 +29,7 @@ const sections = [
     body: (
       <>
         <h3>Project briefs and correspondence</h3>
-        <p>Our contact form asks for your full name, work email, company, phone number, budget range in Indian rupees, and a description of the work. If you email us directly, we receive your address, your message, and any files you choose to attach. For an initial estimate, a description of the business problem and the features you need is usually enough.</p>
+        <p>Our contact form asks for your full name, work email, company, phone number, budget range in Indian rupees for +91 or US dollars for other calling codes, and a description of the work. If you email us directly, we receive your address, your message, and any files you choose to attach. For an initial estimate, a description of the business problem and the features you need is usually enough.</p>
         <h3>Bookings and meeting feedback</h3>
         <p>“Book a Call” opens Waleion’s scheduling page on Cal.com. When you book, the contact and scheduling details you enter there help us arrange the meeting. On our separate feedback page, you can submit a rating from one to five stars. Your comments, name, and email are optional. If a meeting link pre-fills your details, you can edit or clear them before submitting.</p>
         <h3>Requests about your data</h3>
@@ -71,7 +71,7 @@ const sections = [
     body: (
       <>
         <h3>Your analytics choice</h3>
-        <p>A first-party cookie remembers your choice for up to one year. When Google Analytics is configured, it loads after you accept optional analytics. It receives page views, the page path and title, and information about the browser or device. Our analytics code excludes form fields and query strings from the page address it sends. You can decline analytics and still enquire or give feedback.</p>
+        <p>A first-party cookie remembers your choice for up to one year. When Google Analytics is configured, it loads after you accept optional analytics. Google Tag Manager loads the analytics tag. It measures page views, referring sites, service interactions, contact link clicks, enquiry attempts and confirmed enquiries. It receives the page path and title and information about the browser or device. Our analytics code excludes form fields and query strings from the page address it sends. You can decline analytics and still enquire or give feedback.</p>
         <p>To change your choice, open <CookiePreferencesButton /> here or in the footer. Choosing to decline stops future optional analytics on this browser. You can also remove stored cookies through your browser settings.</p>
         <h3>Preventing duplicate meeting ratings</h3>
         <p>The feedback page stores a submission identifier, a completion flag, and an expiry time in your browser. It checks that record for up to 12 hours to recognise a recent submission. The browser record does not contain your written feedback, name, or email.</p>

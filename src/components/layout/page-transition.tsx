@@ -6,6 +6,8 @@ import { resetPageScroll } from "@/lib/scroll-reset";
 
 export function PageTransition({ children, isProject }: { children: ReactNode; isProject: boolean }) {
   const pathname = usePathname();
+  // Opening a brand preview keeps the gallery at the selected card.
+  const scrollPage = pathname.startsWith("/brand/") ? "/brand" : pathname;
 
   useLayoutEffect(() => {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -14,7 +16,7 @@ export function PageTransition({ children, isProject }: { children: ReactNode; i
   useLayoutEffect(() => {
     if (window.location.hash) return;
     resetPageScroll();
-  }, [pathname]);
+  }, [scrollPage]);
 
   useEffect(() => {
     if (isProject || window.location.hash) return;
@@ -29,7 +31,7 @@ export function PageTransition({ children, isProject }: { children: ReactNode; i
       cancelAnimationFrame(raf);
       timers.forEach(window.clearTimeout);
     };
-  }, [pathname, isProject]);
+  }, [scrollPage, isProject]);
 
   return <div className="w-full">{children}</div>;
 }

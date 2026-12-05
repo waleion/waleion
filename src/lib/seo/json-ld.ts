@@ -9,7 +9,7 @@ import type { HomeFaq } from "@/data/faq";
 type JsonLd = Record<string, unknown>;
 
 export function organizationJsonLd(): JsonLd {
-  const sameAs = [SITE.linkedin].filter(Boolean);
+  const sameAs = [SITE.linkedin, SITE.instagram].filter(Boolean);
 
   return {
     "@type": "Organization",
@@ -29,7 +29,8 @@ export function organizationJsonLd(): JsonLd {
     email: SITE.email,
     sameAs,
     areaServed: ["India", "Worldwide"],
-    slogan: SITE.tagline,
+    slogan: "Building Software That Moves Business Forward",
+    address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressRegion: "Karnataka", addressCountry: "IN" },
     knowsAbout: solutionGridItems.map(service => service.title),
     contactPoint: {
       "@type": "ContactPoint",

@@ -2,6 +2,8 @@
 
 Global Software Studio. Waleion’s Next.js website runs on Cloudflare Workers using OpenNext.
 
+[Production setup and form configuration](docs/CLOUDFLARE.md) · [SEO audit and route inventory](docs/SEO.md)
+
 ## Stack
 
 - Next.js 15 (App Router) + TypeScript
@@ -73,7 +75,8 @@ Pushes to `main` in `waleion/waleion` run the [deployment workflow](.github/work
 | `RESEND_API_KEY` | Apps Script project property | Sending-only key for `notify.waleion.com`. |
 | `SPREADSHEET_ID` | Apps Script project property | Identifies the private spreadsheet used by the form receiver. |
 | `GOOGLE_SITE_VERIFICATION` | Optional GitHub Actions repository variable | Search Console HTML verification value. |
-| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Optional GitHub Actions repository variable | GA4 web stream ID for consented analytics. |
+| `NEXT_PUBLIC_GTM_CONTAINER_ID` | Optional build override | Defaults to the Waleion production container. Preview builds disable collection. |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Optional build override | Defaults to the Waleion web stream. Used when a visitor withdraws analytics consent. |
 
 The production Worker serves [waleion.com](https://waleion.com). The www hostname redirects to the root domain and preserves the path and query. Website routing is defined in [wrangler.jsonc](wrangler.jsonc). Form submissions use the [Google Apps Script receiver](scripts/google-apps-script.js). To rotate a private value, update its secret store and the corresponding receiver property.
 
@@ -82,7 +85,7 @@ The production Worker serves [waleion.com](https://waleion.com). The www hostnam
 
 Install the repository’s `scripts/google-apps-script.js` in the existing Waleion receiver. Set its `RESEND_API_KEY` Script Property and run `installEnquiryNotifications` as the owner. Update the existing web app deployment to the saved version. The time trigger runs the current saved script once a minute.
 
-Each new enquiry is saved to the Leads sheet with a notification ID. The trigger emails hello.waleion@gmail.com from enquiries@notify.waleion.com. Reply goes to the enquirer. The contact form requires a name, work email, company, phone, project budget in INR and project message. The receiver saves the selected range in the trailing **Budget** column of **Leads** and includes it in both the HTML and plain-text notifications. Historical dollar ranges retain their original values. Existing leads and data-rights requests are excluded.
+Each new enquiry is saved to the Leads sheet with a notification ID. The trigger emails hello.waleion@gmail.com from enquiries@notify.waleion.com. Reply goes to the enquirer. The contact form requires a name, work email, company, phone, project budget and project message. The phone calling code determines the budget currency. India (+91) uses INR and all other codes use USD. The receiver saves the selected range in the trailing **Budget** column of **Leads** and includes it in both the HTML and plain-text notifications. Historical dollar ranges retain their original values. Existing leads and data-rights requests are excluded.
 
 The Leads tab records the send status and Resend email ID. An accepted receipt means Resend accepted the message. Use the ID in Resend to check delivery or bounces. Temporary failures retry with the same idempotency key. For rows marked **needs review**, inspect the failure detail and Resend logs before requeuing to avoid duplicate mail.
 

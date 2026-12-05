@@ -118,8 +118,8 @@ export function Hero({ children }: { children: ReactNode }) {
             animate="visible"
             className="font-semibold tracking-[var(--tracking-tight)] text-[clamp(1.5rem,0.875rem+3vw,3rem)] leading-[1.12] text-foreground"
           >
-            <span className="block">Your Partner in Software</span>{" "}
-            <span className="block">From <span className="hidden sm:inline">the First </span>Sketch to Launch.</span>
+            <span className="block">Building Software That</span>{" "}
+            <span className="block">Moves Business Forward.</span>
           </motion.h1>
 
           <motion.p
@@ -134,7 +134,7 @@ export function Hero({ children }: { children: ReactNode }) {
               <span className="block">for teams across India and beyond.</span>
             </span>
             <span className="hidden sm:block">
-              <span className="block">We partner with founders and teams in India and around the world to</span>{" "}
+              <span className="block">Our Bengaluru software studio helps founders and teams worldwide</span>{" "}
               <span className="block">design and launch websites, mobile apps and AI tools.</span>
             </span>
           </motion.p>

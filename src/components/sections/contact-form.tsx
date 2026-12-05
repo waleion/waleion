@@ -8,11 +8,13 @@ import {
 } from "react";
 import { Autocomplete } from "@base-ui/react/autocomplete";
 import { Select } from "@base-ui/react/select";
-import { PROJECT_BUDGETS } from "@/constants/project-budgets";
+import { budgetCurrency, PROJECT_BUDGETS } from "@/constants/project-budgets";
 import { ArrowUpRight, Check, ChevronDown, Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { buttonVariants } from "@/components/ui/button";
+import { recordEnquiryAttempt } from "@/components/privacy/analytics";
+import { attemptField } from "@/constants/measurement";
 import { SITE } from "@/constants/site";
 import { DIAL_COUNTRIES, getDialCountry } from "@/data/dial-codes";
 import {
@@ -31,21 +33,24 @@ const emailDomains = [
   "live.com", "proton.me", "protonmail.com", "zoho.com", "aol.com", "rediffmail.com",
 ];
 
-function ProjectBudgetField() {
+function ProjectBudgetField({ currency }: { currency: keyof typeof PROJECT_BUDGETS }) {
   return (
     <Select.Root name="budget" required modal={false}>
       <Select.Trigger
-        aria-label="Select a budget"
+        aria-label={`Select a budget in ${currency}`}
         className={cn(fieldClass, "flex w-full items-center justify-between gap-3 border text-left text-foreground outline-none data-placeholder:text-muted-foreground md:text-sm")}
       >
         <Select.Value placeholder="Select a budget" />
-        <Select.Icon><ChevronDown aria-hidden className="size-4 text-muted-foreground" /></Select.Icon>
+        <span aria-hidden className="flex items-center gap-2 text-muted-foreground">
+          <span className="text-xs">{currency}</span>
+          <Select.Icon><ChevronDown className="size-4" /></Select.Icon>
+        </span>
       </Select.Trigger>
       <Select.Portal>
         <Select.Positioner alignItemWithTrigger={false} sideOffset={6} className="z-50 w-[var(--anchor-width)]">
           <Select.Popup className="overflow-hidden rounded-2xl border border-black/10 bg-background p-1.5 text-foreground shadow-md dark:border-white/15">
             <Select.List data-lenis-prevent className="max-h-[min(18rem,var(--available-height))] overflow-y-auto overscroll-contain">
-              {PROJECT_BUDGETS.map(budget => (
+              {PROJECT_BUDGETS[currency].map(budget => (
                 <Select.Item key={budget} value={budget} className="flex min-h-10 cursor-pointer items-center justify-between gap-2 rounded-xl px-3.5 text-sm outline-none data-highlighted:bg-foreground/10">
                   <Select.ItemText>{budget}</Select.ItemText>
                   <Select.ItemIndicator><Check aria-hidden className="size-4" /></Select.ItemIndicator>
@@ -125,6 +130,7 @@ function WorkEmailField() {
  */
 export function ContactForm() {
   const [error, setError] = useState<string | null>(null);
+  const attemptRef = useRef<HTMLInputElement>(null);
   const phoneRef = useRef<HTMLInputElement>(null);
   const [pending, setPending] = useState(false);
   const [countryIso, setCountryIso] = useState("IN");
@@ -143,6 +149,7 @@ export function ContactForm() {
   });
 
   const country = getDialCountry(countryIso);
+  const currency = budgetCurrency(country.dial);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -196,6 +203,8 @@ export function ContactForm() {
       event.preventDefault();
       return;
     }
+    if (pending) { event.preventDefault(); return; }
+    recordEnquiryAttempt(attemptRef.current);
     setPending(true);
   };
 
@@ -210,6 +219,7 @@ export function ContactForm() {
       onSubmit={onSubmit}
       noValidate={false}
     >
+      <input type="hidden" name={attemptField} ref={attemptRef} />
       <input type="hidden" name="source" value={utm.source} />
       <input type="hidden" name="utm_source" value={utm.utm_source} />
       <input type="hidden" name="utm_medium" value={utm.utm_medium} />
@@ -308,7 +318,7 @@ export function ContactForm() {
         </div>
       </div>
 
-      <ProjectBudgetField />
+      <ProjectBudgetField key={currency} currency={currency} />
 
       <div>
         <Textarea

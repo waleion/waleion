@@ -23,9 +23,11 @@ const appsScriptFixture = {
     if (data.webhook_secret !== "local-fixture" || !data.consent_timestamp || !data.notice_version) {
       throw new Error("Missing webhook authentication or consent record");
     }
-    if (data.record_type === "enquiry" &&
-        (data.budget !== "₹35,000 - ₹50,000" || data.company !== "Example Studio" || data.phone !== "+12025550147")) {
-      throw new Error("Incomplete project enquiry");
+    if (data.record_type === "enquiry") {
+      const expectedBudget = { "+919876543210": "₹35,000 - ₹50,000", "+12025550147": "$500 - $1,000" }[data.phone];
+      if (!expectedBudget || data.budget !== expectedBudget || data.company !== "Example Studio") {
+        throw new Error("Incomplete project enquiry");
+      }
     }
     if (data.name === "Lost confirmation") {
       savedReceipts.add(data.notification_id);

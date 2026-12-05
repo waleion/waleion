@@ -33,7 +33,7 @@ function PreviewFrame({
         src={src}
         alt={alt}
         fill
-        sizes="160px"
+        sizes="(min-width: 640px) 6.4rem, 4.9rem"
         className="object-cover object-top"
       />
     </div>

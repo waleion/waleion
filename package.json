@@ -17,7 +17,7 @@
     "cf:deploy": "opennextjs-cloudflare deploy",
     "cf:check": "node scripts/check-worker.mjs",
     "postcf:build": "node scripts/prepare-worker-assets.mjs",
-    "cf:test": "node --test scripts/test-enquiry-email.mjs && node scripts/worker-test/run.mjs"
+    "cf:test": "node --test scripts/test-enquiry-email.mjs scripts/test-measurement.mjs && node scripts/worker-test/run.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
