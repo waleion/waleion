@@ -241,7 +241,7 @@ export const solutionDetails: SolutionDetail[] = [
       "Working product ready for users or pilots",
       "Handover plan for iteration after launch",
     ],
-    technologies: ["Next.js", "React Native", "PostgreSQL", "Vercel", "AWS"],
+    technologies: [],
     industries: ["Startups", "Founders", "Innovation teams"],
     outcome:
       "A credible first product you can put in front of users, investors, or early customers.",
