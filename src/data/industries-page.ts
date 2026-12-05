@@ -477,17 +477,6 @@ export const industryStories: IndustryStory[] = [
     outcome: "Less manual coordination and more reliable customer updates.",
     href: "/work/field-automation",
   },
-  {
-    id: "startup-story",
-    industry: "Startups",
-    project: "Marketplace MVP",
-    challenge:
-      "Founders needed a credible booking product to validate demand quickly.",
-    solution:
-      "A focused MVP with listings, bookings, payments, and basic admin tools.",
-    outcome: "Faster launch with a foundation ready for iteration.",
-    href: "/work/founder-mvp",
-  },
 ];
 
 export const industryFaqs: IndustryFaq[] = [
