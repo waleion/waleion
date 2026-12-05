@@ -140,13 +140,13 @@ const guides: Record<string, Guide> = {
   },
 };
 
-export const servicePages = solutionGridItems.map(({ slug, title: label, images, imageAlts }) => {
+export const servicePages = solutionGridItems.map(({ slug, title: label, images }) => {
   const detail = solutionDetails.find(item => item.id === slug);
   const guide = guides[slug];
   if (!detail || !guide) throw new Error(`Missing service content for ${slug}`);
   const path = `/services/${slug}`;
   return {
-    ...detail, ...guide, slug, path, label, images, imageAlts,
+    ...detail, ...guide, slug, path, label, images,
     seo: { title: `${guide.searchTitle} | Waleion`, description: guide.searchDescription, path, image: `/og/${slug}.png` },
   };
 });
