@@ -11,7 +11,7 @@ const pages = [
   { label: "Home", href: "/" },
   ...MAIN_NAV,
   { label: "Software by industry", href: "/industries" },
-  { label: "Waleion brand assets", href: "/brand" },
+  { label: "AI application development", href: "/services/ai-development" },
 ];
 
 function LinkColumn({
