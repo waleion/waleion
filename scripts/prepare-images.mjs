@@ -39,7 +39,10 @@ for (const project of shippedProjects) {
   artwork.add(project.screenshot);
   if (project.showcaseImage) artwork.add(project.showcaseImage.src);
 }
-for (const src of artwork) await prepare(src, [160, 240, 360, 400, 512, 640, 768, 960, 1200, 1536], { quality: 76 });
+for (const src of artwork) {
+  const isHeroScreenshot = src === shippedProjects[0].screenshot;
+  await prepare(src, [160, 240, 360, 400, 512, 640, 768, 960, 1200, 1536], { quality: isHeroScreenshot ? 70 : 76 });
+}
 for (const file of await readdir("public/images/solutions")) {
   if (!file.endsWith(".jpg")) continue;
   const widths = file.endsWith("-2.jpg") ? [80, 112, 160, 224, 320, 480, 736] : [80, 112, 160, 224, 320];
