@@ -1,0 +1,25 @@
+@media (prefers-reduced-motion: no-preference) {
+  .frame {
+    --reveal-x: -6%;
+    --reveal-y: -2%;
+    --reveal-angle: -2deg;
+    --reveal: translate(var(--reveal-x), var(--reveal-y)) rotate(var(--reveal-angle));
+    transition: transform 280ms ease-out;
+  }
+
+  .frame + .frame {
+    --reveal-x: 6%;
+    --reveal-y: -6%;
+    --reveal-angle: 2deg;
+  }
+
+  .serviceLink:focus-visible .frame {
+    transform: var(--reveal);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .serviceLink:hover .frame {
+      transform: var(--reveal);
+    }
+  }
+}

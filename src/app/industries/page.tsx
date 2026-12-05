@@ -6,11 +6,11 @@ import {
   IndustriesHero,
   IndustriesCatalog,
   IndustryBenefits,
-  CrossIndustryExpertise,
-  IndustrySuccessStories,
-  IndustriesFaq,
-  IndustriesFinalCta,
 } from "@/components/sections/industries";
+
+import { ProjectEnquiry } from "@/components/sections/project-enquiry";
+import { Container } from "@/components/layout/container";
+import { industryFaqs } from "@/data/industries-page";
 
 export const metadata: Metadata = createPageMetadata(PAGE_SEO.industries);
 
@@ -27,10 +27,9 @@ export default function IndustriesPage() {
       <IndustriesHero />
       <IndustriesCatalog />
       <IndustryBenefits />
-      <CrossIndustryExpertise />
-      <IndustrySuccessStories />
-      <IndustriesFaq />
-      <IndustriesFinalCta />
+      <Container size="wide" className="pb-12 md:pb-20">
+        <ProjectEnquiry questions={industryFaqs.slice(0, 3).map(({ question, answer }) => [question, answer])} />
+      </Container>
     </>
   );
 }

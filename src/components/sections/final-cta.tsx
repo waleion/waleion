@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowUpRight, Smile } from "lucide-react";
 import { PageSection } from "@/components/layout/page-section";
@@ -61,6 +59,7 @@ export function FinalCta() {
             </h2>
             <Link
               href="/contact"
+              prefetch={false}
               className={cn(
                 buttonVariants({ size: "lg" }),
                 "mt-8 rounded-full bg-white px-6 text-neutral-950 shadow-[0_8px_24px_rgba(255,255,255,0.12)] hover:bg-white/90"

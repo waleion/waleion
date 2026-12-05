@@ -89,11 +89,20 @@ for file in APP.rglob("*.html"):
     pages["/" if route == "/index" else route] = Page(file.read_text())
 
 sitemap = ElementTree.parse(APP / "sitemap.xml.body")
-locations = [item.text for item in sitemap.findall(".//{*}loc")]
+locations = [item.text for item in sitemap.findall("./{*}url/{*}loc")]
 check(len(set(locations)) == len(locations), "Duplicate sitemap URL")
 check(all(url.startswith(ORIGIN + "/") or url == ORIGIN for url in locations), "Unexpected sitemap origin")
 indexable = {urlsplit(url).path or "/" for url in locations}
 check(indexable == set(pages) - {"/thank-you", "/meeting-thank-you", "/_not-found"}, "Sitemap and public page inventory differ")
+for entry in sitemap.findall("./{*}url"):
+    route = urlsplit(entry.findtext("{*}loc")).path or "/"
+    image_urls = [node.text for node in entry.findall("./{*}image/{*}loc")]
+    if route == "/" or route.startswith("/services/"):
+        rendered = {tag.get("src") for tag in pages[route].tags["img"]}
+        check(bool(image_urls), f"{route} missing sitemap images")
+        for url in image_urls:
+            path = urlsplit(url).path
+            check(url.startswith(ORIGIN + "/") and path in rendered and asset(path), f"{route} invalid sitemap image {url}")
 rules = (APP / "robots.txt.body").read_text()
 check("Sitemap: " + ORIGIN + "/sitemap.xml" in rules and "Disallow: /thank-you" not in rules, "Robots/sitemap conflict")
 

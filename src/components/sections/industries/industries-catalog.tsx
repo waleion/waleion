@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageSection } from "@/components/layout/page-section";
@@ -7,6 +5,7 @@ import { SectionHeader } from "@/components/layout/section-header";
 import { FadeUp } from "@/components/animations/reveal";
 import {
   industryDetails,
+  industryStories,
   type IndustryDetail,
 } from "@/data/industries-page";
 import { cn } from "@/lib/utils";
@@ -18,10 +17,11 @@ function IndustryBlock({
   industry: IndustryDetail;
   index: number;
 }) {
+  const story = industryStories.find(item => item.industry === industry.name);
   return (
     <FadeUp
       id={industry.id}
-      className="scroll-mt-[calc(var(--header-height)+1.5rem)] py-12 md:py-16 first:pt-0"
+      className="scroll-mt-[calc(var(--header-height)+1.5rem)] py-8 md:py-10 first:pt-0 last:pb-0"
     >
       <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-4">
@@ -44,6 +44,13 @@ function IndustryBlock({
               </span>
             ))}
           </div>
+          {story && (
+            <p className="mt-5 text-sm">
+              <Link className="underline underline-offset-4" href={story.href}>
+                Read the {story.project} case study
+              </Link>
+            </p>
+          )}
           <Link
             href="/contact"
             className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-foreground/80 transition-colors hover:text-foreground"
@@ -91,14 +98,12 @@ function IndustryBlock({
 
 export function IndustriesCatalog() {
   return (
-    <PageSection id="industries-we-serve" containerClassName="space-y-10">
+    <PageSection id="industries-we-serve" spacing="sm" containerClassName="space-y-10">
       <SectionHeader
-        align="left"
+        title="Industries we serve"
         narrow={false}
-        className="max-w-2xl"
-        label="Industries We Serve"
-        title="Sector-specific problems. Practical digital solutions."
-        description="Each industry section explains the challenges we see, the opportunities available, and the software we build to create lasting business value."
+        className="[&>p]:w-full [&>p]:max-w-none"
+        description="Explore the tools we build for each sector and the daily tasks they support."
       />
       <div>
         {industryDetails.map((industry, index) => (

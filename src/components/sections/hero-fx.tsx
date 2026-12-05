@@ -1,30 +1,15 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { useReducedMotion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/use-media-query";
+import { usePointerParallax } from "@/hooks/use-pointer-parallax";
 import { cn } from "@/lib/utils";
 
 /**
  * Hero motion layer — dot grid, breathing glow, bottom aurora, mouse parallax.
  */
 export function HeroFx() {
-  const reduceMotion = useReducedMotion();
-  const glowRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (reduceMotion) return;
-    const layer = glowRef.current;
-    if (!layer) return;
-
-    const onMove = (e: MouseEvent) => {
-      const x = (e.clientX / window.innerWidth - 0.5) * 24;
-      const y = (e.clientY / window.innerHeight - 0.5) * 16;
-      layer.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-    };
-
-    window.addEventListener("mousemove", onMove, { passive: true });
-    return () => window.removeEventListener("mousemove", onMove);
-  }, [reduceMotion]);
+  const reduceMotion = usePrefersReducedMotion();
+  const glowRef = usePointerParallax(24, 16, !reduceMotion);
 
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">

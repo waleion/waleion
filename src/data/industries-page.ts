@@ -515,9 +515,9 @@ export const industryFaqs: IndustryFaq[] = [
 export const industriesPageCopy = {
   hero: {
     label: "Industries",
-    title: "Software Solutions Built for Every Industry.",
+    title: "Software for your industry.",
     description:
-      "Every industry has unique challenges. We combine product thinking, engineering expertise, and modern technologies to build software that solves real business problems across multiple sectors.",
+      "From store inventory to patient scheduling, we build software around the work your team does every day.",
   },
   finalCta: {
     lines: [

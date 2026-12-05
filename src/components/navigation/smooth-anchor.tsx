@@ -25,6 +25,7 @@ export function SmoothAnchor({
   return (
     <Link
       href={href}
+      prefetch={href === "/contact" ? false : undefined}
       scroll={false}
       onNavigate={(event) => {
         onNavigate?.();

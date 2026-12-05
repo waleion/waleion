@@ -1,8 +1,7 @@
 "use client";
 
 import { Check, Layers3 } from "lucide-react";
-import { useEffect, useRef } from "react";
-import { animate, motion, useInView, useMotionValue, useTransform } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { PageSection } from "@/components/layout/page-section";
 import { SectionHeader } from "@/components/layout/section-header";
@@ -12,21 +11,27 @@ type ProjectPreview = { id: string; image: ReactNode };
 import { cn } from "@/lib/utils";
 
 function AchievementCount({ value, active }: { value: number; active: boolean }) {
-  const count = useMotionValue(value);
-  const rounded = useTransform(count, Math.round);
+  const number = useRef<HTMLSpanElement>(null);
   useEffect(() => {
-    if (!active) {
-      count.set(value);
-      return;
-    }
-    count.set(0);
-    const animation = animate(count, value, { duration: 0.75, ease: "easeOut" });
-    return () => animation.stop();
-  }, [active, count, value]);
+    const node = number.current;
+    if (!node || !active) return;
+    let frame = 0;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - start) / 750);
+      node.textContent = String(Math.round(value * (1 - (1 - progress) ** 2)));
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(frame);
+      node.textContent = String(value);
+    };
+  }, [active, value]);
   return (
     <>
       <span className="sr-only">{value}+</span>
-      <span aria-hidden><motion.span>{rounded}</motion.span>+</span>
+      <span aria-hidden><span ref={number}>{value}</span>+</span>
     </>
   );
 }
@@ -89,7 +94,7 @@ function ScalingVisual() {
         <span className="text-xl font-semibold tracking-tight text-neutral-950">Scaling</span>
         <span className="text-xs font-medium text-[#477b45]">Growth over time</span>
       </div>
-      <motion.svg
+      <svg
         viewBox="0 0 320 120"
         preserveAspectRatio="none"
         className="absolute inset-x-5 bottom-4 h-[58%] w-[calc(100%-2.5rem)] overflow-visible"
@@ -101,24 +106,23 @@ function ScalingVisual() {
             <stop offset="100%" stopColor="#83ba7b" stopOpacity="0.02" />
           </linearGradient>
         </defs>
-        <motion.path
+        <path
           d={area}
           fill="url(#achievement-growth-fill)"
-          variants={{ rest: { opacity: 0.55, scaleY: 0.82 }, hover: { opacity: 0.95, scaleY: 1 } }}
-          style={{ transformOrigin: "50% 100%" }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="origin-bottom scale-y-[.82] opacity-55 transition-[scale,opacity] duration-500 group-hover:scale-y-100 group-hover:opacity-95 group-data-[active=true]:scale-y-100 group-data-[active=true]:opacity-95"
         />
-        <motion.path
+        <path
           d={line}
           fill="none"
           stroke="#70aa68"
           strokeWidth="3"
           strokeLinecap="round"
           strokeLinejoin="round"
-          variants={{ rest: { pathLength: 0.78, opacity: 0.8 }, hover: { pathLength: 1, opacity: 1 } }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          pathLength="1"
+          strokeDasharray="1"
+          className="[stroke-dashoffset:0.22] opacity-80 transition-[stroke-dashoffset,opacity] duration-700 group-hover:[stroke-dashoffset:0] group-hover:opacity-100 group-data-[active=true]:[stroke-dashoffset:0] group-data-[active=true]:opacity-100"
         />
-      </motion.svg>
+      </svg>
     </div>
   );
 }
@@ -147,16 +151,21 @@ function AchievementCard({ card: { title, description, Visual }, projects, repla
   replayOnScroll: boolean;
 }) {
   const ref = useRef<HTMLElement>(null);
-  const visible = useInView(ref, { amount: 0.35 });
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const node = ref.current;
+    if (!replayOnScroll || !node || !window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setVisible(entry.intersectionRatio >= 0.35);
+    }, { threshold: 0.35 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [replayOnScroll]);
   const active = replayOnScroll && visible;
   return (
-    <motion.article
+    <article
       ref={ref}
       data-active={active}
-      initial="rest"
-      animate={active ? "hover" : "rest"}
-      whileHover="hover"
-      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       className="group rounded-[2rem] border border-black/[0.06] bg-white/85 p-3.5 shadow-[0_10px_30px_rgba(0,0,0,0.045)] transition-[transform,box-shadow] duration-500 hover:-translate-y-1.5 hover:shadow-[0_20px_46px_rgba(0,0,0,0.09)] sm:p-4"
     >
       <Visual projects={projects} active={active} />
@@ -164,7 +173,7 @@ function AchievementCard({ card: { title, description, Visual }, projects, repla
         <h3 className="text-[19px] font-semibold tracking-tight text-neutral-950 sm:text-xl">{title}</h3>
         <p className="mt-2 text-sm leading-relaxed text-neutral-600">{description}</p>
       </div>
-    </motion.article>
+    </article>
   );
 }
 

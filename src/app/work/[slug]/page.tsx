@@ -69,7 +69,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
           size="wide"
           className="relative z-[1] py-[calc(var(--header-height)+2.5rem)] pb-12 md:pb-16"
         >
-          <Link href={project.relatedService.href} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "rounded-full px-6")}>
+          <Link href={project.relatedService.path} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "rounded-full px-6")}>
             {project.relatedService.label}
           </Link>
           <SmoothAnchor
@@ -206,6 +206,9 @@ export default async function CaseStudyPage({ params }: PageProps) {
           >
             Start a similar project
             <ArrowUpRight className="size-3.5" aria-hidden />
+          </Link>
+          <Link href={project.relatedService.path} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "rounded-full px-6")}>
+            {project.relatedService.label}
           </Link>
           <SmoothAnchor
             href="/work"

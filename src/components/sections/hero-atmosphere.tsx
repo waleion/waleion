@@ -1,7 +1,8 @@
 "use client";
 
-import { useReducedMotion } from "framer-motion";
-import { useEffect, useMemo, useRef } from "react";
+import { usePrefersReducedMotion } from "@/hooks/use-media-query";
+import { usePointerParallax } from "@/hooks/use-pointer-parallax";
+import { useMemo } from "react";
 
 import { cn } from "@/lib/utils";
 import { HeroFx } from "@/components/sections/hero-fx";
@@ -43,29 +44,14 @@ export function HeroAtmosphere({
   className,
   variant = "hero",
 }: HeroAtmosphereProps) {
-  const reduceMotion = useReducedMotion();
-  const layerRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = usePrefersReducedMotion();
   const isHero = variant === "hero";
+  const layerRef = usePointerParallax(18, 12, isHero && !reduceMotion);
 
   const particles = useMemo(
     () => createParticles(isHero ? 28 : 14, isHero ? 1 : 7),
     [isHero]
   );
-
-  useEffect(() => {
-    if (reduceMotion || !isHero) return;
-    const layer = layerRef.current;
-    if (!layer) return;
-
-    const onMove = (e: MouseEvent) => {
-      const x = (e.clientX / window.innerWidth - 0.5) * 18;
-      const y = (e.clientY / window.innerHeight - 0.5) * 12;
-      layer.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-    };
-
-    window.addEventListener("mousemove", onMove, { passive: true });
-    return () => window.removeEventListener("mousemove", onMove);
-  }, [reduceMotion, isHero]);
 
   return (
     <div

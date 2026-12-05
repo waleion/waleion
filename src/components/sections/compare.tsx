@@ -1,5 +1,3 @@
-"use client";
-
 import { Check, ChevronsRight, Star, X } from "lucide-react";
 import { PageSection } from "@/components/layout/page-section";
 import { SectionHeader } from "@/components/layout/section-header";

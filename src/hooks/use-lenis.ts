@@ -14,21 +14,25 @@ export function useLenis({ enabled = true }: { enabled?: boolean } = {}) {
     let controller: Lenis | undefined;
     const page = window as Window & { __lenis?: Lenis };
 
-    // Touch scrolling is native. Only load the wheel controller on compatible devices.
-    void import("lenis").then(({ default: ScrollController }) => {
-      if (!active) return;
-      controller = new ScrollController({
-        duration: 1.1,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smoothWheel: true,
-        touchMultiplier: 1.5,
-        autoResize: true,
-        autoRaf: true,
-      });
-      page.__lenis = controller;
-    }).catch(() => { /* Native scrolling remains available if the optional chunk fails. */ });
+    // The first wheel event can scroll natively while the enhancement loads.
+    const start = () => {
+      void import("lenis").then(({ default: ScrollController }) => {
+        if (!active) return;
+        controller = new ScrollController({
+          duration: 1.1,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+          touchMultiplier: 1.5,
+          autoResize: true,
+          autoRaf: true,
+        });
+        page.__lenis = controller;
+      }).catch(() => { /* Native scrolling remains available if the optional chunk fails. */ });
+    };
+    window.addEventListener("wheel", start, { once: true, passive: true });
 
     return () => {
+      window.removeEventListener("wheel", start);
       active = false;
       controller?.destroy();
       if (page.__lenis === controller) delete page.__lenis;

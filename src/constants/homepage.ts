@@ -49,7 +49,6 @@ export function scrollToId(id: string, behavior: ScrollBehavior = "smooth") {
   const lenis = (window as Window & { __lenis?: import("lenis").default }).__lenis;
   const smooth = behavior === "smooth" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (lenis) {
-    lenis.resize();
     lenis.scrollTo(target, { immediate: !smooth, duration: 0.8, force: true });
   } else {
     target.scrollIntoView({ behavior: smooth ? "smooth" : "instant", block: "start" });

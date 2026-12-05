@@ -1,10 +1,6 @@
 export {
   Reveal,
   FadeUp,
-  FadeIn,
-  ScaleIn,
-  ImageReveal,
-  CardReveal,
   Stagger,
   StaggerItem,
 } from "./reveal";

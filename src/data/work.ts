@@ -3,6 +3,7 @@ export type CaseStudy = {
   name: string;
   industry: string;
   clientType: string;
+  relatedService: { path: string; label: string };
   category: string;
   overview: string;
   challenge: string;
@@ -18,7 +19,6 @@ export type CaseStudy = {
   results: string[];
   lessons: string[];
   href: string;
-  relatedService: { href: string; label: string };
 };
 
 /**
@@ -28,7 +28,7 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     id: "ai-learning-platform",
-    relatedService: { href: "/services/ai-development", label: "AI application development" },
+    relatedService: { path: "/services/ai-development", label: "AI application development" },
     name: "AI Learning Platform",
     industry: "EdTech",
     clientType: "Growing education startup",
@@ -68,7 +68,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "enterprise-hrms",
-    relatedService: { href: "/services/enterprise-software", label: "Enterprise software development" },
+    relatedService: { path: "/services/automation", label: "Workflow automation" },
     name: "Enterprise HRMS",
     industry: "Human Resources",
     clientType: "Multi-location enterprise",
@@ -108,7 +108,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "franchise-management",
-    relatedService: { href: "/services/saas-development", label: "SaaS platform development" },
+    relatedService: { path: "/services/saas-development", label: "SaaS development" },
     name: "Franchise Management System",
     industry: "Retail Operations",
     clientType: "Franchise network operator",
@@ -148,7 +148,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "ecommerce-platform",
-    relatedService: { href: "/services/web-development", label: "Web development" },
+    relatedService: { path: "/services/web-development", label: "Web development" },
     name: "E-Commerce Platform",
     industry: "Retail",
     clientType: "Direct-to-consumer brand",
@@ -188,7 +188,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "healthcare-dashboard",
-    relatedService: { href: "/services/data-products", label: "Data products and dashboards" },
+    relatedService: { path: "/services/enterprise-software", label: "Enterprise software development" },
     name: "Healthcare Dashboard",
     industry: "Healthcare",
     clientType: "Clinic network",
@@ -228,7 +228,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "analytics-platform",
-    relatedService: { href: "/services/data-products", label: "Data products and dashboards" },
+    relatedService: { path: "/services/data-products", label: "Data product development" },
     name: "Analytics Platform",
     industry: "B2B SaaS",
     clientType: "Series B SaaS company",
@@ -268,7 +268,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "field-automation",
-    relatedService: { href: "/services/mobile-apps", label: "Mobile app development" },
+    relatedService: { path: "/services/mobile-apps", label: "Mobile app development" },
     name: "Field Service Automation",
     industry: "Operations",
     clientType: "Regional service company",

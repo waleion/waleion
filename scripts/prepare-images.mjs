@@ -5,6 +5,8 @@ import path from "node:path";
 import sharp from "sharp";
 import { shippedProjects } from "../src/data/projects.ts";
 
+import { solutionGridItems } from "../src/data/solutions-grid.ts";
+
 const output = "public/images/prepared";
 const manifest = {};
 await mkdir(output, { recursive: true });
@@ -43,10 +45,15 @@ for (const src of artwork) {
   const isHeroScreenshot = src === shippedProjects[0].screenshot;
   await prepare(src, [160, 240, 360, 400, 512, 640, 768, 960, 1200, 1536], { quality: isHeroScreenshot ? 70 : 76 });
 }
-for (const file of await readdir("public/images/solutions")) {
-  if (!file.endsWith(".jpg")) continue;
-  const widths = file.endsWith("-2.jpg") ? [80, 112, 160, 224, 320, 480, 736] : [80, 112, 160, 224, 320];
-  await prepare("/images/solutions/" + file, widths, { quality: 75 });
+await prepare("/images/projects/zentra-cover.png", [320, 480, 640, 960, 1200], { quality: 78 });
+for (const { images } of solutionGridItems) {
+  for (const [index, src] of images.entries()) {
+    const widths = index === 0 ? [80, 128, 192, 256, 384] : [80, 128, 192, 256, 384, 640, 960, 1200];
+    await prepare(src, widths, { quality: 82 });
+    const entry = manifest[src];
+    if (entry.width > widths.at(-1)) entry.srcSet += `, ${src} ${entry.width}w`;
+    entry.src = src;
+  }
 }
 for (const file of await readdir("public/images/reviews")) {
   if (file.endsWith(".png")) await prepare("/images/reviews/" + file, [40, 80, 120]);

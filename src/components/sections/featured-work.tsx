@@ -27,6 +27,7 @@ export function FeaturedWork() {
           </p>
           <Link
             href="/contact"
+            prefetch={false}
             className="inline-flex items-center gap-0.5 whitespace-nowrap text-[1rem] font-medium text-neutral-600 underline decoration-neutral-400 underline-offset-4 transition-colors hover:text-neutral-950 hover:decoration-neutral-950"
           >
             Contact us <ArrowUpRight className="size-3.5" aria-hidden />

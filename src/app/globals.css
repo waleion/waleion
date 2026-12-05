@@ -408,6 +408,19 @@
   }
 }
 
+/* Keep the mobile background in one paint layer while the hero image renders. */
+@media (max-width: 48rem) and (hover: none) {
+  .site-atmosphere {
+    background:
+      radial-gradient(ellipse at 23% 16%, var(--hero-glow-soft), transparent 48%),
+      radial-gradient(ellipse at 55% 115%, var(--hero-glow-soft), transparent 45%),
+      radial-gradient(circle, color-mix(in oklch, var(--foreground) 9%, transparent) 1px, transparent 1px);
+    background-size: auto, auto, 22px 22px;
+  }
+
+  .site-atmosphere > * { display: none; }
+}
+
 @keyframes work-marquee {
   to {
     transform: translateX(-50%);
@@ -589,14 +602,28 @@ body:has(#not-found-page) #site-footer {
   display: none;
 }
 
-/* Paint the mobile hero background in one layer. */
-@media (max-width: 48rem) and (hover: none) {
-  .site-atmosphere {
-    background:
-      radial-gradient(ellipse at 23% 16%, var(--hero-glow-soft), transparent 48%),
-      radial-gradient(ellipse at 55% 115%, var(--hero-glow-soft), transparent 45%),
-      radial-gradient(circle, color-mix(in oklch, var(--foreground) 9%, transparent) 1px, transparent 1px);
-    background-size: auto, auto, 22px 22px;
+@keyframes section-enter {
+  from { opacity: 0; translate: 0 1.75rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-revealed][data-reveal="block"],
+  [data-revealed] > [data-reveal-item] {
+    animation: section-enter 650ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
-  .site-atmosphere > * { display: none; }
+
+  [data-revealed] > [data-reveal-item]:nth-child(2) { animation-delay: 70ms; }
+  [data-revealed] > [data-reveal-item]:nth-child(3) { animation-delay: 140ms; }
+  [data-revealed] > [data-reveal-item]:nth-child(n+4) { animation-delay: 210ms; }
+
+  .mobile-nav-surface {
+    transition: opacity 200ms ease, translate 200ms ease, display 200ms allow-discrete;
+  }
+  .mobile-nav-surface[hidden] { display: none; opacity: 0; }
+  nav.mobile-nav-surface[hidden] { translate: 0 -0.5rem; }
+  @starting-style {
+    .mobile-nav-surface:not([hidden]) { opacity: 0; }
+    nav.mobile-nav-surface:not([hidden]) { translate: 0 -0.5rem; }
+  }
 }

@@ -59,12 +59,12 @@ async function lettering(text, size, weight, width, color) {
   } }).png().toBuffer();
 }
 
-async function shareCard(file, title, subtitle, image) {
+async function shareCard(file, title, subtitle, image, fit = "cover") {
   const type = await lettering(title, 64, "Semi-Bold", 650, "#161616");
   const { height } = await sharp(type).metadata();
   const sub = await lettering(subtitle, 26, "Regular", 580, "#55534e");
   const inset = image
-    ? await sharp("public" + image).resize(368, 430, { fit: "cover", position: "centre" }).png().toBuffer()
+    ? await sharp("public" + image).resize(368, 430, { fit, position: "centre", background: "#ebe3d6" }).png().toBuffer()
     : await sharp(master).resize(340).png().toBuffer();
   const bg = Buffer.from('<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="630" fill="#faf7f0"/><rect x="770" y="0" width="430" height="630" fill="#ebe3d6"/><path d="M60 544H706" stroke="#d3cabe"/></svg>');
   await sharp(bg).composite([
@@ -76,7 +76,7 @@ async function shareCard(file, title, subtitle, image) {
 }
 await shareCard("default", "Global Software Studio", "From Idea to Launch. Building Worldwide.");
 for (const item of solutionGridItems) {
-  await shareCard(item.slug, item.title, "Design and engineering services", item.images[1]);
+  await shareCard(item.slug, item.title, "Design and engineering services", item.images[1], "contain");
 }
 for (const project of shippedProjects) {
   await shareCard(project.slug, project.name, project.galleryCaption, project.cover);
