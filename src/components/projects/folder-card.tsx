@@ -61,13 +61,13 @@ export function FolderCard({
       </span>
 
       <span className="relative flex flex-1 flex-col px-5 pb-4 pt-3.5">
-        <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-neutral-400">
+        <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-neutral-700">
           {project.status}
         </span>
         <span className="mt-1 text-[1.15rem] font-semibold text-neutral-950">
           {project.name}
         </span>
-        <span className="mt-0.5 truncate pr-10 text-[12px] text-neutral-500">
+        <span className="mt-0.5 truncate pr-10 text-[12px] text-neutral-700">
           {project.subtitle}
         </span>
 
