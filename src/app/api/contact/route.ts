@@ -1,5 +1,7 @@
+import { analyticsConfigured, attemptField, hasAnalyticsConsent, receiptPrefix } from "@/constants/measurement";
+import { SITE } from "@/constants/site";
 import { NextResponse } from "next/server";
-import { PROJECT_BUDGETS } from "@/constants/project-budgets";
+import { isBudgetForPhone } from "@/constants/project-budgets";
 import {
   CONSENT_PURPOSES,
   PRIVACY_NOTICE_VERSION,
@@ -80,7 +82,7 @@ export async function POST(request: Request) {
       return redirectTo(contactUrl, { error: "phone" });
     }
 
-    if (!PROJECT_BUDGETS.some(range => range === budget)) {
+    if (!isBudgetForPhone(budget, phone)) {
       return redirectTo(contactUrl, { error: "budget" });
     }
 
@@ -123,7 +125,13 @@ export async function POST(request: Request) {
       });
     }
 
-    return NextResponse.redirect(thankYouUrl, 303);
+    const response = NextResponse.redirect(thankYouUrl, 303);
+    const attempt = pick(form, attemptField);
+    if (analyticsConfigured && origin === SITE.url && hasAnalyticsConsent(request.headers.get("cookie") ?? "") &&
+        /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(attempt)) {
+      response.cookies.set(receiptPrefix + attempt, "1", { path: "/thank-you", secure: true, sameSite: "lax", maxAge: 120 });
+    }
+    return response;
   } catch (error) {
     console.error("Contact form failed", error instanceof Error ? error.name : "error");
     return redirectTo(contactUrl, { error: "submit" });
