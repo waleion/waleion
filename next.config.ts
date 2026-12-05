@@ -5,6 +5,7 @@ import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 const nextConfig = (phase: string): NextConfig => ({
   distDir: phase === PHASE_DEVELOPMENT_SERVER ? ".next-dev" : ".next",
   reactStrictMode: true,
+  env: { NEXT_PUBLIC_ANALYTICS_PREVIEW: process.env.SEO_PREVIEW === "true" ? "true" : "false" },
   poweredByHeader: false,
   trailingSlash: false,
   images: {
