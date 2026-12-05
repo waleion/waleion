@@ -6,6 +6,8 @@ type PreparedImageProps = {
   src: string;
   alt: string;
   sizes?: string;
+  draggable?: boolean;
+  loading?: "lazy" | "eager";
   width?: number;
   height?: number;
   fill?: boolean;
@@ -15,10 +17,10 @@ type PreparedImageProps = {
   fit?: "cover" | "contain";
 };
 
-export function PreparedImage({ src, alt, sizes, width, height, fill, priority, className, style, fit = "cover" }: PreparedImageProps) {
+export function PreparedImage({ src, alt, sizes, width, height, fill, priority, className, style, draggable, loading, fit = "cover" }: PreparedImageProps) {
   const asset = getPreparedImage(src);
   if (!asset) {
-    return <Image {...{ src, alt, sizes, width, height, fill, priority, className, style }} />;
+    return <Image {...{ src, alt, sizes, width, height, fill, priority, className, style, draggable, loading }} />;
   }
 
   const { preview } = asset;
@@ -27,6 +29,7 @@ export function PreparedImage({ src, alt, sizes, width, height, fill, priority, 
     // eslint-disable-next-line @next/next/no-img-element
     <img
       alt={alt}
+      draggable={draggable}
       width={width ?? asset.width}
       height={height ?? asset.height}
       className={className}
@@ -40,7 +43,7 @@ export function PreparedImage({ src, alt, sizes, width, height, fill, priority, 
         }),
         ...style,
       }}
-      loading={priority ? "eager" : "lazy"}
+      loading={priority ? "eager" : loading ?? "lazy"}
       fetchPriority={priority ? "high" : undefined}
       decoding="async"
       sizes={sizes ?? (width ? `${width}px` : "100vw")}
