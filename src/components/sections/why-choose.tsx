@@ -12,7 +12,7 @@ export function WhyChoose() {
     <PageSection id="why-choose" spacing="sm" containerClassName="space-y-10">
       <SectionHeader
         title={`Why Choose ${SITE.name}?`}
-        description="A product studio focused on meaningful results and lasting growth."
+        description="Work with one team from the first design through launch and ongoing support."
       />
 
       <ul className="mx-auto grid max-w-6xl list-none gap-x-8 gap-y-9 border-t border-dashed border-foreground/15 pt-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-12 lg:pt-10">

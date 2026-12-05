@@ -51,7 +51,7 @@ export default function BrandPage() {
 
       <header className={styles.hero}>
         <h1>Waleion Brand Assets</h1>
-        <p>Explore the Waleion logo, colors and typography, and see how they work together in print, on screen and in the studio.</p>
+        <p>Explore the Waleion logo, colors and typography, and see how they work together on screen, in print and on signage.</p>
       </header>
 
       <div className={styles.content}>

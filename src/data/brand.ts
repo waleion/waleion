@@ -41,7 +41,7 @@ export const usageAssets = [
 
 export const applications = [
   { slug: "presentation-cover", title: "Presentation cover", src: "/brand/presentation-cover.svg", description: "The Waleion logo centered in ivory on ink above the tagline “Building software that moves business forward”." },
-  { slug: "studio-stationery", title: "Studio stationery", src: "/brand/studio-objects.webp", description: "Waleion’s glyph on an ivory tumbler and its stacked signature on a linen notebook." },
+  { slug: "studio-stationery", title: "Brand stationery", src: "/brand/studio-objects.webp", description: "Waleion’s glyph on an ivory tumbler and its stacked signature on a linen notebook." },
   { slug: "exterior-signage", title: "Exterior signage", src: "/brand/studio-sign.webp", description: "A metallic Waleion signature mounted on a charcoal exterior wall." },
   { slug: "canvas-tote", title: "Canvas tote", src: "/brand/canvas-tote.webp", description: "The Waleion glyph screen-printed in black on an ivory canvas tote bag." },
 ].map(asset => ({ ...asset, kind: "application" as const }));

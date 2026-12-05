@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: { absolute: "Page Not Found | Waleion" },
-  description: "Return to Waleion’s homepage or contact the studio.",
+  description: "Return to Waleion’s homepage or contact our team.",
   robots: { index: false, follow: true },
   alternates: { canonical: null },
   openGraph: null,

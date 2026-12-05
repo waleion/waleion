@@ -2,9 +2,9 @@ export const SITE = {
   name: "Waleion",
   legalName: "Waleion",
   founderName: "Gangaram Sumanth Reddy",
-  tagline: "Global Software Studio",
+  tagline: "Software Design & Development Company",
   description:
-    "Waleion is a custom software development studio in Bengaluru, India. We design and build web, mobile, SaaS and AI products for teams worldwide.",
+    "Waleion is a software development company in Bengaluru. We help startups launch their first product and B2B teams build software around the way they work.",
   url: "https://waleion.com",
   locale: "en_US",
   email: "hello.waleion@gmail.com",

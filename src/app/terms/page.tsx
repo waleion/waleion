@@ -15,7 +15,7 @@ const sections = [
     body: (
       <>
         <h3>Using Waleion’s website</h3>
-        <p>These terms apply when you browse waleion.com, view a case study, download brand material, or use a website form. By using the site, you agree to these terms. The <Link href="/privacy">Privacy Policy</Link> explains how the studio handles information you share during those activities.</p>
+        <p>These terms apply when you browse waleion.com, view a case study, download brand material, or use a website form. By using the site, you agree to these terms. The <Link href="/privacy">Privacy Policy</Link> explains how we handle information you share during those activities.</p>
         <h3>Acting for a business</h3>
         <p>You must be able to enter into a binding agreement to use the site. If you use it on behalf of a business or another organisation, you confirm that you have authority to act for that organisation.</p>
       </>
@@ -31,7 +31,7 @@ const sections = [
         <h3>How a paid engagement begins</h3>
         <p>A paid engagement begins when both parties sign a proposal, statement of work, or other written agreement. That agreement sets the deliverables, fees, timetable, confidentiality obligations, and ownership of the work. An initial estimate may change as we learn more about integrations, data migration, design requirements, or the systems your team already uses.</p>
         <h3>Sharing confidential material</h3>
-        <p>For an initial conversation, describe what your team needs to achieve. If the discussion requires proprietary source code, customer records, or commercially sensitive documents, arrange a confidentiality agreement with the studio before sharing them.</p>
+        <p>For an initial conversation, describe what your team needs to achieve. If the discussion requires proprietary source code, customer records, or commercially sensitive documents, arrange a confidentiality agreement with Waleion before sharing them.</p>
       </>
     ),
   },
@@ -41,7 +41,7 @@ const sections = [
     body: (
       <>
         <h3>Information you submit</h3>
-        <p>Provide accurate contact details and share only material you have permission to disclose. The meeting feedback form is for comments about your experience with the studio. Keep passwords, private keys, payment details, and government identification numbers out of enquiries and feedback.</p>
+        <p>Provide accurate contact details and share only material you have permission to disclose. The meeting feedback form is for comments about your experience with Waleion. Keep passwords, private keys, payment details, and government identification numbers out of enquiries and feedback.</p>
         <h3>Protecting access for other visitors</h3>
         <p>You must not send unlawful or misleading content, introduce malicious software, attempt unauthorised access, or disrupt the availability of the site or its forms. Systematic extraction of site content or harvesting contact details requires prior written permission. We may restrict access if we reasonably believe someone is misusing the site.</p>
       </>

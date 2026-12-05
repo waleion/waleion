@@ -74,7 +74,7 @@ async function shareCard(file, title, subtitle, image, fit = "cover") {
     { input: inset, left: image ? 801 : 815, top: image ? 100 : 145 },
   ]).png({ palette: true, quality: 94 }).toFile("public/og/" + file + ".png");
 }
-await shareCard("default", "Global Software Studio", "From Idea to Launch. Building Worldwide.");
+await shareCard("default", "Software design and development", "For startups and B2B teams worldwide.");
 for (const item of solutionGridItems) {
   await shareCard(item.slug, item.title, "Design and engineering services", item.images[1], "contain");
 }

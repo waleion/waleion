@@ -17,9 +17,9 @@ const sections = [
     body: (
       <>
         <h3>Who handles your information</h3>
-        <p>Waleion is a software and digital product studio. This policy explains what happens to your information when you explore our work, send a project brief, book a conversation, or give us meeting feedback. You can contact the studio at <a href={`mailto:${SITE.email}`}>{SITE.email}</a> about any of these activities.</p>
+        <p>Waleion is a software development company. This policy explains what happens to your information when you explore our work, send a project brief, book a conversation, or give us meeting feedback. You can contact our team at <a href={`mailto:${SITE.email}`}>{SITE.email}</a> about any of these activities.</p>
         <h3>Where this policy applies</h3>
-        <p>This policy covers visitors to waleion.com and people who contact the studio, including people enquiring on behalf of a business. A client whose product appears in our portfolio operates its own service. If you open that service, its privacy policy explains how it handles your information.</p>
+        <p>This policy covers visitors to waleion.com and people who contact our team, including people enquiring on behalf of a business. A client whose product appears in our portfolio operates its own service. If you open that service, its privacy policy explains how it handles your information.</p>
       </>
     ),
   },
@@ -47,7 +47,7 @@ const sections = [
         <h3>Understanding how an enquiry reached us</h3>
         <p>Alongside an enquiry, we record the submission page and, when available, the referring page and campaign tags. These details help us identify the source of the enquiry. We also record the form, submission purpose, time, consent status, and privacy policy version so we can identify what a submission related to.</p>
         <h3>Reviewing feedback and requests</h3>
-        <p>The studio uses ratings and comments to understand what worked in a meeting and what we could improve. We use privacy request details to find the relevant records, verify the request when necessary, and respond to the person who contacted us.</p>
+        <p>We use ratings and comments to understand what worked in a meeting and what we could improve. We use privacy request details to find the relevant records, verify the request when necessary, and respond to the person who contacted us.</p>
       </>
     ),
   },
@@ -57,9 +57,9 @@ const sections = [
     body: (
       <>
         <h3>Website hosting and form delivery</h3>
-        <p>Cloudflare delivers this website and runs its form endpoints. Network requests include technical details such as an IP address and browser information. We use the IP address to limit repeated submissions. Google Apps Script receives website submissions and writes them to Google Sheets. Enquiries and meeting feedback go into the studio’s leads records. Privacy requests are recorded separately.</p>
-        <h3>Notifications to the studio</h3>
-        <p>Resend delivers an internal email when someone sends an enquiry or meeting rating. For an enquiry, the email includes the brief, budget, and contact details so our team can reply. For a rating, it includes the score and any comments or attendee details submitted. A notification therefore creates a copy in the studio’s inbox as well as the record in Sheets.</p>
+        <p>Cloudflare delivers this website and runs its form endpoints. Network requests include technical details such as an IP address and browser information. We use the IP address to limit repeated submissions. Google Apps Script receives website submissions and writes them to Google Sheets. Enquiries and meeting feedback go into our lead records. Privacy requests are recorded separately.</p>
+        <h3>Notifications to our team</h3>
+        <p>Resend delivers an internal email when someone sends an enquiry or meeting rating. For an enquiry, the email includes the brief, budget, and contact details so our team can reply. For a rating, it includes the score and any comments or attendee details submitted. A notification therefore creates a copy in our inbox as well as the record in Sheets.</p>
         <h3>External services and disclosures</h3>
         <p>Scheduling, social profiles, and linked client sites open on services operated by others. Their own policies explain what they collect when you visit. Providers may process information outside your country. We may also disclose information where required by applicable law or a binding legal request.</p>
       </>
@@ -83,10 +83,10 @@ const sections = [
     title: "Security and record retention",
     body: (
       <>
-        <h3>How a submission reaches the studio</h3>
+        <h3>How a submission reaches our team</h3>
         <p>Website forms send information over HTTPS. The server checks the submitted fields and sends accepted submissions to our receiver using a private credential. A public form does not provide access to the leads sheet or let a visitor look up another person’s entry.</p>
         <h3>How long records remain</h3>
-        <p>Enquiries, meeting feedback, and privacy requests remain in the studio’s spreadsheets until manually deleted. Email notifications and subsequent correspondence are separate records. If you want an enquiry removed, identify the original email address and approximate date so we can check both the sheet and the related messages. A contractual or legal obligation may require us to retain particular records.</p>
+        <p>Enquiries, meeting feedback, and privacy requests remain in our spreadsheets until manually deleted. Email notifications and subsequent correspondence are separate records. If you want an enquiry removed, identify the original email address and approximate date so we can check both the sheet and the related messages. A contractual or legal obligation may require us to retain particular records.</p>
       </>
     ),
   },
@@ -96,7 +96,7 @@ const sections = [
     body: (
       <>
         <h3>Access, correction, deletion, or withdrawal</h3>
-        <p>You can ask what personal information we hold, tell us what needs correcting, request deletion, withdraw permission for further contact, or raise a concern. Use the <Link href="/privacy/data-rights">privacy request form</Link> or email the studio. For example, if your contact number has changed, identify the original enquiry and tell us which detail to update.</p>
+        <p>You can ask what personal information we hold, tell us what needs correcting, request deletion, withdraw permission for further contact, or raise a concern. Use the <Link href="/privacy/data-rights">privacy request form</Link> or email our team. For example, if your contact number has changed, identify the original enquiry and tell us which detail to update.</p>
         <h3>Verification and follow-up</h3>
         <p>Where possible, use the address associated with your original message. We may ask for enough information to verify your identity or the authority of someone acting for you before releasing or changing a record. We review each request in light of the information we hold and the law that applies.</p>
       </>

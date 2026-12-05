@@ -71,7 +71,7 @@ export function Compare() {
     <PageSection id="compare" spacing="sm" containerClassName="space-y-10">
       <SectionHeader
         title="Why leading businesses choose us."
-        description="Not hiring. Not another agency. A product studio that ships — and stays."
+        description="Compare the cost, skills and ongoing support of each approach."
         className="max-w-3xl"
       />
 

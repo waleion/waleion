@@ -99,8 +99,8 @@ export function Hero({ children }: { children: ReactNode }) {
               <span className="block">for teams across India and beyond.</span>
             </span>
             <span className="hidden sm:block">
-              <span className="block">Our Bengaluru software studio helps founders and teams worldwide</span>{" "}
-              <span className="block">design and launch websites, mobile apps and AI tools.</span>
+              <span className="block">Our Bengaluru team works with startups and B2B companies worldwide</span>{" "}
+              <span className="block">to design and build web apps, mobile products and AI tools.</span>
             </span>
           </p>
 

@@ -39,7 +39,7 @@ export const PAGE_SEO = {
   },
   brand: {
     title: "Waleion Brand Assets | Logos, Colors & Typography",
-    description: "Explore Waleion’s glyph, inline and stacked logos, brand colors and typography. See how the identity appears on stationery, signage and studio merchandise.",
+    description: "Explore Waleion’s glyph, inline and stacked logos, brand colors and typography. See how the identity appears on stationery, signage and branded merchandise.",
     path: "/brand",
     image: "/brand/social-preview.png",
   },
@@ -57,7 +57,7 @@ export const PAGE_SEO = {
   },
   meetingFeedback: {
     title: "Meeting feedback | Waleion",
-    description: "Thank you for meeting with Waleion. Rate our conversation and share a note with the studio.",
+    description: "Thank you for meeting with Waleion. Rate our conversation and share a note with our team.",
     path: "/meeting-thank-you",
     noIndex: true,
   },
