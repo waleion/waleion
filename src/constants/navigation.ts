@@ -47,9 +47,10 @@ export const FOOTER_NAV = {
   social: [
     { label: "LinkedIn", href: SITE.linkedin },
     { label: "Email", href: `mailto:${SITE.email}` },
+    { label: "Instagram", href: SITE.instagram },
   ],
   legal: [
-    { label: "Privacy Notice", href: "/privacy" },
-    { label: "Terms of Use", href: "/terms" },
+    { label: "Privacy Policy", href: "/privacy" },
+    { label: "Terms of Service", href: "/terms" },
   ],
 } as const;

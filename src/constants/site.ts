@@ -9,6 +9,7 @@ export const SITE = {
   locale: "en_US",
   email: "hello.waleion@gmail.com",
   linkedin: "https://www.linkedin.com/company/waleion",
+  instagram: "https://www.instagram.com/waleion.tech",
   location: "Remote-first · Serving clients worldwide",
   businessDays: "Monday - Friday",
   businessHours: "10:00 AM to 7:00 PM IST",
