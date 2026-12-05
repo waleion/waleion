@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { FolderCard } from "@/components/projects/folder-card";
 import { useMediaQuery, usePrefersReducedMotion } from "@/hooks/use-media-query";
@@ -22,6 +22,17 @@ function wrapOffset(index: number, active: number, length: number) {
 export function WorkSlideshow({ projects }: WorkSlideshowProps) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const region = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    if (!region.current || !("IntersectionObserver" in window)) {
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
+    observer.observe(region.current);
+    return () => observer.disconnect();
+  }, []);
   const reduceMotion = usePrefersReducedMotion();
   const isDesktop = useMediaQuery("(min-width: 768px)");
   const count = projects.length;
@@ -35,10 +46,10 @@ export function WorkSlideshow({ projects }: WorkSlideshowProps) {
   );
 
   useEffect(() => {
-    if (reduceMotion || paused || count < 2) return;
+    if (!inView || reduceMotion || paused || count < 2) return;
     const id = window.setInterval(() => go(1), 1000);
     return () => window.clearInterval(id);
-  }, [go, paused, reduceMotion, count]);
+  }, [go, paused, reduceMotion, count, inView]);
 
   const arrowClass = cn(
     "absolute top-1/2 z-20 grid -translate-y-1/2 place-items-center",
@@ -49,6 +60,7 @@ export function WorkSlideshow({ projects }: WorkSlideshowProps) {
 
   return (
     <div
+      ref={region}
       className="relative mx-auto w-full max-w-[62rem]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -71,6 +83,7 @@ export function WorkSlideshow({ projects }: WorkSlideshowProps) {
           return (
             <div
               key={project.slug}
+              inert={!visible}
               className={cn(
                 "absolute left-1/2 top-1/2 will-change-transform",
                 "w-full px-0 sm:w-[min(92vw,30rem)] sm:px-0",
@@ -86,6 +99,7 @@ export function WorkSlideshow({ projects }: WorkSlideshowProps) {
               }}
             >
               <FolderCard
+                loadCover={isCenter || (inView && Math.abs(offset) <= 1)}
                 project={project}
                 wide
                 onSelect={isCenter ? undefined : () => setActive(index)}
