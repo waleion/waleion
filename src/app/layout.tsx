@@ -4,6 +4,7 @@ import { siteGraphJsonLd, serializeJsonLd } from "@/lib/seo";
 import { Providers } from "@/components/layout/providers";
 import { SiteShell } from "@/components/layout/site-shell";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { publicPaths } from "@/lib/seo/public-routes";
 import "./globals.css";
 
 export const metadata: Metadata = defaultMetadata;
@@ -44,7 +45,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <Providers>
+        <Providers publicPaths={publicPaths}>
           <SiteShell footer={<SiteFooter />}>{children}</SiteShell>
         </Providers>
       </body>
