@@ -1,13 +1,14 @@
 "use client";
 
-import { PreparedImage } from "@/components/media/prepared-image";
 import { Check, Layers3 } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { animate, motion, useInView, useMotionValue, useTransform } from "framer-motion";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { PageSection } from "@/components/layout/page-section";
 import { SectionHeader } from "@/components/layout/section-header";
-import type { WorkShowcaseItem } from "@/data/work-showcase";
+import type { ReactNode } from "react";
+
+type ProjectPreview = { id: string; image: ReactNode };
 import { cn } from "@/lib/utils";
 
 function AchievementCount({ value, active }: { value: number; active: boolean }) {
@@ -30,7 +31,7 @@ function AchievementCount({ value, active }: { value: number; active: boolean })
   );
 }
 
-function BrandsVisual({ projects, active }: { projects: WorkShowcaseItem[]; active: boolean }) {
+function BrandsVisual({ projects, active }: { projects: ProjectPreview[]; active: boolean }) {
   const [left, center, right] = projects;
 
   return (
@@ -46,11 +47,11 @@ function BrandsVisual({ projects, active }: { projects: WorkShowcaseItem[]; acti
               : "right-[12%] translate-x-4 rotate-[8deg] group-hover:translate-x-3 group-data-[active=true]:translate-x-3 group-hover:rotate-[12deg] group-data-[active=true]:rotate-[12deg] group-hover:opacity-100 group-data-[active=true]:opacity-100"
           )}
         >
-          <PreparedImage src={project.image} alt="" fill sizes="160px" className="object-contain" />
+          {project.image}
         </div>
       ))}
       <div className="absolute left-1/2 top-1/2 z-10 h-[78%] w-[58%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-xl border border-white bg-white p-1.5 shadow-[0_16px_34px_rgba(35,35,35,0.16)] transition-transform duration-500 group-hover:scale-[1.04] group-data-[active=true]:scale-[1.04]">
-        <PreparedImage src={center.image} alt="" fill sizes="220px" className="object-contain" />
+        {center.image}
       </div>
       <div className="absolute right-4 top-4 z-20 rounded-2xl border border-white/80 bg-white/85 px-3 py-2 text-sm font-semibold text-neutral-900 shadow-sm backdrop-blur-md transition-transform duration-500 group-hover:-rotate-3 group-data-[active=true]:-rotate-3 group-hover:scale-105 group-data-[active=true]:scale-105">
         <AchievementCount value={25} active={active} />
@@ -142,7 +143,7 @@ const achievementCards = [
 
 function AchievementCard({ card: { title, description, Visual }, projects, replayOnScroll }: {
   card: (typeof achievementCards)[number];
-  projects: WorkShowcaseItem[];
+  projects: ProjectPreview[];
   replayOnScroll: boolean;
 }) {
   const ref = useRef<HTMLElement>(null);
@@ -167,7 +168,7 @@ function AchievementCard({ card: { title, description, Visual }, projects, repla
   );
 }
 
-export function Achievements({ projects }: { projects: WorkShowcaseItem[] }) {
+export function Achievements({ projects }: { projects: ProjectPreview[] }) {
   const replayOnScroll = useMediaQuery("(max-width: 47.999rem) and (prefers-reduced-motion: no-preference)");
   return (
     <PageSection id="achievements" spacing="sm" containerClassName="space-y-8">
