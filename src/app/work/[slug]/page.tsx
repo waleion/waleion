@@ -69,6 +69,9 @@ export default async function CaseStudyPage({ params }: PageProps) {
           size="wide"
           className="relative z-[1] py-[calc(var(--header-height)+2.5rem)] pb-12 md:pb-16"
         >
+          <Link href={project.relatedService.href} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "rounded-full px-6")}>
+            {project.relatedService.label}
+          </Link>
           <SmoothAnchor
             href="/work"
             className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"

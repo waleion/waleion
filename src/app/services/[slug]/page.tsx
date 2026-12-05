@@ -40,7 +40,7 @@ export default async function ServicePage(props: Props) {
         <div>
           <h1>{service.title}</h1>
           <p>{service.overview}</p>
-          <Link className={styles.cta} href="/contact">Discuss your project <ArrowUpRight size={17} aria-hidden /></Link>
+          <Link className={styles.cta} href="/contact">{service.scope.cta} <ArrowUpRight size={17} aria-hidden /></Link>
         </div>
         <figure aria-hidden="true">
           <PreparedImage src={service.images[1]} alt="" fit="contain" sizes="(max-width: 704px) 88vw, (max-width: 1280px) 40vw, 540px" priority />
@@ -51,7 +51,7 @@ export default async function ServicePage(props: Props) {
         <section><h2>What we deliver</h2><ul>{service.deliverables.map(text => <li key={text}>{text}</li>)}</ul></section>
       </div>
       <div className={styles.columns}>
-        <section><h2>Development approach</h2><p>{service.approach}</p>{service.technologies.length > 0 && <><h3>Tools we work with</h3><p>{service.technologies.join(" · ")}</p></>}</section>
+        <section><h2>Development approach</h2><p>{service.approach}</p><h3>{service.scope.heading}</h3><p>{service.scope.advice}</p>{service.technologies.length > 0 && <><h3>Tools we work with</h3><p>{service.technologies.join(" · ")}</p></>}</section>
         <section><h2>In practice</h2><p>{service.useCase}</p>{service.example && <Link href={service.example.href}>{service.example.label}</Link>}</section>
       </div>
       <section className={styles.questions}><h2>Common questions</h2>

@@ -18,6 +18,7 @@ export type CaseStudy = {
   results: string[];
   lessons: string[];
   href: string;
+  relatedService: { href: string; label: string };
 };
 
 /**
@@ -27,6 +28,7 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     id: "ai-learning-platform",
+    relatedService: { href: "/services/ai-development", label: "AI application development" },
     name: "AI Learning Platform",
     industry: "EdTech",
     clientType: "Growing education startup",
@@ -66,6 +68,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "enterprise-hrms",
+    relatedService: { href: "/services/enterprise-software", label: "Enterprise software development" },
     name: "Enterprise HRMS",
     industry: "Human Resources",
     clientType: "Multi-location enterprise",
@@ -105,6 +108,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "franchise-management",
+    relatedService: { href: "/services/saas-development", label: "SaaS platform development" },
     name: "Franchise Management System",
     industry: "Retail Operations",
     clientType: "Franchise network operator",
@@ -144,6 +148,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "ecommerce-platform",
+    relatedService: { href: "/services/web-development", label: "Web development" },
     name: "E-Commerce Platform",
     industry: "Retail",
     clientType: "Direct-to-consumer brand",
@@ -183,6 +188,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "healthcare-dashboard",
+    relatedService: { href: "/services/data-products", label: "Data products and dashboards" },
     name: "Healthcare Dashboard",
     industry: "Healthcare",
     clientType: "Clinic network",
@@ -222,6 +228,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "analytics-platform",
+    relatedService: { href: "/services/data-products", label: "Data products and dashboards" },
     name: "Analytics Platform",
     industry: "B2B SaaS",
     clientType: "Series B SaaS company",
@@ -261,6 +268,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "field-automation",
+    relatedService: { href: "/services/mobile-apps", label: "Mobile app development" },
     name: "Field Service Automation",
     industry: "Operations",
     clientType: "Regional service company",
