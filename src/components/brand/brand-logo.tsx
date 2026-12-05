@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { PreparedImage } from "@/components/media/prepared-image";
 import { SITE } from "@/constants/site";
 import { cn } from "@/lib/utils";
 
@@ -8,13 +8,13 @@ export function BrandSignature({
   className,
 }: { eager?: boolean; className?: string }) {
   return (
-    <Image
-      unoptimized
+    <PreparedImage
       src="/brand/logos/waleion-inline-ink.svg"
       width={508}
       height={106}
       alt=""
       loading={eager ? "eager" : "lazy"}
+      sizes="(min-width: 640px) 152px, 136px"
       className={cn("h-auto w-[8.5rem] dark:invert sm:w-[9.5rem]", className)}
     />
   );
@@ -29,8 +29,7 @@ type BrandLogoProps = {
 
 export function BrandLogo({ className, size = 32, alt = SITE.name, ivory }: BrandLogoProps) {
   return (
-    <Image
-      unoptimized
+    <PreparedImage
       src={ivory ? "/brand/logos/waleion-glyph-ivory.svg" : SITE.logo}
       alt={alt}
       width={size}
